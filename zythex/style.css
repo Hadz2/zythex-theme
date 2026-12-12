@@ -3,7 +3,7 @@ Theme Name: Zythex Labs
 Theme URI: https://zythexlabs.com
 Author: Zythex Labs LLC
 Description: Clean light storefront theme for Zythex Labs (research use only). Built for WooCommerce.
-Version: 1.91.0
+Version: 1.92.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: zythex
@@ -2957,3 +2957,36 @@ header.h2 .rt{padding-right:2px}
 /* v1.91 card vials: smaller, clear of the badge */
 .pc .im img{object-fit:contain!important;padding:44px 14% 8px!important;box-sizing:border-box!important}
 .pc .im .z8x{top:10px!important;left:10px!important}
+
+/* v1.92 emerald pastel wash across the site (soft mint/white, like a tinted glass) */
+html{background:#EAF6F0}
+body{background:transparent!important;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(60% 40% at 0% 0%,rgba(150,222,190,.42),transparent 70%),
+  radial-gradient(55% 45% at 100% 18%,rgba(196,236,222,.55),transparent 72%),
+  radial-gradient(60% 45% at 10% 70%,rgba(214,240,228,.6),transparent 70%),
+  radial-gradient(55% 40% at 100% 100%,rgba(170,226,203,.45),transparent 70%),
+  linear-gradient(180deg,#F5FAF7 0,#F0F7F3 50%,#F6FAF8 100%)}
+main,#catalog,.trust,.faq,.em2,.doc,.aff,.lx2,.cl-sec,.cl-trust,.cl-lot,.cl-ship,footer,.hero2,.cl-hero{background:transparent!important}
+footer{border-top:1px solid rgba(15,123,90,.10)!important}
+/* header pill picks up a faint mint glass */
+header.h2 .hb2{background:linear-gradient(120deg,rgba(255,255,255,.88),rgba(232,246,239,.82))!important;border-color:rgba(15,123,90,.12)!important;box-shadow:0 8px 28px rgba(15,90,62,.10),inset 0 1px 0 rgba(255,255,255,.95)!important}
+/* product cards: pastel mint photo area, white body */
+.pc{background:rgba(255,255,255,.82)!important;border:1px solid rgba(15,123,90,.10)!important;box-shadow:0 10px 30px rgba(15,90,62,.07)!important}
+.pc .im{background:radial-gradient(80% 70% at 50% 40%,#F2FBF6 0,#E1F3EA 60%,#D3EDE1 100%)!important}
+.pc .im img{mix-blend-mode:multiply!important}
+.zxp .gal,.sg .gal,.zxp .ph,.zxp .pimg{background:radial-gradient(80% 70% at 50% 40%,#F2FBF6 0,#E1F3EA 60%,#D3EDE1 100%)!important}
+.zxp .gal img,.sg .gal img{mix-blend-mode:multiply}
+/* soft cards elsewhere get the same tint */
+.faq details,.zx-card,.zcd,.hs,.rv .rc,.step{background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(236,248,242,.9))!important;border-color:rgba(15,123,90,.10)!important}
+.lx2 .lx2-a img{mix-blend-mode:multiply}
+body::before{background:
+  radial-gradient(60% 40% at 0% 0%,rgba(120,212,172,.5),transparent 70%),
+  radial-gradient(55% 45% at 100% 18%,rgba(178,232,210,.62),transparent 72%),
+  radial-gradient(60% 45% at 8% 68%,rgba(200,238,221,.7),transparent 70%),
+  radial-gradient(55% 40% at 100% 100%,rgba(150,220,190,.5),transparent 70%),
+  linear-gradient(180deg,#EDF8F2 0,#E5F4EC 50%,#EEF8F3 100%)!important}
+.lx2 .lx2-a img{mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 92%,transparent 100%);mask-composite:intersect}
+.lx2,.cl-trust,.trust{border:0!important;border-top:0!important;border-bottom:0!important}
+.lx2+*{border-top:0!important}

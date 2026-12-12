@@ -204,6 +204,9 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.92.0 =
+* Emerald pastel wash across the whole site (soft mint gradient background), mint-glass header, mint photo areas on product cards and gallery, softly faded edges on the BOGO artwork.
+
 = 1.91.0 =
 * Product cards: smaller vials with room above them so the 8x Tested badge never overlaps.
 * Homepage catalog shows only 8x-tested products (shop still shows everything).
