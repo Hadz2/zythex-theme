@@ -204,6 +204,9 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.90.0 =
+* All product images, cutouts, vault textures, hero lineup, homepage vials, menu vial and the BOGO launch artwork rebuilt from the new MOTS-C master (no molecule, green Labs wordmark).
+
 = 1.89.0 =
 * Header: menu button on the left, logo beside it, cart on the right.
 
