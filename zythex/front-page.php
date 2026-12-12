@@ -20,7 +20,7 @@
 </ul></div></section>
 <section id="catalog" class="cl-sec"><div class="wrap">
  <div class="sh cl-sh"><div><span class="cl-kick">The Catalog</span><h2>Research Compounds</h2><p>Every compound in the sizes you need, each with its lot report.</p></div><a class="cl-more" href="<?php echo esc_url(zx_url('shop')); ?>">View All <span aria-hidden="true">&rarr;</span></a></div>
- <?php zx_catalog('All', 8); ?>
+ <?php zx_catalog('All', 8, true); ?>
  <div class="vall"><a class="btn ghost big" href="<?php echo esc_url(zx_url('shop')); ?>">Shop All Products <span aria-hidden="true">&rarr;</span></a></div>
 </div></section>
 <section class="cl-sec cl-lot"><div class="wrap"><div class="cl-lotc">

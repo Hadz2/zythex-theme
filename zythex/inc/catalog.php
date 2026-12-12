@@ -9,7 +9,7 @@ function zx_tc($s) {
 }
 
 /** Search, category chips, sort bar and the product grid. */
-function zx_catalog($active = 'All', $limit = 0) {
+function zx_catalog($active = 'All', $limit = 0, $only_8x = false) {
     if (!function_exists('wc_get_product')) { echo '<p class="empty">Install and activate WooCommerce to show products.</p>'; return; }
     $q = new WP_Query(array('post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => -1,
         'orderby' => 'menu_order ID', 'order' => 'ASC'));
@@ -40,6 +40,7 @@ function zx_catalog($active = 'All', $limit = 0) {
         $cards[] = compact('p', 'g', 'thumb', 'opts', 'min', 'size');
     }
     wp_reset_postdata();
+    if ($only_8x && function_exists('zx_product_8x')) { $cards = array_values(array_filter($cards, function ($c) { return zx_product_8x($c['p']); })); $keep = array(); foreach ($cards as $c) $keep[$c['g']] = 1; $groups = array_intersect_key($groups, $keep); }
     $order = array('GLP series', 'Blends', 'Singles', 'Lab essentials');
     uksort($groups, function ($a, $b) use ($order) {
         $x = array_search($a, $order); $y = array_search($b, $order);

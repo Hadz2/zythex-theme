@@ -3,7 +3,7 @@ Theme Name: Zythex Labs
 Theme URI: https://zythexlabs.com
 Author: Zythex Labs LLC
 Description: Clean light storefront theme for Zythex Labs (research use only). Built for WooCommerce.
-Version: 1.90.0
+Version: 1.91.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: zythex
@@ -2954,3 +2954,6 @@ header.h2 .hb2>.mn .bars::before,header.h2 .hb2>.mn .bars::after{content:"";posi
 header.h2 .hb2>.mn .bars::before{top:-7px}header.h2 .hb2>.mn .bars::after{top:7px}
 header.h2 .hb2>.lg{margin-left:2px!important}
 header.h2 .rt{padding-right:2px}
+/* v1.91 card vials: smaller, clear of the badge */
+.pc .im img{object-fit:contain!important;padding:44px 14% 8px!important;box-sizing:border-box!important}
+.pc .im .z8x{top:10px!important;left:10px!important}
