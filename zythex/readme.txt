@@ -204,10 +204,6 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
-= 2.00.0 =
-* New homepage section with the GHK-Cu, BPC-157 and Semax vial image ("Research peptides. Lot by lot."), shown under the BOGO banner during the sale.
-* Site colors: deep emerald buttons (#006744), deep green panels and footer (#03271F), green trust band, white background.
-
 = 1.99.0 =
 * Typography system: Switzer for everything (Fontshare official CDN), Geist Mono (self-hosted) for lots, purity, specs, codes, order numbers and the countdown. Central tokens (--f-sans, --f-mono, --t-*, --ls-*, colors). No weights above 600. Headings -0.025em / -0.015em, body 1.6. Emerald no longer splits headlines. Inputs 16px minimum. Satoshi, Geist Sans and Inter removed.
 

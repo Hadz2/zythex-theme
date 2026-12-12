@@ -3,7 +3,7 @@ Theme Name: Zythex Labs
 Theme URI: https://zythexlabs.com
 Author: Zythex Labs LLC
 Description: Clean light storefront theme for Zythex Labs (research use only). Built for WooCommerce.
-Version: 2.00.0
+Version: 1.99.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: zythex
@@ -3245,40 +3245,3 @@ footer.zf{background:var(--zx-forest)!important}
 .amount,.price,.pr,.scx-pr,.zcd-n,.zgb-t b,.bc{font-variant-numeric:tabular-nums}
 /* labels stay calm */
 .cl-kick,.e3k,.zcd-k,.mk{text-transform:uppercase}
-
-/* v2.00 Emerald palette across the site + trio hero */
-:root{--cl-dark:#03271F;--zx-forest:#03271F;--zx-em-btn:#006744;--zx-em-btn-h:#00553A;--zx-band:#00442F}
-body{background:#fff!important}
-body::before{background:radial-gradient(70% 45% at 85% 0%,rgba(0,103,68,.06),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(0,103,68,.04),transparent 70%)!important;opacity:1!important}
-/* buttons */
-.btn:not(.ghost):not(.sec):not(.out),.button.alt,.single_add_to_cart_button,#place_order,.checkout-button,.pc .add,.scx-co,.zxn-go,.efield .btn,.zxp .btn#sadd,.zst .btn,#promo .btn,#promo #wgo,#promo #pk,.zg-go,.woocommerce .button,.woocommerce button.button{background:var(--zx-em-btn)!important;color:#fff!important;border-color:var(--zx-em-btn)!important}
-.btn:not(.ghost):not(.sec):not(.out):hover,.single_add_to_cart_button:hover,#place_order:hover,.pc .add:hover,.scx-co:hover,.zg-go:hover{background:var(--zx-em-btn-h)!important}
-.btn.ghost,.btn.sec,.btn.out{border-color:var(--zx-em-btn)!important;color:var(--zx-em-btn)!important}
-.btn.ghost:hover,.btn.sec:hover,.btn.out:hover{background:var(--zx-em-btn)!important;color:#fff!important}
-.chip[aria-pressed=true],.chip.on,.zxp .sz button[aria-pressed=true]{background:var(--zx-em-btn)!important;border-color:var(--zx-em-btn)!important}
-/* dark panels go deep green */
-.dark,#menu .mpromo,.cl-lay2,.cl-lotc,.zps,.z8x{background:var(--cl-dark)!important}
-.cl-lotc .btn,.cl-lotc button{background:#fff!important;color:var(--cl-dark)!important}
-footer,footer.zf{background:var(--cl-dark)!important}
-/* trio hero */
-.th{padding:26px 0 0;text-align:center;overflow:hidden}
-.th-t h1,.th-t h2{font:600 clamp(36px,9.4vw,64px)/1.02 var(--f-sans,Switzer),system-ui,sans-serif!important;letter-spacing:-.025em;color:var(--cl-ink,#111412);margin:0}
-.th-t em{font-style:normal;color:var(--zx-em-btn)}
-.th-t p{margin:12px auto 0;max-width:34ch;color:var(--cl-ink2,#626B66);font-size:16px}
-.th .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.th-img{width:118%;max-width:none;margin:6px 0 0 -9%;height:auto}
-@media(min-width:700px){.th{padding-top:48px}.th-img{width:100%;max-width:1100px;margin:10px auto 0}}
-.lx2 + .th{padding-top:34px}
-/* trust strip as a deep green band */
-.cl-trust{background:var(--zx-band)!important;border:0!important;color:#fff}
-.cl-trust ul{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;padding:16px 0!important}
-.cl-trust li{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.cl-trust svg{width:24px!important;height:24px!important;padding:0!important;background:none!important;color:#fff!important}
-.cl-trust b{color:#fff!important;font-size:12.5px!important;font-weight:500!important;line-height:1.25}
-.cl-trust span,.cl-trust small{display:none}
-@media(min-width:900px){.cl-trust b{font-size:15px!important}.cl-trust span{display:block;color:rgba(255,255,255,.7)!important;font-size:13px}}
-.cl-trust{padding:0!important;margin:0!important;min-height:0!important}
-.cl-trust .wrap{padding-top:0!important;padding-bottom:0!important;min-height:0!important}
-.cl-trust li{min-height:0!important;padding:0!important;border:0!important;background:none!important}
-.th-t h1 em,.th-t h2 em{color:var(--zx-em-btn)!important;-webkit-text-fill-color:var(--zx-em-btn)!important;background:none!important}
-.th-img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 6%);mask-composite:intersect}
