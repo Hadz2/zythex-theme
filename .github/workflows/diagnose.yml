@@ -1,0 +1,26 @@
+name: Diagnose (read-only)
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH
+        env:
+          KEY_PASS: ${{ secrets.SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KEY_PASS" ]; then ssh-keygen -p -P "$KEY_PASS" -N "" -f ~/.ssh/id_deploy > /dev/null; fi
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host site\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n' "${{ secrets.SSH_HOST }}" "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}" > ~/.ssh/config
+      - name: Look around (no changes)
+        run: |
+          ssh site 'cd "${{ secrets.WP_PATH }}"; T=wp-content/themes/zythex
+            echo "== theme"; grep -m1 "^Version" $T/style.css; ls -ld $T $T/assets $T/assets/img
+            echo "== r1 files"; ls -la $T/assets/img | grep -E "glp3-rt-10mg|zx-logo" | head
+            echo "== disk"; quota -s 2>/dev/null | tail -3; du -sh ~ 2>/dev/null
+            echo "== html img src (homepage)"; curl -s -A "Mozilla/5.0" https://zythexlabs.com/ | grep -o "<img[^>]*class=\"[^\"]*\"[^>]*>" | grep -i "vial\|attachment\|assets/img" | head -5
+            echo "== product image srcs"; curl -s -A "Mozilla/5.0" https://zythexlabs.com/ | grep -o "src=\"[^\"]*\.webp[^\"]*\"" | sort -u | head -12
+            echo "== fetch one product image"; U=$(curl -s -A "Mozilla/5.0" https://zythexlabs.com/ | grep -o "https://[^\"]*-r1\.webp[^\"]*" | head -1); echo "$U"; curl -sI -A "Mozilla/5.0" "$U" | head -12
+            echo "== fetch direct"; curl -sI -A "Mozilla/5.0" "https://zythexlabs.com/$T/assets/img/glp3-rt-10mg-r1.webp" | head -12
+            echo "== thumbnails in media library"; wp db query "SELECT guid FROM $(wp db prefix)posts WHERE post_type=\"attachment\" ORDER BY ID DESC LIMIT 15" 2>&1 | head -18'
