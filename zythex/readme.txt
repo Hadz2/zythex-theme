@@ -204,6 +204,11 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.96.0 =
+* Type system: Satoshi for headlines, headings, product names and the menu (Fontshare web CDN); Geist for text and UI (600 for buttons and prices); Geist Mono for lot numbers, purity, specs and the countdown. Self-hosted Geist fonts; Inter and Gloock removed.
+* Tighter heading tracking (-0.035em), 1.6 body line height, responsive heading sizes.
+* Mobile menu redesigned: Explore links with arrows, Account & Support rows with icons, Partner Program card.
+
 = 1.95.0 =
 * Countdown card: Same-Day Dispatch label, labeled hours/minutes/seconds, cleaner type.
 * Shipping steps with outlined icons and dashed connectors.

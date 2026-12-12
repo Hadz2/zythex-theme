@@ -16,7 +16,7 @@ ksort($by, SORT_NATURAL | SORT_FLAG_CASE);
     if (!empty($r['purity'])) $meta[] = 'Purity <b class="zxc" data-zxc>' . esc_html($r['purity']) . '</b>'; ?>
   <div class="zx-row" data-q="<?php echo esc_attr(strtolower($name . ' ' . $r['lot'] . ' ' . $r['id'])); ?>">
    <span class="zi"><?php echo zx_ico('doc'); ?></span>
-   <span class="zt"><b><?php echo esc_html($name); ?> &mdash; Lot <?php echo esc_html($r['lot']); ?></b><small><?php echo implode(' · ', array_map(function ($m) { return strpos($m, 'data-zxc') ? $m : esc_html($m); }, $meta)); ?></small></span>
+   <span class="zt"><b><?php echo esc_html($name); ?> &mdash; Lot <span class="mono"><?php echo esc_html($r['lot']); ?></span></b><small><?php echo implode(' · ', array_map(function ($m) { return strpos($m, 'data-zxc') ? $m : esc_html($m); }, $meta)); ?></small></span>
    <span class="zact"><a class="zv" href="<?php echo esc_url($view); ?>" target="_blank" rel="noopener">View Report<?php echo zx_ico('arrow'); ?></a><a class="zd" href="<?php echo esc_url($pdf); ?>" target="_blank" rel="noopener" aria-label="Download PDF for <?php echo esc_attr($name); ?>"><?php echo zx_ico('dl'); ?></a></span>
   </div>
  <?php endforeach; ?>

@@ -20,11 +20,11 @@ function doorTexture(side, icon) {
   const put = (dx, dy, fill) => {
     x.fillStyle = fill;
     if (side < 0) {
-      x.font = `800 ${fs}px Inter, "Helvetica Neue", Arial, sans-serif`;
+      x.font = `800 ${fs}px Satoshi, "Helvetica Neue", Arial, sans-serif`;
       const w = x.measureText('Zythex').width, right = 1024 - 46;
       x.fillText('Zythex', right - w + dx, y + dy);
     } else {
-      x.font = `500 ${fs}px Inter, "Helvetica Neue", Arial, sans-serif`;
+      x.font = `500 ${fs}px Satoshi, "Helvetica Neue", Arial, sans-serif`;
       x.fillStyle = fill === g ? '#5BE3A4' : fill; // "Labs" in brand green, like the wordmark
       x.fillText('Labs', 46 + dx, y + dy);
     }

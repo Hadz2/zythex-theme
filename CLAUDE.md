@@ -29,7 +29,8 @@ The WordPress + WooCommerce theme for **zythexlabs.com**, a US research-use-only
 - `assets/js/zythex.js`: site JS. `assets/js/vault.min.js` is the 3D gate animation; its source is `assets/js/src/vault.js`, built with esbuild + three + gsap: `npx esbuild assets/js/src/vault.js --bundle --minify --format=iife --target=es2020,safari15 --outfile=assets/js/vault.min.js`.
 
 ## Design rules
-- Clean light theme: background `#F6F7F8`, ink `#111312`, emerald `#0F7B5A`, Inter (800 for headlines).
+- Clean light theme with a soft mint wash: ink `#111312`, emerald `#0F7B5A`.
+- Type: Satoshi 700–900 for headlines/section headings/product names (`--f-display`, loaded from Fontshare), Satoshi 600–700 for the menu and small headings, Geist 400–500 for text (`--f-body`), Geist 600 for buttons and prices, Geist Mono for lot numbers, purity, specs and countdowns (`--f-mono`, add class `mono`). Headings -0.035em, body line-height 1.6, keep mobile sizes modest.
 - Title Case for buttons and labels.
 - Logo is the "Zythex Labs" wordmark (`assets/img/zx-logo.png`: dark Zythex, green Labs; `zx-logo-white.png` for dark areas).
 - When the owner sends screenshots from other stores (Refined Biolabs, Amino Club, etc.), use them as a guide and make it our own. Nothing should look copied.

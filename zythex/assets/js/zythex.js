@@ -19,7 +19,7 @@ if(gate&&$("genter")){
   try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl")))return}catch(e){return}
   var icon=new Image();icon.src=st.getAttribute("data-base")+"zx-icon.png";
   var s=document.createElement("script");s.src=st.getAttribute("data-js");s.async=true;
-  s.onload=function(){var fonts=document.fonts&&document.fonts.load?document.fonts.load("800 190px Inter"):Promise.resolve();
+  s.onload=function(){var fonts=document.fonts&&document.fonts.load?document.fonts.load("900 190px Satoshi"):Promise.resolve();
    Promise.all([fonts,new Promise(function(r){if(icon.complete)r();else{icon.onload=icon.onerror=r}})]).then(function(){
     if(!gate.open||!window.ZXVault)return;
     vault=window.ZXVault.start(st,{base:st.getAttribute("data-base"),icon:icon.naturalWidth?icon:null,onReady:function(){st.classList.add("on")}})})};

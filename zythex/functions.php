@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '1.95.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '1.96.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
 // Folder for product photos. Bump it (p2, p3...) whenever the product images are regenerated, so caches fetch the new files.
 define('ZX_PIMG', 'p1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
@@ -42,7 +42,9 @@ add_action('after_setup_theme', function () {
 
 add_action('wp_enqueue_scripts', function () {
     // fonts are self-hosted (assets/fonts) and declared in style.css
-    wp_enqueue_style('zx-style', get_stylesheet_uri(), array(), ZX_VER);
+    // Satoshi (display) from Fontshare, the foundry's official free web CDN; Geist + Geist Mono are self-hosted in assets/fonts
+    wp_enqueue_style('zx-satoshi', 'https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap', array(), null);
+    wp_enqueue_style('zx-style', get_stylesheet_uri(), array('zx-satoshi'), ZX_VER);
     wp_enqueue_script('zx-js', get_template_directory_uri() . '/assets/js/zythex.js', array(), ZX_VER, true);
     wp_localize_script('zx-js', 'ZX', array(
         'ajax' => admin_url('admin-ajax.php'),
