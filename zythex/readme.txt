@@ -204,6 +204,9 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.97.0 =
+* Fix broken product images: product photos back in assets/img as {name}-r1.webp (the p1/ and vault2/ folders weren't served by the host). Deploy now sets folder 755 / file 644 permissions.
+
 = 1.96.0 =
 * Type system: Satoshi for headlines, headings, product names and the menu (Fontshare web CDN); Geist for text and UI (600 for buttons and prices); Geist Mono for lot numbers, purity, specs and the countdown. Self-hosted Geist fonts; Inter and Gloock removed.
 * Tighter heading tracking (-0.035em), 1.6 body line height, responsive heading sizes.

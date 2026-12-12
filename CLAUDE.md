@@ -23,8 +23,8 @@ The WordPress + WooCommerce theme for **zythexlabs.com**, a US research-use-only
 - `inc/gifts.php`: spend tiers. Free BAC Water at $100, free shipping at the WooCommerce minimum ($120), free GHK-Cu 50mg at $200. Gifts are added and removed automatically and count what is paid after BOGO.
 - `inc/leads.php`: Holiday Wheel, real one-time coupons, odds disclosed.
 - `inc/hero.php`: page heroes and the 2 PM CT same-day cutoff countdown (ships 7 days a week).
-- `inc/green-images.php`: serves `assets/img/{ZX_PIMG}/{name}.webp` (product photos, folder set by `ZX_PIMG` in functions.php) or `assets/img/{name}.webp` in place of Media Library files with the same name.
-- **Caching gotcha:** a CDN in front of the site ignores `?v=` query strings. When you regenerate images, give them a new path: bump `ZX_PIMG` (p1 → p2) for product photos, or rename other images (e.g. `-2` → `-3`) and update the references.
+- `inc/green-images.php`: serves `assets/img/{name}{ZX_PIMG}.webp` (product photos, e.g. `bpc-157-10mg-r1.webp`; suffix set by `ZX_PIMG` in functions.php) or `assets/img/{name}.webp` in place of Media Library files with the same name.
+- **Caching gotcha:** a CDN in front of the site ignores `?v=` query strings. When you regenerate images, give them new file names: bump `ZX_PIMG` (-r1 → -r2) and rename the product files, or rename other images (e.g. `-2` → `-3`) and update references. Keep images directly in `assets/img/` — new subfolders were not served by the host.
 - `woocommerce/single-product.php`: product page; "8x Tested" badge only for lots with all 8 tests.
 - `assets/js/zythex.js`: site JS. `assets/js/vault.min.js` is the 3D gate animation; its source is `assets/js/src/vault.js`, built with esbuild + three + gsap: `npx esbuild assets/js/src/vault.js --bundle --minify --format=iife --target=es2020,safari15 --outfile=assets/js/vault.min.js`.
 

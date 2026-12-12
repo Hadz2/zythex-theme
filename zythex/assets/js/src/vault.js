@@ -111,7 +111,7 @@ export function start(el, opt = {}) {
   const vials = [];
   const VH = 1.86, VW = VH * 456 / 1024;
   slotX.forEach((x, i) => {
-    const tex = loader.load(`${base}vault2/v${i + 1}.webp`); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+    const tex = loader.load(`${base}vault-v${i + 1}.webp`); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
     const m = new Mesh(new PlaneGeometry(VW, VH), new MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false, opacity: 0.35 }));
     const g = new Group(); g.add(m);
     const rest = new Vector3(x, -0.05, ins.position.z + 0.2);

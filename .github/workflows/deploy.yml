@@ -49,7 +49,10 @@ jobs:
             ls -1t ~/zythex-backups/zythex-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f'
 
       - name: Upload theme
-        run: rsync -az --delete -e ssh zythex/ "site:${{ secrets.WP_PATH }}/wp-content/themes/zythex/"
+        run: |
+          rsync -rlptz --delete --chmod=D755,F644 -e ssh zythex/ "site:${{ secrets.WP_PATH }}/wp-content/themes/zythex/"
+          # make sure every folder and file is readable by the web server
+          ssh site 'find "${{ secrets.WP_PATH }}/wp-content/themes/zythex" -type d -exec chmod 755 {} + ; find "${{ secrets.WP_PATH }}/wp-content/themes/zythex" -type f -exec chmod 644 {} +'
 
       - name: Purge LiteSpeed cache
         run: |

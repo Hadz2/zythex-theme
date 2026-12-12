@@ -5,9 +5,9 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '1.96.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
-// Folder for product photos. Bump it (p2, p3...) whenever the product images are regenerated, so caches fetch the new files.
-define('ZX_PIMG', 'p1');
+define('ZX_VER', '1.97.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+// Suffix of product photo files (bpc-157-10mg-r1.webp). Bump it (-r2, -r3...) whenever the product images are regenerated, so caches fetch new files.
+define('ZX_PIMG', '-r1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
 
 /* To show the "New lot alerts" email box on the home page, paste a form shortcode here,
@@ -196,9 +196,8 @@ function zx_setup() {
 function zx_cut_img($url) {
     $base = basename(parse_url($url, PHP_URL_PATH));
     if (substr($base, -5) !== '.webp') return '';
-    $cut = substr($base, 0, -5) . '-cut.webp';
-    foreach (array('assets/img/' . ZX_PIMG . '/', 'assets/img/') as $d) if (file_exists(get_template_directory() . '/' . $d . $cut)) return get_template_directory_uri() . '/' . $d . $cut . '?v=' . ZX_VER;
-    return '';
+    $cut = substr($base, 0, -5) . '-cut.webp';   // bpc-157-10mg-r1.webp -> bpc-157-10mg-r1-cut.webp
+    return file_exists(get_template_directory() . '/assets/img/' . $cut) ? get_template_directory_uri() . '/assets/img/' . $cut . '?v=' . ZX_VER : '';
 }
 /* ---------- Real lab reports (assets/reports.json) ---------- */
 function zx_reports() {

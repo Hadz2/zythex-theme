@@ -29,8 +29,8 @@ function zx_hero($a) {
     if ($a['vials']) {
         $pos = array('v1', 'v2', 'v3', 'v4');
         foreach (array_slice((array) $a['vials'], 0, 4) as $i => $v) {
-            $f = get_template_directory() . '/assets/img/' . ZX_PIMG . '/' . $v . '-cut.webp';
-            if (file_exists($f)) $o .= '<img class="zxh-v zxh-' . $pos[$i] . '" src="' . esc_url(ZX_IMG . ZX_PIMG . '/' . $v . '-cut.webp?v=' . ZX_VER) . '" alt="" width="180" height="400" aria-hidden="true">';
+            $f = get_template_directory() . '/assets/img/' . $v . ZX_PIMG . '-cut.webp';
+            if (file_exists($f)) $o .= '<img class="zxh-v zxh-' . $pos[$i] . '" src="' . esc_url(ZX_IMG . $v . ZX_PIMG . '-cut.webp?v=' . ZX_VER) . '" alt="" width="180" height="400" aria-hidden="true">';
         }
     }
     if ($a['pill']) $o .= '<span class="zxh-p">' . ($a['dot'] ? '<i class="zxh-dot"></i>' : zx_pill_ico($a['icon'])) . esc_html($a['pill']) . '</span>';
