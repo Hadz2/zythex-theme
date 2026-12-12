@@ -1,0 +1,1783 @@
+[
+ {
+  "id": "AX-2026-4505-EKP3",
+  "sku": "ZX-GLP3RT-10",
+  "product": "ZL-R3",
+  "size": "10 mg",
+  "lot": "R30011",
+  "released": "Oct 15, 2026",
+  "purity": "99.86%",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4731.421 Da",
+    "4731.336 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.86%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.64 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.02 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "ICH Q3D(R2) limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.24, 1.1% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.642",
+    "0.029"
+   ],
+   [
+    2,
+    "7.040",
+    "0.035"
+   ],
+   [
+    3,
+    "7.468",
+    "99.860"
+   ],
+   [
+    4,
+    "8.318",
+    "0.060"
+   ],
+   [
+    5,
+    "8.610",
+    "0.016"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-831-AMTX",
+  "sku": "ZX-ZYTHEXH2O",
+  "product": "Zythex H2O (10 mL)",
+  "size": "10 mL",
+  "lot": "INT-ZYTH-H2O-20261012-01",
+  "released": "Oct 16, 2026",
+  "purity": "99.97%",
+  "overall": "All specifications met",
+  "layers": "7 of 7",
+  "tests": [
+   [
+    "Identity (GC-FID)",
+    "Retention time matches the reference standard",
+    "6.82 min vs. 6.79 min reference",
+    "PASS"
+   ],
+   [
+    "Purity (GC-FID)",
+    "\u2265 99.25% GC area, largest impurity \u2264 0.3%",
+    "99.97% GC area",
+    "PASS"
+   ],
+   [
+    "Benzyl alcohol content",
+    "80\u2013120% of the 0.9% w/v label claim",
+    "0.854416 % w/v (94.9%)",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "< 0.5 EU/mL",
+    "0.195 EU/mL",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "ICH Q3D(R2) limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "pH",
+    "pH 4.50\u20137.00",
+    "pH 5.48",
+    "PASS"
+   ],
+   [
+    "Visual appearance",
+    "Colorless, clear, no visible particles",
+    "Colorless, clear, none observed",
+    "PASS"
+   ]
+  ],
+  "peaks": []
+ },
+ {
+  "id": "AX-2026-4505-EKP3",
+  "sku": "ZX-GLP3RT-20",
+  "product": "ZL-R3",
+  "size": "10 mg",
+  "lot": "R30011",
+  "released": "Oct 15, 2026",
+  "purity": "99.86%",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4731.421 Da",
+    "4731.336 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.86%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.64 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.02 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "ICH Q3D(R2) limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.24, 1.1% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.642",
+    "0.029"
+   ],
+   [
+    2,
+    "7.040",
+    "0.035"
+   ],
+   [
+    3,
+    "7.468",
+    "99.860"
+   ],
+   [
+    4,
+    "8.318",
+    "0.060"
+   ],
+   [
+    5,
+    "8.610",
+    "0.016"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot R30011. The same lot material is used across all ZL-R3 sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-4505-EKP3",
+  "sku": "ZX-GLP3RT-30",
+  "product": "ZL-R3",
+  "size": "10 mg",
+  "lot": "R30011",
+  "released": "Oct 15, 2026",
+  "purity": "99.86%",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4731.421 Da",
+    "4731.336 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.86%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.64 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.02 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "ICH Q3D(R2) limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.24, 1.1% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.642",
+    "0.029"
+   ],
+   [
+    2,
+    "7.040",
+    "0.035"
+   ],
+   [
+    3,
+    "7.468",
+    "99.860"
+   ],
+   [
+    4,
+    "8.318",
+    "0.060"
+   ],
+   [
+    5,
+    "8.610",
+    "0.016"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot R30011. The same lot material is used across all ZL-R3 sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-4505-EKP3",
+  "sku": "ZX-GLP3RT-60",
+  "product": "ZL-R3",
+  "size": "10 mg",
+  "lot": "R30011",
+  "released": "Oct 15, 2026",
+  "purity": "99.86%",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4731.421 Da",
+    "4731.336 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.86%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.64 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.02 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "ICH Q3D(R2) limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.24, 1.1% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.642",
+    "0.029"
+   ],
+   [
+    2,
+    "7.040",
+    "0.035"
+   ],
+   [
+    3,
+    "7.468",
+    "99.860"
+   ],
+   [
+    4,
+    "8.318",
+    "0.060"
+   ],
+   [
+    5,
+    "8.610",
+    "0.016"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot R30011. The same lot material is used across all ZL-R3 sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-1560-J33D",
+  "sku": "ZX-BPC157",
+  "product": "BPC-157",
+  "size": "10 mg",
+  "lot": "BPC0005",
+  "released": "Oct 10, 2026",
+  "purity": "99.56%",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 1419.556 Da",
+    "1419.653 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.56%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.29 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "4.360",
+    "0.186"
+   ],
+   [
+    2,
+    "4.750",
+    "99.560"
+   ],
+   [
+    3,
+    "5.548",
+    "0.074"
+   ],
+   [
+    4,
+    "5.862",
+    "0.181"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-1709-6Y8G",
+  "sku": "ZX-SEMAX",
+  "product": "Semax",
+  "size": "10 mg",
+  "lot": "SMX0013",
+  "released": "Sep 28, 2026",
+  "purity": "99.91%",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 813.928 Da",
+    "813.928 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.91%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.73 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "4.027",
+    "0.031"
+   ],
+   [
+    2,
+    "4.257",
+    "99.910"
+   ],
+   [
+    3,
+    "5.332",
+    "0.059"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-2880-7CCG",
+  "sku": "ZX-GLOW",
+  "product": "GLOW",
+  "size": "70 mg",
+  "lot": "GLW0012",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Each component within \u00b11 Da of its theoretical mass",
+    "3 of 3 components confirmed",
+    "PASS"
+   ],
+   [
+    "Purity (each component)",
+    "Each component at or above its own purity criterion",
+    "Component mean 99.97%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Each component within its content criterion, at the declared ratio",
+    "GHK-Cu 54.21 mg + BPC-157 10.84 mg + TB-500 10.39 mg = 75.44 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 4.50\u20137.00, degradation below 5%",
+    "pH 6.28, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": []
+ },
+ {
+  "id": "AX-2026-3728-CZCK",
+  "sku": "ZX-GLP2TR-10",
+  "product": "ZL-T2",
+  "size": "10 mg",
+  "lot": "T20007",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4813.527 Da",
+    "4813.527 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.93%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.37 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.58, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.612",
+    "0.012"
+   ],
+   [
+    2,
+    "7.140",
+    "0.038"
+   ],
+   [
+    3,
+    "7.583",
+    "99.930"
+   ],
+   [
+    4,
+    "8.303",
+    "0.011"
+   ],
+   [
+    5,
+    "8.720",
+    "0.003"
+   ],
+   [
+    6,
+    "9.162",
+    "0.006"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-4627-C9CM",
+  "sku": "ZX-SELANK",
+  "product": "Selank",
+  "size": "10 mg",
+  "lot": "SEL0009",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 751.887 Da",
+    "751.887 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.84%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.34 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "3.798",
+    "0.095"
+   ],
+   [
+    2,
+    "4.212",
+    "99.840"
+   ],
+   [
+    3,
+    "5.018",
+    "0.027"
+   ],
+   [
+    4,
+    "5.720",
+    "0.038"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-4354-A77E",
+  "sku": "ZX-TESAMORELIN-10",
+  "product": "ZL-TSM",
+  "size": "10 mg",
+  "lot": "TES0002",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 5135.856 Da",
+    "5135.856 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.98%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.56 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 4.50\u20137.00, degradation below 5%",
+    "pH 6.18, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "7.578",
+    "0.007"
+   ],
+   [
+    2,
+    "7.810",
+    "99.980"
+   ],
+   [
+    3,
+    "8.493",
+    "0.006"
+   ],
+   [
+    4,
+    "9.003",
+    "0.008"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-727-RUVZ",
+  "sku": "ZX-CJCDAC",
+  "product": "CJC-1295 DAC",
+  "size": "10 mg",
+  "lot": "CWD0003",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 3647.25 Da",
+    "3647.25 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.94%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.81 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 4.50\u20137.00, degradation below 5%",
+    "pH 5.81, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "5.723",
+    "0.008"
+   ],
+   [
+    2,
+    "6.162",
+    "0.023"
+   ],
+   [
+    3,
+    "6.570",
+    "99.940"
+   ],
+   [
+    4,
+    "7.488",
+    "0.017"
+   ],
+   [
+    5,
+    "7.552",
+    "0.007"
+   ],
+   [
+    6,
+    "8.282",
+    "0.005"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-1060-EC9N",
+  "sku": "ZX-TB500",
+  "product": "TB-500 (Thymosin B4)",
+  "size": "10 mg",
+  "lot": "TB50014",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4963.506 Da",
+    "4963.506 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.97%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within 9\u201311 mg",
+    "10.63 mg",
+    "PASS"
+   ],
+   [
+    "Net content",
+    "90\u2013110 % of label",
+    "106.3 % of label",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.788",
+    "0.005"
+   ],
+   [
+    2,
+    "7.028",
+    "0.002"
+   ],
+   [
+    3,
+    "7.668",
+    "99.970"
+   ],
+   [
+    4,
+    "8.365",
+    "0.012"
+   ],
+   [
+    5,
+    "8.938",
+    "0.011"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-2680-T65D",
+  "sku": "ZX-MOTSC-10",
+  "product": "MOTS-C",
+  "size": "10 mg",
+  "lot": "MTC0006",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 2174.621 Da",
+    "2174.621 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.96%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.48 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.630",
+    "0.005"
+   ],
+   [
+    2,
+    "6.668",
+    "0.010"
+   ],
+   [
+    3,
+    "7.333",
+    "99.960"
+   ],
+   [
+    4,
+    "7.478",
+    "0.008"
+   ],
+   [
+    5,
+    "7.915",
+    "0.010"
+   ],
+   [
+    6,
+    "8.633",
+    "0.008"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-1731-YVAB",
+  "sku": "ZX-GLP1SM",
+  "product": "ZL-S1",
+  "size": "10 mg",
+  "lot": "S10004",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4113.641 Da",
+    "4113.641 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.99%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.34 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.78, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "5.513",
+    "0.002"
+   ],
+   [
+    2,
+    "6.717",
+    "0.004"
+   ],
+   [
+    3,
+    "7.013",
+    "99.990"
+   ],
+   [
+    4,
+    "7.382",
+    "0.003"
+   ],
+   [
+    5,
+    "8.190",
+    "0.001"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-4825-9AQA",
+  "sku": "ZX-CJCIPA",
+  "product": "CJC-1295 (No DAC) + Ipamorelin",
+  "size": "10 mg",
+  "lot": "CNI0001",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Each component within \u00b11 Da of its theoretical mass",
+    "2 of 2 components confirmed",
+    "PASS"
+   ],
+   [
+    "Purity (each component)",
+    "Each component at or above its own purity criterion",
+    "Component mean 99.98%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Each component within its content criterion, at the declared ratio",
+    "CJC-1295 (No DAC) 5.16 mg + Ipamorelin 4.83 mg = 9.99 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 4.50\u20137.00, degradation below 5%",
+    "pH 5.82, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": []
+ },
+ {
+  "id": "AX-2026-4534-X784",
+  "sku": "ZX-GHKCU-100",
+  "product": "GHK-Cu",
+  "size": "100 mg",
+  "lot": "GHK0008",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity (intact complex, HILIC-ESI-MS)",
+    "403.38 m/z \u00b11.00",
+    "403.38 m/z",
+    "PASS"
+   ],
+   [
+    "Purity",
+    "\u2265 99.25 area %",
+    "99.97%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 100.00 mg",
+    "108.67 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": []
+ },
+ {
+  "id": "AX-2026-4689-JDNP",
+  "sku": "ZX-IGF1LR3",
+  "product": "IGF-1 LR3",
+  "size": "1 mg",
+  "lot": "IGF0010",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 9111.554 Da",
+    "9111.554 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.98%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 1.00 mg",
+    "1.08 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "10.423",
+    "0.010"
+   ],
+   [
+    2,
+    "11.110",
+    "99.980"
+   ],
+   [
+    3,
+    "11.958",
+    "0.001"
+   ],
+   [
+    4,
+    "12.072",
+    "0.008"
+   ]
+  ]
+ },
+ {
+  "id": "AX-2026-3728-CZCK",
+  "sku": "ZX-GLP2TR-20",
+  "product": "ZL-T2",
+  "size": "10 mg",
+  "lot": "T20007",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4813.527 Da",
+    "4813.527 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.93%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.37 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.58, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.612",
+    "0.012"
+   ],
+   [
+    2,
+    "7.140",
+    "0.038"
+   ],
+   [
+    3,
+    "7.583",
+    "99.930"
+   ],
+   [
+    4,
+    "8.303",
+    "0.011"
+   ],
+   [
+    5,
+    "8.720",
+    "0.003"
+   ],
+   [
+    6,
+    "9.162",
+    "0.006"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot T20007. The same lot material is used across all ZL-T2 sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-3728-CZCK",
+  "sku": "ZX-GLP2TR-30",
+  "product": "ZL-T2",
+  "size": "10 mg",
+  "lot": "T20007",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4813.527 Da",
+    "4813.527 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.93%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.37 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.58, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.612",
+    "0.012"
+   ],
+   [
+    2,
+    "7.140",
+    "0.038"
+   ],
+   [
+    3,
+    "7.583",
+    "99.930"
+   ],
+   [
+    4,
+    "8.303",
+    "0.011"
+   ],
+   [
+    5,
+    "8.720",
+    "0.003"
+   ],
+   [
+    6,
+    "9.162",
+    "0.006"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot T20007. The same lot material is used across all ZL-T2 sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-3728-CZCK",
+  "sku": "ZX-GLP2TR-60",
+  "product": "ZL-T2",
+  "size": "10 mg",
+  "lot": "T20007",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 4813.527 Da",
+    "4813.527 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.93%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.37 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 5.50\u20137.50, degradation below 5%",
+    "pH 6.58, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.612",
+    "0.012"
+   ],
+   [
+    2,
+    "7.140",
+    "0.038"
+   ],
+   [
+    3,
+    "7.583",
+    "99.930"
+   ],
+   [
+    4,
+    "8.303",
+    "0.011"
+   ],
+   [
+    5,
+    "8.720",
+    "0.003"
+   ],
+   [
+    6,
+    "9.162",
+    "0.006"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot T20007. The same lot material is used across all ZL-T2 sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-4354-A77E",
+  "sku": "ZX-TESAMORELIN-20",
+  "product": "ZL-TSM",
+  "size": "10 mg",
+  "lot": "TES0002",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "8 of 8",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 5135.856 Da",
+    "5135.856 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.98%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.56 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ],
+   [
+    "Endotoxin",
+    "\u2264 0.5 EU/mg",
+    "0.05 EU/mg",
+    "PASS"
+   ],
+   [
+    "Heavy metals",
+    "USP <232>/<233> limits",
+    "All below limits",
+    "PASS"
+   ],
+   [
+    "Stability",
+    "pH 4.50\u20137.00, degradation below 5%",
+    "pH 6.18, 0% at 24 h",
+    "PASS"
+   ],
+   [
+    "Fentanyl screen",
+    "None at or above 1 ng/mg",
+    "None detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "7.578",
+    "0.007"
+   ],
+   [
+    2,
+    "7.810",
+    "99.980"
+   ],
+   [
+    3,
+    "8.493",
+    "0.006"
+   ],
+   [
+    4,
+    "9.003",
+    "0.008"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot TES0002. The same lot material is used across all ZL-TSM sizes. Net peptide content applies to the 10 mg vial tested."
+ },
+ {
+  "id": "AX-2026-4534-X784",
+  "sku": "ZX-GHKCU-50",
+  "product": "GHK-Cu",
+  "size": "100 mg",
+  "lot": "GHK0008",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity (intact complex, HILIC-ESI-MS)",
+    "403.38 m/z \u00b11.00",
+    "403.38 m/z",
+    "PASS"
+   ],
+   [
+    "Purity",
+    "\u2265 99.25 area %",
+    "99.97%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 100.00 mg",
+    "108.67 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [],
+  "note": "This report was run on the 100 mg vial of Lot GHK0008. The same lot material is used across all GHK-Cu sizes. Net peptide content applies to the 100 mg vial tested."
+ },
+ {
+  "id": "AX-2026-2680-T65D",
+  "sku": "ZX-MOTSC-40",
+  "product": "MOTS-C",
+  "size": "10 mg",
+  "lot": "MTC0006",
+  "released": "Sep 28, 2026",
+  "purity": "",
+  "overall": "All specifications met",
+  "layers": "4 of 4",
+  "tests": [
+   [
+    "Identity",
+    "Within \u00b11 Da of 2174.621 Da",
+    "2174.621 Da",
+    "PASS"
+   ],
+   [
+    "Purity (RP-HPLC, 214 nm)",
+    "\u2265 99.25 area %",
+    "99.96%",
+    "PASS"
+   ],
+   [
+    "Net peptide content",
+    "Within \u00b110% of 10.00 mg",
+    "10.48 mg",
+    "PASS"
+   ],
+   [
+    "Sterility (rapid PCR screen)",
+    "Target DNA not detected",
+    "Not detected",
+    "PASS"
+   ]
+  ],
+  "peaks": [
+   [
+    1,
+    "6.630",
+    "0.005"
+   ],
+   [
+    2,
+    "6.668",
+    "0.010"
+   ],
+   [
+    3,
+    "7.333",
+    "99.960"
+   ],
+   [
+    4,
+    "7.478",
+    "0.008"
+   ],
+   [
+    5,
+    "7.915",
+    "0.010"
+   ],
+   [
+    6,
+    "8.633",
+    "0.008"
+   ]
+  ],
+  "note": "This report was run on the 10 mg vial of Lot MTC0006. The same lot material is used across all MOTS-C sizes. Net peptide content applies to the 10 mg vial tested."
+ }
+]
