@@ -204,6 +204,11 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.94.0 =
+* Product photos moved to assets/img/p1/ (ZX_PIMG) and other recently changed images renamed, so the CDN can't serve stale copies (fixes 10mg photos looking different).
+* Bigger vials in photos, badge still clear.
+* Pastel mint tint across the whole site, closer to the reference.
+
 = 1.93.0 =
 * Softer, barely-there mint instead of strong green.
 * Product images rebuilt with a glass reflection and contact shadow so vials sit on a surface.

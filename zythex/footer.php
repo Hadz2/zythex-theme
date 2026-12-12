@@ -13,7 +13,7 @@
 <a class="fcart" href="<?php echo esc_url(zx_url('cart')); ?>" aria-label="Open cart"><span class="bc zx-count"><?php echo (int) zx_cart_count(); ?></span><svg viewBox="0 0 24 24" fill="none" stroke="#F6F7F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.2 11h10.6L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></a>
 <dialog id="gate" class="zgd" aria-labelledby="zgt"><div class="zg">
  <div class="zg-stage" id="zgs" data-base="<?php echo esc_url(ZX_IMG); ?>" data-js="<?php echo esc_url(get_template_directory_uri() . '/assets/js/vault.min.js?v=' . ZX_VER); ?>">
-  <img class="zg-fb" src="<?php echo esc_url(ZX_IMG); ?>hero-lineup.webp?v=<?php echo esc_attr(ZX_VER); ?>" alt="" width="1500" height="760" aria-hidden="true">
+  <img class="zg-fb" src="<?php echo esc_url(ZX_IMG); ?>hero-lineup-2.webp?v=<?php echo esc_attr(ZX_VER); ?>" alt="" width="1500" height="760" aria-hidden="true">
   <img class="zg-logo" src="<?php echo esc_url(ZX_IMG); ?>zx-logo.png" alt="Zythex Labs" width="240" height="50">
   <p class="zg-cap" aria-hidden="true"><b>Zythex</b> Labs<small>Research Compounds</small></p>
  </div>

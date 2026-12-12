@@ -5,7 +5,9 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '1.93.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '1.94.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+// Folder for product photos. Bump it (p2, p3...) whenever the product images are regenerated, so caches fetch the new files.
+define('ZX_PIMG', 'p1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
 
 /* To show the "New lot alerts" email box on the home page, paste a form shortcode here,
@@ -45,7 +47,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_localize_script('zx-js', 'ZX', array(
         'ajax' => admin_url('admin-ajax.php'),
         'cart' => zx_url('cart'),
-        'vial' => get_template_directory_uri() . '/assets/img/menu-vial.webp?v=' . ZX_VER,
+        'vial' => get_template_directory_uri() . '/assets/img/menu-vial-2.webp?v=' . ZX_VER,
         'lab'  => zx_url('lab'),
         'reports' => array_map(function ($r) {
             return array('id' => $r['id'], 'p' => $r['product'], 'size' => $r['size'], 'lot' => $r['lot'], 'date' => $r['released'], 'pu' => $r['purity'], 'url' => zx_report_url($r['id']));
@@ -193,7 +195,8 @@ function zx_cut_img($url) {
     $base = basename(parse_url($url, PHP_URL_PATH));
     if (substr($base, -5) !== '.webp') return '';
     $cut = substr($base, 0, -5) . '-cut.webp';
-    return file_exists(get_template_directory() . '/assets/img/' . $cut) ? get_template_directory_uri() . '/assets/img/' . $cut . '?v=' . ZX_VER : '';
+    foreach (array('assets/img/' . ZX_PIMG . '/', 'assets/img/') as $d) if (file_exists(get_template_directory() . '/' . $d . $cut)) return get_template_directory_uri() . '/' . $d . $cut . '?v=' . ZX_VER;
+    return '';
 }
 /* ---------- Real lab reports (assets/reports.json) ---------- */
 function zx_reports() {

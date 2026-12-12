@@ -10,12 +10,14 @@ function zx_green_src($url) {
     if (isset($memo[$url])) return $memo[$url];
     if ($have === null) {
         $have = array();
-        foreach ((array) glob(get_template_directory() . '/assets/img/*.webp') as $f) $have[basename($f, '.webp')] = true;
+        // product photos live in a versioned folder (ZX_PIMG) so CDN caches can never serve an old copy
+        foreach ((array) glob(get_template_directory() . '/assets/img/*.webp') as $f) $have[basename($f, '.webp')] = 'assets/img/';
+        foreach ((array) glob(get_template_directory() . '/assets/img/' . ZX_PIMG . '/*.webp') as $f) $have[basename($f, '.webp')] = 'assets/img/' . ZX_PIMG . '/';
     }
     $base = strtolower(preg_replace('/\.[a-z0-9]+$/i', '', basename(strtok($url, '?'))));
     $base = preg_replace('/-(\d+x\d+|scaled|e\d{10,})$/', '', $base);   // size / scaled / edited suffixes
     foreach (array($base, preg_replace('/-\d{1,2}$/', '', $base)) as $k) {   // also "name-1" duplicates
-        if (isset($have[$k])) return $memo[$url] = get_template_directory_uri() . '/assets/img/' . $k . '.webp?v=' . ZX_VER;
+        if (isset($have[$k])) return $memo[$url] = get_template_directory_uri() . '/' . $have[$k] . $k . '.webp?v=' . ZX_VER;
     }
     return $memo[$url] = false;
 }

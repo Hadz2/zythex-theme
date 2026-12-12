@@ -3,7 +3,7 @@ Theme Name: Zythex Labs
 Theme URI: https://zythexlabs.com
 Author: Zythex Labs LLC
 Description: Clean light storefront theme for Zythex Labs (research use only). Built for WooCommerce.
-Version: 1.93.0
+Version: 1.94.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: zythex
@@ -3006,3 +3006,18 @@ header.h2 .hb2{background:linear-gradient(120deg,rgba(255,255,255,.9),rgba(241,2
 .zx-find,.zgb{background:#F0F6F2!important}
 .pc .im img{padding:18px 0 0!important}
 .pc .im img{padding:30px 2% 0!important}
+/* v1.94 pastel mint across the whole site (Refined-level tint, our color) */
+html{background:#EDF6F1}
+body::before{background:
+  radial-gradient(70% 45% at 0% 0%,rgba(178,228,206,.55),transparent 70%),
+  radial-gradient(60% 50% at 100% 15%,rgba(206,238,224,.7),transparent 72%),
+  radial-gradient(65% 50% at 5% 65%,rgba(214,241,229,.75),transparent 70%),
+  radial-gradient(60% 45% at 100% 95%,rgba(190,232,213,.6),transparent 70%),
+  linear-gradient(180deg,#F1F8F4 0,#EAF5EF 50%,#EFF7F3 100%)!important}
+header.h2 .hb2{background:linear-gradient(120deg,rgba(255,255,255,.86),rgba(234,246,240,.84))!important}
+.pc .im{background:linear-gradient(170deg,#EEF6F2 0,#E3EFE9 100%)!important}
+.zxp .gal,.sg .gal,.zxp .ph,.zxp .pimg{background:linear-gradient(170deg,#EEF6F2 0,#E3EFE9 100%)!important}
+.pc .im img{padding:34px 0 0!important}
+.pc .im{aspect-ratio:4/5!important}
+.pc .im img{padding:34px 0 0!important;object-fit:contain!important;object-position:50% 60%!important}
+.pc .im .z8x{top:9px!important;left:9px!important;font-size:11px!important;padding:5px 9px 5px 7px!important}
