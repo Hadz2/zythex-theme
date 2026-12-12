@@ -204,6 +204,9 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 2.01.0 =
+* Undid 2.00 (trio homepage section and emerald color pass). Site is back to the 1.99 look.
+
 = 1.99.0 =
 * Typography system: Switzer for everything (Fontshare official CDN), Geist Mono (self-hosted) for lots, purity, specs, codes, order numbers and the countdown. Central tokens (--f-sans, --f-mono, --t-*, --ls-*, colors). No weights above 600. Headings -0.025em / -0.015em, body 1.6. Emerald no longer splits headlines. Inputs 16px minimum. Satoshi, Geist Sans and Inter removed.
 
