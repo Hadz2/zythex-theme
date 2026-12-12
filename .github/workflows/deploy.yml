@@ -1,7 +1,7 @@
 name: Deploy theme to zythexlabs.com
 
 # Every push to main that changes the theme uploads it to HostArmada and purges the LiteSpeed cache.
-# Needs these repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY (private key), WP_PATH (e.g. /home/USER/public_html)
+# Needs these repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY (private key), SSH_PASSPHRASE (the key's password, if it has one), WP_PATH (e.g. /home/USER/public_html)
 on:
   push:
     branches: [main]
@@ -25,9 +25,13 @@ jobs:
           echo "All PHP files OK"
 
       - name: Set up SSH
+        env:
+          KEY_PASS: ${{ secrets.SSH_PASSPHRASE }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          # cPanel keys usually have a password: unlock a copy on this runner only
+          if [ -n "$KEY_PASS" ]; then ssh-keygen -p -P "$KEY_PASS" -N "" -f ~/.ssh/id_deploy > /dev/null; fi
           ssh-keyscan -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
           cat > ~/.ssh/config <<CFG
           Host site
