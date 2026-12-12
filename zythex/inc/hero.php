@@ -49,10 +49,12 @@ function zx_cutoff_html($compact = false) {
     if (!$today) $cut->modify('+1 day');
     $s = $cut->getTimestamp() - $now->getTimestamp();
     $h = floor($s / 3600); $m = floor(($s % 3600) / 60); $sec = $s % 60;
-    $o = '<div class="zcd' . ($compact ? ' sm' : '') . '" data-cut="' . (int) $cut->getTimestamp() . '">';
-    $o .= '<p class="zcd-h">' . ($today ? 'Order by 2 PM CT. <em>Ships today.</em>' : 'Order now. <em>Ships tomorrow.</em>') . '</p>';
-    $o .= '<div class="zcd-n" aria-hidden="true"><span><b class="zh">' . sprintf('%02d', $h) . '</b>h</span><span><b class="zm">' . sprintf('%02d', $m) . '</b>m</span><span><b class="zs">' . sprintf('%02d', $sec) . '</b>s</span></div>';
-    $o .= '<p class="zcd-l">until ' . ($today ? 'today’s' : 'tomorrow’s') . ' 2 PM CT cutoff &middot; we ship 7 days a week</p>';
-    $o .= '<i class="zcd-b"><i style="width:' . round(100 - $s / 864, 1) . '%"></i></i></div>';
+    $p2 = function ($n) { return sprintf('%02d', $n); };
+    $o = '<div class="zcd zcd2' . ($compact ? ' sm' : '') . '" data-cut="' . (int) $cut->getTimestamp() . '">';
+    $o .= '<p class="zcd-k"><i></i>Same-Day Dispatch</p>';
+    $o .= '<p class="zcd-h">' . ($today ? 'Order today. Ships today.' : 'Order now. Ships tomorrow.') . '</p>';
+    $o .= '<div class="zcd-n" aria-hidden="true"><span><b class="zh">' . $p2($h) . '</b><em>Hours</em></span><i>:</i><span><b class="zm">' . $p2($m) . '</b><em>Minutes</em></span><i>:</i><span><b class="zs">' . $p2($sec) . '</b><em>Seconds</em></span></div>';
+    $o .= '<i class="zcd-b"><i style="width:' . round(100 - $s / 864, 1) . '%"></i></i>';
+    $o .= '<p class="zcd-l">Daily shipping cutoff &middot; 2 PM CT</p></div>';
     return $o;
 }

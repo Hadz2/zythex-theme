@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '1.94.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '1.95.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
 // Folder for product photos. Bump it (p2, p3...) whenever the product images are regenerated, so caches fetch the new files.
 define('ZX_PIMG', 'p1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');

@@ -204,6 +204,12 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.95.0 =
+* Countdown card: Same-Day Dispatch label, labeled hours/minutes/seconds, cleaner type.
+* Shipping steps with outlined icons and dashed connectors.
+* Compact newsletter (The Zythex Network).
+* Dark emerald footer with icons; fixes light-on-light text and an unclosed footer tag.
+
 = 1.94.0 =
 * Product photos moved to assets/img/p1/ (ZX_PIMG) and other recently changed images renamed, so the CDN can't serve stale copies (fixes 10mg photos looking different).
 * Bigger vials in photos, badge still clear.

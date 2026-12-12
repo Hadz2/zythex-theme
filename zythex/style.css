@@ -3,7 +3,7 @@ Theme Name: Zythex Labs
 Theme URI: https://zythexlabs.com
 Author: Zythex Labs LLC
 Description: Clean light storefront theme for Zythex Labs (research use only). Built for WooCommerce.
-Version: 1.94.0
+Version: 1.95.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: zythex
@@ -3021,3 +3021,60 @@ header.h2 .hb2{background:linear-gradient(120deg,rgba(255,255,255,.86),rgba(234,
 .pc .im{aspect-ratio:4/5!important}
 .pc .im img{padding:34px 0 0!important;object-fit:contain!important;object-position:50% 60%!important}
 .pc .im .z8x{top:9px!important;left:9px!important;font-size:11px!important;padding:5px 9px 5px 7px!important}
+
+/* v1.95 countdown card, shipping icons, compact newsletter, dark emerald footer */
+.zcd.zcd2{max-width:560px;padding:22px 20px 16px;border-radius:24px;background:#fff!important;border:1px solid rgba(15,123,90,.12)!important;box-shadow:0 10px 30px rgba(15,90,62,.07)}
+.zcd2 .zcd-k{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;font:700 12.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cl-em)}
+.zcd2 .zcd-k i{width:8px;height:8px;border-radius:50%;background:#1FA971;box-shadow:0 0 0 0 rgba(31,169,113,.5);animation:zxdot 2s infinite}
+.zcd2 .zcd-h{margin:0 0 12px;font-size:clamp(19px,5vw,24px);font-weight:700;letter-spacing:-.02em;color:var(--cl-ink)}
+.zcd2 .zcd-n{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,4vw,26px);margin-bottom:14px}
+.zcd2 .zcd-n span{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.zcd2 .zcd-n b{font-size:clamp(34px,10vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--cl-ink);margin:0}
+.zcd2 .zcd-n span:last-child b{color:var(--cl-em)}
+.zcd2 .zcd-n em{font-style:normal;margin-top:6px;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cl-mute)}
+.zcd2 .zcd-n>i{font-style:normal;font-size:24px;line-height:1.5;color:#B8C4BE}
+.zcd2 .zcd-b{max-width:none;height:4px;margin:0 0 12px}
+.zcd2 .zcd-l{margin:0;font-size:13px;color:var(--cl-mute)}
+.zcd2.sm .zcd-n b{font-size:30px}.zcd2.sm .zcd-h{font-size:17px}.zcd2.sm .zcd-n span{min-width:54px}
+/* shipping steps with outlined icons */
+.cl-track2{list-style:none;margin:26px auto 0;padding:18px 8px;max-width:620px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid rgba(15,123,90,.12);border-radius:24px;box-shadow:0 10px 30px rgba(15,90,62,.06)}
+.cl-track2 li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px}
+.cl-track2 li+li::before{content:"";position:absolute;top:26px;right:calc(50% + 28px);width:calc(100% - 56px);border-top:2px dashed rgba(15,123,90,.28)}
+.cl-track2 .ti{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#EEF6F2;color:var(--cl-em);border:1px solid rgba(15,123,90,.18);margin-bottom:10px}
+.cl-track2 b{font-size:14px;color:var(--cl-ink)}
+.cl-track2 small{font-size:12.5px;line-height:1.35;color:var(--cl-mute);margin-top:2px}
+@media (max-width:380px){.cl-track2 .ti{width:46px;height:46px}.cl-track2 li+li::before{top:23px;right:calc(50% + 25px);width:calc(100% - 50px)}}
+/* compact newsletter */
+.em3{padding:10px 0 46px}
+.ecard3{max-width:620px;margin:0 auto;background:linear-gradient(165deg,#FFFFFF,#F1F8F4);border:1px solid rgba(15,123,90,.14);border-radius:24px;padding:24px 22px 20px;box-shadow:0 10px 30px rgba(15,90,62,.06)}
+.e3k{display:block;font:700 12.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cl-em);margin-bottom:10px}
+.ecard3 h2{margin:0 0 8px;font-size:clamp(26px,7vw,34px);line-height:1.08;letter-spacing:-.035em;color:var(--cl-ink)}
+.ecard3>p{margin:0 0 16px;font-size:15.5px;line-height:1.5;color:var(--cl-mute)}
+.efield3{display:flex;gap:6px;background:#fff;border:1px solid rgba(15,123,90,.18);border-radius:999px;padding:5px}
+.efield3 input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;padding:0 14px;font:500 15px Inter,sans-serif;color:var(--cl-ink);box-shadow:none!important}
+.efield3 .btn{flex:none;border-radius:999px!important;background:var(--cl-em)!important;color:#fff!important;border:0!important;padding:13px 20px!important;font:700 14.5px/1 Inter,sans-serif!important}
+.efine3{display:block;margin-top:12px;font-size:12.5px;color:var(--cl-mute)}
+.efine3 a{color:var(--cl-mute);text-decoration:underline}
+/* dark emerald footer */
+footer.zf{background:linear-gradient(180deg,#10201A,#0B1712)!important;color:rgba(255,255,255,.72);border:0!important;padding:40px 0 calc(34px + env(safe-area-inset-bottom));margin-top:10px}
+.zf .zxlogo{height:26px!important;width:auto!important}
+.zf-tag{margin:14px 0 18px;font-size:15px;color:rgba(255,255,255,.72)}
+.zf-ct{list-style:none;margin:0;padding:0 0 24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.zf-ct li{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:15px;color:rgba(255,255,255,.86)}
+.zf-ct svg{flex:none;color:#4ED39A}
+.zf a{color:rgba(255,255,255,.86)!important;text-decoration:none!important}
+.zf a:hover{color:#fff!important}
+.zf h4{margin:0 0 12px;font:700 12.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4ED39A!important}
+.zf-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.zf-cols a{display:block;padding:7px 0;font-size:15px}
+.zf-pol{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.zf-pol>div{display:flex;flex-wrap:wrap;gap:8px 22px}
+.zf-pol a{font-size:14px;color:rgba(255,255,255,.7)!important}
+.zf-ruo{padding-top:22px}
+.zf-ruo h5{margin:0 0 8px;font:700 13px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.zf-ruo p{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.62)}
+.zf-c{font-size:13px!important;color:rgba(255,255,255,.5)!important}
+@media (min-width:760px){.zf .wrap{display:grid;grid-template-columns:1.2fr 1.4fr;column-gap:50px}.zf-top{grid-row:span 2}.zf-ct{border:0}.zf-cols{padding-top:0;border:0}.zf-pol,.zf-ruo{grid-column:1/-1}}
+#eform .efield3 .btn,.em3 #eform button.btn{background:var(--cl-em)!important;color:#fff!important}
+.em3 #emsg:empty{display:none}
+@media (max-width:759px){footer.zf{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}

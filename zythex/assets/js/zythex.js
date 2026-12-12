@@ -164,7 +164,7 @@ else setTimeout(later,4000);
 (function(){var els=document.querySelectorAll(".zcd");if(!els.length)return;
 function p(n){return(n<10?"0":"")+n}
 function tick(){var now=Date.now()/1000;[].forEach.call(els,function(e){var c=+e.getAttribute("data-cut"),s=Math.floor(c-now);
- if(s<=0){c+=86400;e.setAttribute("data-cut",c);s=Math.floor(c-now);var h=e.querySelector(".zcd-h");if(h)h.innerHTML="Order now. <em>Ships tomorrow.</em>";var l=e.querySelector(".zcd-l");if(l)l.innerHTML="until tomorrow\u2019s 2 PM CT cutoff &middot; we ship 7 days a week"}
+ if(s<=0){c+=86400;e.setAttribute("data-cut",c);s=Math.floor(c-now);var h=e.querySelector(".zcd-h");if(h)h.textContent="Order now. Ships tomorrow."}
  e.querySelector(".zh").textContent=p(Math.floor(s/3600));e.querySelector(".zm").textContent=p(Math.floor(s%3600/60));e.querySelector(".zs").textContent=p(s%60);
  var b=e.querySelector(".zcd-b i");if(b)b.style.width=(100-s/864).toFixed(1)+"%"})}
 tick();setInterval(tick,1000)})();

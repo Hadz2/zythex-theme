@@ -30,7 +30,7 @@
 <section class="cl-sec cl-ship"><div class="wrap">
  <div class="cl-sh2"><span class="cl-kick">Fulfillment</span><h2>Packed With Care. Shipped Fast.</h2><p>Plain, protective packaging, tracked the whole way. We ship 7 days a week.</p></div>
  <?php echo zx_cutoff_html(); ?>
- <ol class="cl-track"><li><i></i><b>Order Placed</b><small>Confirmation by email</small></li><li><i></i><b>Packed</b><small>Sealed and padded</small></li><li><i></i><b>Shipped</b><small>Tracking sent to you</small></li><li><i></i><b>Delivered</b><small>Discreet, plain box</small></li></ol>
+ <ol class="cl-track2"><li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Confirmed</b><small>Order received</small></li><li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><b>Packed</b><small>Securely sealed</small></li><li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><b>Dispatched</b><small>Fully tracked</small></li><li><span class="ti"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Delivered</b><small>At your door</small></li></ol>
 </div></section>
 <?php /* Sample reviews stay hidden until real customer reviews replace them: add_filter("zx_show_reviews", "__return_true"); */ if (apply_filters("zx_show_reviews", false)) : ?>
 <section class="rv-s rvx" id="rv-s"><div class="wrap">
@@ -39,12 +39,12 @@
 </div>
 <script>(function(){var s=document.getElementById("rv-s");if(!s)return;var t=s.querySelector(".rv2");function g(d){var c=t.querySelector(".rc2");t.scrollBy({left:d*(c.offsetWidth+14),behavior:"smooth"})}s.querySelector(".rvp").onclick=function(){g(-1)};s.querySelector(".rvn").onclick=function(){g(1)};t.addEventListener("keydown",function(e){if(e.key==="ArrowRight")g(1);if(e.key==="ArrowLeft")g(-1)})})();</script></section>
 <?php endif; ?>
-<section class="em2 cl-sec"><div class="wrap"><div class="ecard">
- <span class="eico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span>
- <h2>Get Updates &amp; Offers</h2><p>Be first to hear about new lots, sales, discount codes and product updates.</p>
- <ul class="echips" aria-label="What you will receive"><li>New Lots</li><li>Sales</li><li>Discounts</li><li>Updates</li></ul>
- <form id="eform" novalidate><div class="efield"><input id="eml" type="email" required placeholder="you@lab.com" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Subscribe</button></div><p class="msg" id="emsg" role="status" aria-live="polite"></p></form>
- <small class="efine">By subscribing you agree to receive marketing emails from Zythex Labs about new lots, sales, discounts and updates. Unsubscribe any time. See our <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a>.</small>
+<section class="em3 cl-sec"><div class="wrap"><div class="ecard3">
+ <span class="e3k">The Zythex Network</span>
+ <h2>Stay Ahead of the Curve.</h2>
+ <p>New lot releases, exclusive offers and the latest from Zythex Labs.</p>
+ <form id="eform" novalidate><div class="efield3"><input id="eml" type="email" required placeholder="Your email address" aria-label="Email" autocomplete="email"><button class="btn" type="submit">Join the List</button></div><p class="msg" id="emsg" role="status" aria-live="polite"></p></form>
+ <small class="efine3">Marketing emails. Unsubscribe anytime. <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a>.</small>
 </div></div></section>
 <section class="faq cl-sec" id="faq"><div class="wrap">
  <div class="sh"><div><h2>Frequently Asked Questions</h2></div></div>
