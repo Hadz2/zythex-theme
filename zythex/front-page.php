@@ -1,17 +1,14 @@
 <?php get_header(); ?>
 <main id="home" class="cl"><span id="top"></span><canvas id="fx" aria-hidden="true" hidden></canvas>
-<?php if (function_exists('zx_launch_active') && zx_launch_active()) : zx_launch_hero(); else : ?>
-<section class="cl-hero"><div class="wrap">
- <div class="cl-ht">
-  <span class="cl-eye"><i></i>Research Use Only &middot; Third-Party Tested</span>
-  <h1>Precision You Can Trust. <em>Quality You Can Verify.</em></h1>
-  <p class="cl-lead">Research-grade compounds with lot-specific documentation, packed with care and shipped fast. Exclusively for laboratory research.</p>
-  <div class="btns"><a class="btn big" href="<?php echo esc_url(zx_url('shop')); ?>">Browse Products <span aria-hidden="true">&rarr;</span></a><a class="btn ghost big" href="<?php echo esc_url(zx_url('lab')); ?>"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>View Lab Results</a></div>
-  <ul class="cl-pills"><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><?php echo esc_html(zx_free_ship_text()); ?></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5L12 12l8.7-4.5M12 12v9"/></svg>Ships Within 24 Hours</li></ul>
+<?php $zx_sale = function_exists('zx_launch_active') && zx_launch_active(); if ($zx_sale) zx_launch_hero(); $zx_ht = $zx_sale ? 'h2' : 'h1'; ?>
+<section class="th"><div class="wrap">
+ <div class="th-t">
+  <<?php echo $zx_ht; ?>>Research peptides. <em>Lot by lot.</em></<?php echo $zx_ht; ?>>
+  <p>Third-party tested, with a lab report for every lot. For laboratory research only.</p>
+  <div class="btns"><a class="btn big" href="<?php echo esc_url(zx_url('shop')); ?>">Browse products <span aria-hidden="true">&rarr;</span></a><a class="btn ghost big" href="<?php echo esc_url(zx_url('lab')); ?>">Lab results</a></div>
  </div>
- <div class="cl-hv" role="img" aria-label="Three Zythex Labs research vials"><span class="cl-disc"></span><img class="v v1" src="<?php echo esc_url(ZX_IMG); ?>vz1-2.webp?v=<?php echo esc_attr(ZX_VER); ?>" alt="" aria-hidden="true"><img class="v v2" src="<?php echo esc_url(ZX_IMG); ?>vz2-2.webp?v=<?php echo esc_attr(ZX_VER); ?>" alt="" aria-hidden="true"><img class="v v3" src="<?php echo esc_url(ZX_IMG); ?>vz3-2.webp?v=<?php echo esc_attr(ZX_VER); ?>" alt="" aria-hidden="true"></div>
+ <img class="th-img" src="<?php echo esc_url(ZX_IMG); ?>trio-hero-1.webp" srcset="<?php echo esc_url(ZX_IMG); ?>trio-hero-1-m.webp 1000w, <?php echo esc_url(ZX_IMG); ?>trio-hero-1.webp 1672w" sizes="(max-width: 700px) 118vw, 1100px" width="1672" height="941" alt="Zythex Labs GHK-Cu 50mg, BPC-157 10mg and Semax 10mg research vials"<?php echo $zx_sale ? ' loading="lazy"' : ' fetchpriority="high"'; ?>>
 </div></section>
-<?php endif; ?>
 <section class="cl-trust"><div class="wrap"><ul>
  <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Third-Party Tested</b><span>Independent lab analysis</span></li>
  <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><b>Lot-Specific Reports</b><span>Published by lot number</span></li>
