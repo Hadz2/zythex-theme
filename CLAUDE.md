@@ -30,8 +30,8 @@ The WordPress + WooCommerce theme for **zythexlabs.com**, a US research-use-only
 
 ## Design rules
 - Clean light theme with a soft mint wash: ink `#111312`, emerald `#0F7B5A`.
-- Type: Satoshi 700–900 for headlines/section headings/product names (`--f-display`, loaded from Fontshare), Satoshi 600–700 for the menu and small headings, Geist 400–500 for text (`--f-body`), Geist 600 for buttons and prices, Geist Mono for lot numbers, purity, specs and countdowns (`--f-mono`, add class `mono`). Headings -0.035em, body line-height 1.6, keep mobile sizes modest.
-- Title Case for buttons and labels.
+- Type: **Switzer** for all text (`--f-sans`, loaded from Fontshare in functions.php), **Geist Mono** only for technical data: lot numbers, purity, specs, CAS/formulas, dates, codes, order/tracking numbers, the countdown (`--f-mono`, or add class `mono`). Size tokens `--t-*` and spacing `--ls-*` live in the v1.99 block of style.css. Max weight 600 (never 700–900). Headings -0.025em (small -0.015em), body line-height 1.6, inputs ≥16px, emerald text used sparingly (no split black/emerald headlines). Colors: ink #111412, secondary #626B66, muted #717A75, emerald #087B59, footer #101C17, background #F5F7F6.
+- Sentence case for headings and buttons (owner's typography spec, Dec 2026). Older templates still use Title Case; convert them when touching a page.
 - Logo is the "Zythex Labs" wordmark (`assets/img/zx-logo.png`: dark Zythex, green Labs; `zx-logo-white.png` for dark areas).
 - When the owner sends screenshots from other stores (Refined Biolabs, Amino Club, etc.), use them as a guide and make it our own. Nothing should look copied.
 - Mobile first: he checks everything on his iPhone.

@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '1.98.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '1.99.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
 // Suffix of product photo files (bpc-157-10mg-r1.webp). Bump it (-r2, -r3...) whenever the product images are regenerated, so caches fetch new files.
 define('ZX_PIMG', '-r1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
@@ -42,9 +42,9 @@ add_action('after_setup_theme', function () {
 
 add_action('wp_enqueue_scripts', function () {
     // fonts are self-hosted (assets/fonts) and declared in style.css
-    // Satoshi (display) from Fontshare, the foundry's official free web CDN; Geist + Geist Mono are self-hosted in assets/fonts
-    wp_enqueue_style('zx-satoshi', 'https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap', array(), null);
-    wp_enqueue_style('zx-style', get_stylesheet_uri(), array('zx-satoshi'), ZX_VER);
+    // Switzer from Fontshare's official web CDN (swap to self-hosted files in assets/fonts once the official zip is added); Geist Mono is self-hosted
+    wp_enqueue_style('zx-switzer', 'https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap', array(), null);
+    wp_enqueue_style('zx-style', get_stylesheet_uri(), array('zx-switzer'), ZX_VER);
     wp_enqueue_script('zx-js', get_template_directory_uri() . '/assets/js/zythex.js', array(), ZX_VER, true);
     wp_localize_script('zx-js', 'ZX', array(
         'ajax' => admin_url('admin-ajax.php'),
@@ -438,3 +438,6 @@ add_action('wp_head', function () {
     echo '<link rel="icon" type="image/png" href="' . esc_url(ZX_IMG . 'zx-favicon.png') . '">' . "\n";
     echo '<link rel="apple-touch-icon" href="' . esc_url(ZX_IMG . 'zx-icon.png') . '">' . "\n";
 }, 2);
+
+/* Preconnect to Fontshare so Switzer loads quickly */
+add_action('wp_head', function () { echo '<link rel="preconnect" href="https://api.fontshare.com" crossorigin><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>' . "\n"; }, 0);
