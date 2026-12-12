@@ -204,6 +204,10 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.93.0 =
+* Softer, barely-there mint instead of strong green.
+* Product images rebuilt with a glass reflection and contact shadow so vials sit on a surface.
+
 = 1.92.0 =
 * Emerald pastel wash across the whole site (soft mint gradient background), mint-glass header, mint photo areas on product cards and gallery, softly faded edges on the BOGO artwork.
 
