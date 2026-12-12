@@ -204,6 +204,9 @@ Requires WooCommerce. For laboratory research use only. No dosing, no human-use 
 
 
 
+= 1.98.0 =
+* Fix broken product images: resized image links WordPress builds from the swapped URL (e.g. assets/img/name-768x768.webp) are now mapped to the real photo too.
+
 = 1.97.0 =
 * Fix broken product images: product photos back in assets/img as {name}-r1.webp (the p1/ and vault2/ folders weren't served by the host). Deploy now sets folder 755 / file 644 permissions.
 

@@ -5,7 +5,8 @@
 if (!defined('ABSPATH')) exit;
 
 function zx_green_src($url) {
-    if (!is_string($url) || strpos($url, '/uploads/') === false) return false;
+    // Media Library links, and links WordPress has already pointed at the theme with a size suffix (e.g. assets/img/name-768x768.webp)
+    if (!is_string($url) || (strpos($url, '/uploads/') === false && strpos($url, '/themes/zythex/assets/img/') === false)) return false;
     static $have = null, $memo = array();
     if (isset($memo[$url])) return $memo[$url];
     if ($have === null) {
