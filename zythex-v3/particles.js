@@ -3,13 +3,13 @@
 (function () {
   if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var mobile = matchMedia("(max-width: 767px)").matches;
-  var c = mobile ? { n: 22, s: [1, 4], d: [8, 20], o: [0.18, 0.5] } : { n: 44, s: [1, 4], d: [8, 20], o: [0.18, 0.5] };
-  var colors = ["#FFFFFF", "#FFFFFF", "#BFF0E8", "#8FD9CF", "#3AA79E", "#0E7F7A"], speck = "#0B2A2C";
+  var c = mobile ? { n: 32, s: [2, 4.5], d: [6, 15], o: [0.22, 0.4] } : { n: 64, s: [2, 5], d: [6, 15], o: [0.22, 0.42] };
+  var colors = ["#0E7F7A", "#0E7F7A", "#127A72", "#3AA79E", "#3AA79E", "#8FD9CF", "#BFF0E8", "#FFFFFF"], speck = "#0B2A2C";
   var seed = 29 + (mobile ? 1 : 0);
   function r() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
   function lerp(a, t) { return a[0] + (a[1] - a[0]) * t; }
   var st = document.createElement("style");
-  st.textContent = ".zx3p{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;container-type:size}" +
+  st.textContent = ".zx3p{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30;container-type:size}" +
     ".zx3p i{position:absolute;top:-8px;border-radius:999px;opacity:0;will-change:transform,opacity;animation:zx3fall linear infinite}" +
     ".zx3p.off i{animation-play-state:paused}" +
     "@keyframes zx3fall{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:var(--o)}88%{opacity:var(--o)}100%{transform:translate3d(var(--dx),calc(100cqh + 16px),0);opacity:0}}";
