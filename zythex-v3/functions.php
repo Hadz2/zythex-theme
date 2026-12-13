@@ -11,7 +11,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.2.0');
+define('ZX3_VER', '3.2.1');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
