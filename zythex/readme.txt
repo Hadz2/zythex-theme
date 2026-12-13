@@ -2,6 +2,11 @@ Zythex Labs theme 1.39.0
 Install: Appearance > Themes > Add New > Upload Theme > choose the zip > Install > Activate.
 Requires WooCommerce. For laboratory research use only. No dosing, no human-use claims.
 
+2.03.0
+- Launch Case: nine reward cards drawn on the server (assets/case-rewards.json, weights out of 100000, random_int).
+  One opening per email; the result is saved before the case opens and retries return the same result.
+  Codes are only issued when the zx_case_redeem option is set to yes, and only for rewards checkout supports.
+
 2.02.0
 - Mix & Match: 15% off a set of 3 different compounds added from the Mix & Match tray (lab supplies excluded).
   Not combined with other offers: during the launch sale the cart uses whichever saves more. Codes can't be added to a set.

@@ -11,7 +11,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.3.0');
+define('ZX3_VER', '3.4.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
@@ -174,10 +174,11 @@ function zx3_data() {
         'nonce'       => '', // fetched fresh from the Store API (pages may be cached)
         'ajax'        => admin_url('admin-ajax.php'),
         'freeShipMin' => function_exists('zx_free_ship_min') ? (float) zx_free_ship_min() : 0,
-        // Launch Case: the parent's live prize draw (inc/leads.php). The server picks and issues the prize.
-        'prizes'      => function_exists('zx_prizes') ? array_map(function ($p) {
-            return array('n' => (string) $p['n'], 't' => (string) $p['t'], 'v' => (float) $p['v'], 'w' => (float) $p['w']);
-        }, array_values(zx_prizes())) : array(),
+        // Launch Case: the reward table the server draws from (parent inc/case.php, assets/case-rewards.json).
+        // Shown as the odds; the server draws, saves and (when redemption is on) issues the reward.
+        'caseRewards' => function_exists('zx_case_rewards') ? array_map(function ($r) {
+            return array('id' => $r['id'], 'rarity' => $r['rarity'], 'reward' => $r['reward'], 'weight' => (int) $r['weight'], 'webp' => $r['webp']);
+        }, zx_case_rewards()) : array(),
     );
 }
 

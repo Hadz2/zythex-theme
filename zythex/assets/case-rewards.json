@@ -1,0 +1,83 @@
+[
+  {
+    "id": "bogo",
+    "rarity": "Common",
+    "reward": "BOGO",
+    "weight": 65000,
+    "percent": 65,
+    "webp": "webp/01-bogo.webp",
+    "png": "png/01-bogo.png"
+  },
+  {
+    "id": "bogo-h2o",
+    "rarity": "Common",
+    "reward": "BOGO + Zythex H₂O",
+    "weight": 17000,
+    "percent": 17,
+    "webp": "webp/02-bogo-h2o.webp",
+    "png": "png/02-bogo-h2o.png"
+  },
+  {
+    "id": "bogo-ghk-cu",
+    "rarity": "Uncommon",
+    "reward": "BOGO + GHK-CU",
+    "weight": 8000,
+    "percent": 8,
+    "webp": "webp/03-bogo-ghk-cu.webp",
+    "png": "png/03-bogo-ghk-cu.png"
+  },
+  {
+    "id": "bogo-shipping",
+    "rarity": "Uncommon",
+    "reward": "BOGO + Free Shipping",
+    "weight": 5000,
+    "percent": 5,
+    "webp": "webp/04-bogo-shipping.webp",
+    "png": "png/04-bogo-shipping.png"
+  },
+  {
+    "id": "bogo-shipping-h2o",
+    "rarity": "Rare",
+    "reward": "BOGO + Free Shipping + Zythex H₂O",
+    "weight": 2750,
+    "percent": 2.75,
+    "webp": "webp/05-bogo-shipping-h2o.webp",
+    "png": "png/05-bogo-shipping-h2o.png"
+  },
+  {
+    "id": "bogo-shipping-ghk-cu",
+    "rarity": "Rare",
+    "reward": "BOGO + Free Shipping + GHK-CU",
+    "weight": 1250,
+    "percent": 1.25,
+    "webp": "webp/06-bogo-shipping-ghk-cu.webp",
+    "png": "png/06-bogo-shipping-ghk-cu.png"
+  },
+  {
+    "id": "bogo-25",
+    "rarity": "Epic",
+    "reward": "BOGO + 25% OFF",
+    "weight": 800,
+    "percent": 0.8,
+    "webp": "webp/07-bogo-25.webp",
+    "png": "png/07-bogo-25.png"
+  },
+  {
+    "id": "bogo-50",
+    "rarity": "Legendary",
+    "reward": "BOGO + 50% OFF",
+    "weight": 195,
+    "percent": 0.195,
+    "webp": "webp/08-bogo-50.webp",
+    "png": "png/08-bogo-50.png"
+  },
+  {
+    "id": "credit-800",
+    "rarity": "Mythic",
+    "reward": "$800 Store Credit",
+    "weight": 5,
+    "percent": 0.005,
+    "webp": "webp/09-credit-800.webp",
+    "png": "png/09-credit-800.png"
+  }
+]

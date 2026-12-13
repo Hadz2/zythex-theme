@@ -61,12 +61,14 @@ function zx_leads_install() {
         consent_text text,
         prize varchar(60) NOT NULL DEFAULT '',
         code varchar(40) NOT NULL DEFAULT '',
+        reward_id varchar(40) NOT NULL DEFAULT '',
+        opening varchar(64) NOT NULL DEFAULT '',
         PRIMARY KEY  (id),
         KEY src_key (source, ckey)
     ) " . $wpdb->get_charset_collate() . ";");
-    update_option('zx_leads_db', '1');
+    update_option('zx_leads_db', '2');
 }
-add_action('init', function () { if (get_option('zx_leads_db') !== '1') zx_leads_install(); });
+add_action('init', function () { if (get_option('zx_leads_db') !== '2') zx_leads_install(); }); // 2: Launch Case reward_id + opening
 
 function zx_lead_exists($source, $email) {
     global $wpdb;

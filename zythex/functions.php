@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '2.02.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '2.03.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
 // Suffix of product photo files (bpc-157-10mg-r1.webp). Bump it (-r2, -r3...) whenever the product images are regenerated, so caches fetch new files.
 define('ZX_PIMG', '-r1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
@@ -16,6 +16,7 @@ define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
 
 require_once get_template_directory() . '/inc/catalog.php';
 require_once get_template_directory() . '/inc/leads.php';
+require_once get_template_directory() . '/inc/case.php';
 require_once get_template_directory() . '/inc/affiliates.php';
 require_once get_template_directory() . '/inc/pages2.php';
 require_once get_template_directory() . '/inc/explore.php';
