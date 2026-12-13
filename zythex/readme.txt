@@ -2,6 +2,10 @@ Zythex Labs theme 1.39.0
 Install: Appearance > Themes > Add New > Upload Theme > choose the zip > Install > Activate.
 Requires WooCommerce. For laboratory research use only. No dosing, no human-use claims.
 
+2.02.0
+- Mix & Match: 15% off a set of 3 different compounds added from the Mix & Match tray (lab supplies excluded).
+  Not combined with other offers: during the launch sale the cart uses whichever saves more. Codes can't be added to a set.
+
 1.32.0
 - Sign up now asks for a password and signs the customer in right away (no emailed set-password link needed).
 - New sign in / create account screen with 21+ research-use confirmation saved on the account.

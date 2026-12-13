@@ -60,6 +60,7 @@ function zx_paid_subtotal($cart = null) {
     if (function_exists('zx_launch_active') && zx_launch_active()) { // tiers count what is actually paid after BOGO
         $u = zx_launch_units($cart); for ($i = 1; $i < count($u); $i += 2) $s -= $u[$i];
     }
+    if (function_exists('zx_mm_off')) $s -= zx_mm_off($cart); // and after the Mix & Match discount
     return $s;
 }
 

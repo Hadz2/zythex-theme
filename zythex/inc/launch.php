@@ -23,8 +23,10 @@ function zx_launch_active() {
     return $now >= (new DateTime($w['start'], $tz))->getTimestamp() && $now <= zx_launch_end_ts();
 }
 
-/** Prices of every paid unit in the cart (free gifts left out). */
+/** Prices of every paid unit in the cart (free gifts left out). When a Mix & Match set saves more
+ *  (inc/mixmatch.php), the set's vials are left out here, so BOGO only pairs the rest. */
 function zx_launch_units($cart) {
+    if (function_exists('zx_mm_applies') && zx_mm_applies($cart)) { list(, $rest) = zx_mm_split($cart); return $rest; }
     $u = array();
     foreach ($cart->get_cart() as $it) {
         if (!empty($it['zx_gift'])) continue;

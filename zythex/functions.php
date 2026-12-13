@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '2.01.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '2.02.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
 // Suffix of product photo files (bpc-157-10mg-r1.webp). Bump it (-r2, -r3...) whenever the product images are regenerated, so caches fetch new files.
 define('ZX_PIMG', '-r1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
@@ -27,6 +27,7 @@ require_once get_template_directory() . '/inc/holiday.php';
 require_once get_template_directory() . '/inc/gifts.php';
 require_once get_template_directory() . '/inc/hero.php';
 require_once get_template_directory() . '/inc/launch.php';
+require_once get_template_directory() . '/inc/mixmatch.php';
 require_once get_template_directory() . '/inc/zelle.php';
 require_once get_template_directory() . '/inc/shipping.php';
 require_once get_template_directory() . '/inc/tracking.php';
@@ -132,8 +133,9 @@ add_filter('woocommerce_add_to_cart_fragments', function ($f) {
 /* ---------- Multi-vial savings: 5% for 2 of a size, 10% for 3 or more (paused during the launch sale) ---------- */
 add_action('woocommerce_cart_calculate_fees', function ($cart) {
     if ((is_admin() && !defined('DOING_AJAX')) || (function_exists('zx_launch_active') && zx_launch_active())) return;
-    $off = 0;
+    $off = 0; $mm = function_exists('zx_mm_applies') && zx_mm_applies($cart);
     foreach ($cart->get_cart() as $item) {
+        if ($mm && !empty($item['zx_mm'])) continue; // Mix & Match set lines have their own discount
         $q = (int) $item['quantity'];
         $pct = $q >= 3 ? 0.10 : ($q >= 2 ? 0.05 : 0);
         if ($pct) $off += $item['line_subtotal'] * $pct;

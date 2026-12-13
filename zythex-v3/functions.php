@@ -11,7 +11,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.1.2');
+define('ZX3_VER', '3.2.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
@@ -23,7 +23,7 @@ add_action('wp_enqueue_scripts', function () {
     $deps = wp_styles()->registered['zx-style']->deps;
     wp_deregister_style('zx-style');
     wp_register_style('zx-style', get_template_directory_uri() . '/style.css', $deps, defined('ZX_VER') ? ZX_VER : ZX3_VER);
-    if (!zx3_file()) {
+    if (!zx3_file() && !zx3_shell_page()) {
         wp_enqueue_style('zx-style');
         // the new pages' falling particles, on the pages the parent theme still draws
         wp_enqueue_script('zx3-particles', get_stylesheet_directory_uri() . '/particles.js', array(), ZX3_VER, array('in_footer' => true, 'strategy' => 'defer'));
@@ -69,6 +69,37 @@ function zx3_file() {
     if (is_file($abs)) $file = $abs;
     return $file;
 }
+
+/* ------------------------------------------------------------------ company, help and policy pages in the v3 frame */
+
+/** WordPress pages whose own template is shown inside the v3 frame (nav, cart, footer, case). Their content,
+ *  forms and SEO stay WordPress's; zx3-shell.php puts the template's <main> into the built page-shell page.
+ *  Cart, checkout, My Account and the partner pages stay on the parent theme. */
+function zx3_shell_slugs() {
+    return (array) apply_filters('zx3_shell_slugs', array('about', 'quality-standards', 'research-notes', 'contact', 'faq',
+        'shipping-handling', 'returns-refunds', 'order-status', 'track', 'terms-of-service', 'privacy-policy', 'research-use-policy'));
+}
+function zx3_shell_page() {
+    static $on = null;
+    if ($on !== null) return $on;
+    $on = false;
+    if (is_admin() || wp_doing_ajax() || is_feed() || !is_page() || zx3_file()) return $on;
+    if (function_exists('is_account_page') && (is_account_page() || is_cart() || is_checkout())) return $on;
+    if (!is_file(ZX3_DIR . '/page-shell/index.html')) return $on;
+    return $on = in_array(get_post_field('post_name', get_queried_object_id()), zx3_shell_slugs(), true);
+}
+add_filter('template_include', function ($tpl) {
+    if (zx3_file() || !zx3_shell_page()) return $tpl;
+    $GLOBALS['zx3_shell_tpl'] = $tpl;
+    if (!defined('LITESPEED_NO_OPTM')) define('LITESPEED_NO_OPTM', true);
+    if (!defined('LITESPEED_NO_LAZY')) define('LITESPEED_NO_LAZY', true);
+    return get_stylesheet_directory() . '/zx3-shell.php';
+}, 100);
+/* the frame brings its own look: drop the parent's and WooCommerce's CSS; keep the parent's script for the forms and FAQ search */
+add_action('wp_enqueue_scripts', function () {
+    if (!zx3_shell_page()) return;
+    foreach (array('zx-style', 'zx-switzer', 'zx-account', 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'wc-blocks-style', 'wp-block-library', 'global-styles', 'classic-theme-styles') as $h) wp_dequeue_style($h);
+}, 100);
 
 /* Our extra pages (mix-match, verify) are not WordPress pages: keep WordPress from guessing a redirect for them. */
 add_filter('redirect_canonical', function ($to) { return zx3_file() ? false : $to; }, 99);
