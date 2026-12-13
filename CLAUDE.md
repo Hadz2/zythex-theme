@@ -14,6 +14,15 @@ The WordPress + WooCommerce theme for **zythexlabs.com**, a US research-use-only
 4. Commit with a plain message and push to `main`.
 5. Tell the owner in 2–3 lines what changed and what to check on his phone. He doesn't need to purge anything.
 
+## v3 theme (`zythex-v3/`, new look)
+- A child theme of `zythex` ("Zythex Labs v3" in Appearance > Themes). It only changes how these pages look: home, `/shop/`, `/product/{slug}/`, `/mix-match/`, `/lab-results/`, `/verify/`. Everything else (cart page, checkout, My Account, partner program, policies, emails, BOGO, gifts, Zelle) still runs from the parent `zythex` theme.
+- Pushes that change `zythex-v3/` run `.github/workflows/deploy-v3.yml` (same steps as deploy.yml, into `wp-content/themes/zythex-v3/`). Uploading does nothing for customers until the owner activates the theme. Once it is active, a push to main is live in about a minute, same as the parent theme.
+- `zythex-v3/site/` is a generated build, so don't edit it by hand. Its source is the Next.js app in **Hadz2/zythex-v2** (`components/v3/`, built with `NEXT_PUBLIC_ZX_TARGET=wp`). To change the look, edit there, then run `./scripts/build-wp-theme.sh <path to zythex/assets/reports.json>` in zythex-v2 and copy `wp-theme/zythex-v3/` over `zythex-v3/` here.
+- `zythex-v3/functions.php` routes those pages to the built HTML (`template_include`) wrapped in `wp_head`/`wp_footer`, and injects `window.ZXWP` (product ids, prices, stock, cart and checkout URLs). The v3 cart uses the WooCommerce Store API, so BOGO, gifts and shipping come from WooCommerce itself. Bump `ZX3_VER` and `Version:` in `zythex-v3/style.css` on changes.
+- Sale dates, gift tiers and shipping copy for v3 are in zythex-v2 `components/v3/config.ts` (LIVE_SALE / LIVE SHIPPING / LIVE_LINKS). Keep them matching `inc/launch.php` and `inc/gifts.php`.
+- The Launch Case rewards game and membership are off in v3. Don't switch them on without the owner confirming the business and legal rules.
+- To switch back: activate "Zythex Labs" in Appearance > Themes.
+
 ## Theme map
 - `style.css`: all styles. Newer blocks are appended at the bottom with `/* vX.XX ... */` comments; later blocks override earlier ones.
 - `functions.php`: core setup, cart drawer (`zx_side_cart_data`), multi-vial savings (paused during the launch sale).

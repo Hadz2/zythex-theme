@@ -1,0 +1,11 @@
+/*
+Theme Name: Zythex Labs v3
+Theme URI: https://zythexlabs.com
+Description: The v3 design for zythexlabs.com, as a child of the Zythex Labs theme. It renders the home page, shop, product pages, Mix & Match, lab results and the verification page with the new design. Everything else (cart page, checkout, accounts, partner program, policies, emails, sale and gift rules) is still run by the parent theme. Switch back to "Zythex Labs" in Appearance > Themes at any time.
+Author: Zythex Labs
+Template: zythex
+Version: 3.0.0
+Requires PHP: 7.4
+Text Domain: zythex-v3
+*/
+/* Styles for the new pages are built into site/_next. The parent theme's style.css is loaded for every other page by functions.php. */

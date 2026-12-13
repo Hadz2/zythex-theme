@@ -1,0 +1,59 @@
+name: Deploy v3 theme to zythexlabs.com
+
+# Every push to main that changes zythex-v3/ uploads the v3 child theme (it stays inactive until switched on in Appearance > Themes) to HostArmada and purges the LiteSpeed cache.
+# Needs these repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY (private key), SSH_PASSPHRASE (the key's password, if it has one), WP_PATH (e.g. /home/USER/public_html)
+on:
+  push:
+    branches: [main]
+    paths: ["zythex-v3/**", ".github/workflows/deploy-v3.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: |
+          set -e
+          find zythex-v3 -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          echo "All PHP files OK"
+
+      - name: Set up SSH
+        env:
+          KEY_PASS: ${{ secrets.SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          # cPanel keys usually have a password: unlock a copy on this runner only
+          if [ -n "$KEY_PASS" ]; then ssh-keygen -p -P "$KEY_PASS" -N "" -f ~/.ssh/id_deploy > /dev/null; fi
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<CFG
+          Host site
+            HostName ${{ secrets.SSH_HOST }}
+            Port ${{ secrets.SSH_PORT }}
+            User ${{ secrets.SSH_USER }}
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+          CFG
+
+      - name: Back up the v3 theme (keeps the last 10)
+        run: |
+          ssh site 'set -e; T="${{ secrets.WP_PATH }}/wp-content/themes"; mkdir -p ~/zythex-backups;
+            if [ -d "$T/zythex-v3" ]; then tar -czf ~/zythex-backups/zythex-v3-$(date +%Y%m%d-%H%M%S).tar.gz -C "$T" zythex-v3; fi;
+            ls -1t ~/zythex-backups/zythex-v3-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f'
+
+      - name: Upload theme
+        run: |
+          rsync -rlptz --delete --chmod=D755,F644 -e ssh zythex-v3/ "site:${{ secrets.WP_PATH }}/wp-content/themes/zythex-v3/"
+          # make sure every folder and file is readable by the web server
+          ssh site 'find "${{ secrets.WP_PATH }}/wp-content/themes/zythex-v3" -type d -exec chmod 755 {} + ; find "${{ secrets.WP_PATH }}/wp-content/themes/zythex-v3" -type f -exec chmod 644 {} +'
+
+      - name: Purge LiteSpeed cache
+        run: |
+          ssh site 'cd "${{ secrets.WP_PATH }}" && (wp litespeed-purge all 2>/dev/null || wp cache flush 2>/dev/null || echo "Purge manually: /wp-admin/admin.php?page=litespeed-toolbox")'
