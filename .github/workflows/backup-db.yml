@@ -1,0 +1,40 @@
+name: Back up the database
+
+# Run by hand (Actions > Back up the database > Run workflow). Saves a gzipped copy of the WordPress database
+# (orders, customers, products, settings) to ~/zythex-backups on the server, outside public_html. Keeps the last 5. Changes nothing on the site.
+# Needs these repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY (private key), SSH_PASSPHRASE (the key's password, if it has one), WP_PATH (e.g. /home/USER/public_html)
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: backup-db
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH
+        env:
+          KEY_PASS: ${{ secrets.SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          # cPanel keys usually have a password: unlock a copy on this runner only
+          if [ -n "$KEY_PASS" ]; then ssh-keygen -p -P "$KEY_PASS" -N "" -f ~/.ssh/id_deploy > /dev/null; fi
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<CFG
+          Host site
+            HostName ${{ secrets.SSH_HOST }}
+            Port ${{ secrets.SSH_PORT }}
+            User ${{ secrets.SSH_USER }}
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+          CFG
+
+      - name: Export the database
+        run: |
+          ssh site 'set -e; mkdir -p ~/zythex-backups; chmod 700 ~/zythex-backups; F=~/zythex-backups/db-$(date +%Y%m%d-%H%M%S).sql;
+            cd "${{ secrets.WP_PATH }}" && wp db export "$F" --quiet && gzip "$F" && chmod 600 "$F.gz";
+            ls -1t ~/zythex-backups/db-*.sql.gz | tail -n +6 | xargs -r rm -f;
+            ls -lh ~/zythex-backups/db-*.sql.gz'
