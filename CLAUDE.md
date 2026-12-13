@@ -22,6 +22,7 @@ The WordPress + WooCommerce theme for **zythexlabs.com**, a US research-use-only
 - Sale dates, gift tiers and shipping copy for v3 are in zythex-v2 `components/v3/config.ts` (LIVE_SALE / LIVE SHIPPING / LIVE_LINKS). Keep them matching `inc/launch.php` and `inc/gifts.php`.
 - The Launch Case (v3) runs on the parent's Holiday Wheel prize draw (`zx_welcome` in inc/leads.php): email entry, the server picks the prize with the published odds, issues a single-use coupon and puts it on the cart; the case only reveals it. Prizes and odds come from `zx_prizes()` via `ZXWP.prizes`. One prize per email, shared with the wheel (localStorage `zx_welcome_res`). Membership stays off in v3.
 - v3 product pages show the lot certificate animated from `assets/reports.json` (tests, purity, peak table), and parent-theme pages load `zythex-v3/particles.js` for the falling particles.
+- **LiteSpeed gotcha:** its JS minify/combine/defer and image lazy-load break the built React pages. `template_include` defines `LITESPEED_NO_OPTM` / `LITESPEED_NO_LAZY` on v3 routes and every built `<script>` gets `data-no-optimize`. After a deploy, check a v3 page in a real browser for console errors.
 - To switch back: activate "Zythex Labs" in Appearance > Themes.
 
 ## Theme map

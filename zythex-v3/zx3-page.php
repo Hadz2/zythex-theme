@@ -13,13 +13,13 @@ $ref = '(function(){var r=null;try{r=new URLSearchParams(location.search).get("r
 
 echo '<!doctype html><html' . $zx3['html'] . '><head>';
 echo '<meta charset="' . esc_attr(get_bloginfo('charset')) . '">';
-echo '<script>window.ZXWP=' . wp_json_encode(zx3_data()) . ';</script>';
+echo '<script data-no-optimize="1" data-no-defer="1" data-no-minify="1">window.ZXWP=' . wp_json_encode(zx3_data()) . ';</script>';
 echo zx3_tight('wp_head');
 echo $zx3['head'];
 echo '</head><body' . $zx3['body_attr'] . '>';
 echo zx3_tight('wp_body_open');
 echo $zx3['body'];
 // partner links: the parent theme records ?ref= on the server; this is its backup for cached pages
-echo '<script>' . $ref . '</script>';
+echo '<script data-no-optimize="1" data-no-defer="1" data-no-minify="1">' . $ref . '</script>';
 echo zx3_tight('wp_footer');
 echo '</body></html>';

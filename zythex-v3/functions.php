@@ -11,7 +11,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.1.0');
+define('ZX3_VER', '3.1.1');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
@@ -79,6 +79,11 @@ add_filter('template_include', function ($tpl) {
     if (!zx3_file()) return $tpl;
     global $wp_query;
     if ($wp_query && $wp_query->is_404()) { $wp_query->is_404 = false; status_header(200); }
+    // LiteSpeed Cache must not minify, combine, defer or lazy-load these pages: the built scripts and markup
+    // are already optimised, and React needs them exactly as built (rewriting them breaks the page).
+    // Page caching still applies.
+    if (!defined('LITESPEED_NO_OPTM')) define('LITESPEED_NO_OPTM', true);
+    if (!defined('LITESPEED_NO_LAZY')) define('LITESPEED_NO_LAZY', true);
     return get_stylesheet_directory() . '/zx3-page.php';
 }, 99);
 
@@ -156,6 +161,8 @@ function zx3_parts($file) {
     if (preg_match('#<body([^>]*)>(.*)</body>#is', $html, $m)) { $p['body_attr'] = $m[1]; $p['body'] = $m[2]; }
     // WordPress (and the SEO plugin) print the title, description and robots tags
     $p['head'] = preg_replace(array('#<title>.*?</title>#is', '#<meta[^>]+name="(description|robots)"[^>]*>#i', '#<meta charset="[^"]*"\s*/?>#i'), '', $p['head']);
+    // second line of defence if the LITESPEED_NO_OPTM constant is ignored: mark every built script as off-limits
+    foreach (array('head', 'body') as $k) $p[$k] = preg_replace('#<script(?![^>]*data-no-optimize)#i', '<script data-no-optimize="1" data-no-defer="1" data-no-minify="1"', $p[$k]);
     return $p;
 }
 
