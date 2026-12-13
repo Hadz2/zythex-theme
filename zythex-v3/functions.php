@@ -11,7 +11,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.0.0');
+define('ZX3_VER', '3.1.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
@@ -23,7 +23,11 @@ add_action('wp_enqueue_scripts', function () {
     $deps = wp_styles()->registered['zx-style']->deps;
     wp_deregister_style('zx-style');
     wp_register_style('zx-style', get_template_directory_uri() . '/style.css', $deps, defined('ZX_VER') ? ZX_VER : ZX3_VER);
-    if (!zx3_file()) wp_enqueue_style('zx-style');
+    if (!zx3_file()) {
+        wp_enqueue_style('zx-style');
+        // the new pages' falling particles, on the pages the parent theme still draws
+        wp_enqueue_script('zx3-particles', get_stylesheet_directory_uri() . '/particles.js', array(), ZX3_VER, array('in_footer' => true, 'strategy' => 'defer'));
+    }
 }, 30); // after the parent's own wp_enqueue_scripts hook (priority 20)
 
 /* ------------------------------------------------------------------ routing */
@@ -134,6 +138,10 @@ function zx3_data() {
         'nonce'       => '', // fetched fresh from the Store API (pages may be cached)
         'ajax'        => admin_url('admin-ajax.php'),
         'freeShipMin' => function_exists('zx_free_ship_min') ? (float) zx_free_ship_min() : 0,
+        // Launch Case: the parent's live prize draw (inc/leads.php). The server picks and issues the prize.
+        'prizes'      => function_exists('zx_prizes') ? array_map(function ($p) {
+            return array('n' => (string) $p['n'], 't' => (string) $p['t'], 'v' => (float) $p['v'], 'w' => (float) $p['w']);
+        }, array_values(zx_prizes())) : array(),
     );
 }
 

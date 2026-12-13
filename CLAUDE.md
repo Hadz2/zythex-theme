@@ -20,7 +20,8 @@ The WordPress + WooCommerce theme for **zythexlabs.com**, a US research-use-only
 - `zythex-v3/site/` is a generated build, so don't edit it by hand. Its source is the Next.js app in **Hadz2/zythex-v2** (`components/v3/`, built with `NEXT_PUBLIC_ZX_TARGET=wp`). To change the look, edit there, then run `./scripts/build-wp-theme.sh <path to zythex/assets/reports.json>` in zythex-v2 and copy `wp-theme/zythex-v3/` over `zythex-v3/` here.
 - `zythex-v3/functions.php` routes those pages to the built HTML (`template_include`) wrapped in `wp_head`/`wp_footer`, and injects `window.ZXWP` (product ids, prices, stock, cart and checkout URLs). The v3 cart uses the WooCommerce Store API, so BOGO, gifts and shipping come from WooCommerce itself. Bump `ZX3_VER` and `Version:` in `zythex-v3/style.css` on changes.
 - Sale dates, gift tiers and shipping copy for v3 are in zythex-v2 `components/v3/config.ts` (LIVE_SALE / LIVE SHIPPING / LIVE_LINKS). Keep them matching `inc/launch.php` and `inc/gifts.php`.
-- The Launch Case rewards game and membership are off in v3. Don't switch them on without the owner confirming the business and legal rules.
+- The Launch Case (v3) runs on the parent's Holiday Wheel prize draw (`zx_welcome` in inc/leads.php): email entry, the server picks the prize with the published odds, issues a single-use coupon and puts it on the cart; the case only reveals it. Prizes and odds come from `zx_prizes()` via `ZXWP.prizes`. One prize per email, shared with the wheel (localStorage `zx_welcome_res`). Membership stays off in v3.
+- v3 product pages show the lot certificate animated from `assets/reports.json` (tests, purity, peak table), and parent-theme pages load `zythex-v3/particles.js` for the falling particles.
 - To switch back: activate "Zythex Labs" in Appearance > Themes.
 
 ## Theme map
