@@ -1,0 +1,151 @@
+<!--meta
+{
+ "n": 11,
+ "slug": "what-is-hplc",
+ "category": "quality-testing",
+ "visual": "hplc",
+ "title": "What Is HPLC and Why Is It Used for Peptide Testing?",
+ "seo_title": "What Is HPLC? How Peptide Purity Testing Works",
+ "description": "High-performance liquid chromatography separates a peptide from its impurities. Learn how reversed-phase HPLC works, how to read a chromatogram and what limits the method.",
+ "excerpt": "How reversed-phase HPLC separates a peptide from its impurities, and how to read the chromatogram it produces.",
+ "alt": "Illustration of an HPLC chromatogram with a main peak and smaller impurity peaks",
+ "answer": "High-performance liquid chromatography (HPLC) is a laboratory technique that separates the components of a mixture by pumping it through a packed column. For peptides, reversed-phase HPLC separates the target peptide from related impurities by hydrophobicity. A UV detector records each component as a peak, and the peak areas are used to calculate purity.",
+ "takeaways": [
+  "HPLC separates a mixture by passing it through a column under high pressure.",
+  "Reversed-phase HPLC separates peptides mainly by hydrophobicity.",
+  "Peptides are usually detected by UV absorbance at around 210 to 220 nm.",
+  "The chromatogram shows retention time on one axis and detector response on the other.",
+  "Results depend on the method, which should be validated and clearly stated."
+ ],
+ "faqs": [
+  [
+   "What does 'reversed-phase' mean?",
+   "In reversed-phase chromatography the column packing is hydrophobic and the mobile phase is relatively polar. More hydrophobic molecules stick longer and leave the column later."
+  ],
+  [
+   "What is retention time?",
+   "The time between injection and the top of a component's peak. Under fixed conditions it is characteristic of a compound, but it is not proof of identity on its own."
+  ],
+  [
+   "Why is trifluoroacetic acid used in peptide HPLC?",
+   "Small amounts of acids such as TFA improve peak shape by pairing with charged groups on the peptide. It is also one reason TFA can remain as a counter-ion in purified peptides."
+  ],
+  [
+   "Can HPLC confirm identity?",
+   "Only partly. Matching the retention time of a reference standard supports identity, but mass spectrometry is normally used to confirm the molecular mass."
+  ]
+ ],
+ "refs": [
+  {
+   "t": "Mant CT, Chen Y, Yan Z, et al. HPLC analysis and purification of peptides. <i>Methods Mol Biol</i>. 2007;386:3-55.",
+   "u": "https://doi.org/10.1007/978-1-59745-430-8_1",
+   "v": 1
+  },
+  {
+   "t": "Aguilar MI. Reversed-phase high-performance liquid chromatography. <i>Methods Mol Biol</i>. 2004;251:9-22.",
+   "u": "https://doi.org/10.1385/1-59259-742-4:9",
+   "v": 1
+  },
+  {
+   "t": "D'Hondt M, Bracke N, Taevernier L, et al. Related impurities in peptide medicines. <i>J Pharm Biomed Anal</i>. 2014;101:2-30.",
+   "u": "https://doi.org/10.1016/j.jpba.2014.06.012",
+   "v": 1
+  },
+  {
+   "t": "International Council for Harmonisation. ICH Q2(R2) Guideline: Validation of Analytical Procedures.",
+   "u": "https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf",
+   "v": 1
+  },
+  {
+   "t": "Eurachem. The Fitness for Purpose of Analytical Methods: A Laboratory Guide to Method Validation and Related Topics.",
+   "u": "https://www.eurachem.org/index.php/publications/guides/mv",
+   "v": 1
+  },
+  {
+   "t": "McCarthy D, Han Y, Carrick K, et al. Reference Standards to Support Quality of Synthetic Peptide Therapeutics. <i>Pharm Res</i>. 2023;40(6):1317-1328.",
+   "u": "https://doi.org/10.1007/s11095-023-03493-1",
+   "v": 1
+  }
+ ],
+ "related": [
+  "what-does-99-percent-peptide-purity-mean",
+  "what-is-mass-spectrometry",
+  "how-to-read-a-peptide-coa"
+ ],
+ "tags": [
+  "HPLC",
+  "analytical methods",
+  "purity"
+ ]
+}
+-->
+<p>If a certificate of analysis gives a purity figure for a peptide, it almost certainly comes from high-performance liquid chromatography, or HPLC. The technique is the workhorse of peptide analysis and purification. This article explains how it works, how to read the chromatogram it produces and where its limits lie.</p>
+
+<h2>Chromatography in one paragraph</h2>
+<p>Chromatography separates the components of a mixture by passing them through a system with two phases: a stationary phase that stays in place and a mobile phase that flows through it. Components that interact more strongly with the stationary phase move more slowly. Given enough length and the right conditions, components that started mixed together emerge one after another. HPLC uses columns packed with very small particles and pumps the mobile phase at high pressure, giving fast, sharp separations.</p>
+
+<h2>Reversed-phase HPLC for peptides</h2>
+<p>The most common mode for peptides is reversed-phase HPLC (RP-HPLC)<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup><sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>:</p>
+<ul>
+<li><strong>Stationary phase.</strong> Silica particles coated with hydrophobic chains, most often eighteen-carbon (C18) chains.</li>
+<li><strong>Mobile phase.</strong> Water and an organic solvent, typically acetonitrile, each containing a small amount of acid such as trifluoroacetic acid (TFA) or formic acid.</li>
+<li><strong>Gradient.</strong> The run starts with mostly water and gradually increases the proportion of organic solvent. Peptides bind to the hydrophobic surface at first, then release as the solvent becomes strong enough to carry them.</li>
+</ul>
+<p>Separation depends mainly on hydrophobicity: more hydrophobic peptides are retained longer. Because hydrophobicity depends on sequence, even a one-residue change can shift retention time. That sensitivity is what allows HPLC to separate a target peptide from closely related impurities.</p>
+<p>The acid in the mobile phase pairs with positively charged groups on the peptide, improving peak shape. This ion-pairing is one reason purified peptides often carry trifluoroacetate as a counter-ion; see <a href="/learn/peptide-salt-forms/">peptide salt forms</a>.</p>
+
+<h2>Detection</h2>
+<p>As components leave the column, they pass through a detector. For peptides, the most common is a UV detector set at about 210–220 nm, where the peptide bond absorbs light<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>. Some methods also monitor around 280 nm, where the aromatic side chains of tryptophan and tyrosine absorb. Because every peptide bond absorbs at low wavelengths, detection at about 214 nm gives a broadly similar response for a peptide and its related impurities, which is why area percentages are a reasonable measure of purity.</p>
+<p>HPLC can also be coupled directly to a mass spectrometer (LC-MS), which adds mass information to each peak. See <a href="/learn/what-is-mass-spectrometry/">what mass spectrometry is</a>.</p>
+
+<h2>Reading a chromatogram</h2>
+<div data-zxl="chromatogram"></div>
+<p>A chromatogram plots detector response (vertical axis) against time (horizontal axis). Key features:</p>
+<table>
+<thead><tr><th>Feature</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Baseline</td><td>Detector signal when nothing is eluting; should be flat and stable</td></tr>
+<tr><td>Solvent front / injection peak</td><td>Disturbance near the start of the run; not part of purity</td></tr>
+<tr><td>Main peak</td><td>The target peptide; the largest peak in a pure sample</td></tr>
+<tr><td>Minor peaks</td><td>Impurities; each has its own retention time and area</td></tr>
+<tr><td>Retention time</td><td>Time at the peak maximum; characteristic under fixed conditions</td></tr>
+<tr><td>Peak area</td><td>Integrated signal; proportional to amount for a given response</td></tr>
+<tr><td>Peak shape</td><td>Ideally sharp and symmetrical; shoulders or tailing can hide impurities</td></tr>
+</tbody>
+</table>
+<p>Purity is usually calculated as the main peak's area as a percentage of all integrated peak areas. The worked example in <a href="/learn/what-does-99-percent-peptide-purity-mean/">what 99% purity means</a> shows this step by step.</p>
+
+<h2>What HPLC can and cannot tell you</h2>
+<h3>Strengths</h3>
+<ul>
+<li>Separates closely related peptide impurities, such as deletion and truncated sequences<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>.</li>
+<li>Quantifies relative amounts precisely.</li>
+<li>Scales from analysis to purification: preparative HPLC is the standard way to purify synthetic peptides.</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+<li><strong>Co-elution.</strong> An impurity that leaves the column with the main peak is invisible.</li>
+<li><strong>Invisible components.</strong> Water, many salts and non-UV-absorbing substances do not appear.</li>
+<li><strong>Identity.</strong> Retention time alone does not prove what a peak is. Comparison with a reference standard or mass spectrometry is needed.</li>
+<li><strong>Method dependence.</strong> Purity depends on the column, gradient, wavelength and integration settings.</li>
+</ul>
+
+<h2>Method validation</h2>
+<p>In regulated work, an analytical procedure must be validated to show it is fit for purpose. The ICH Q2(R2) guideline describes the characteristics to evaluate, including specificity, linearity, accuracy, precision, range and limits of detection and quantitation<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>. Eurachem's guide to method validation sets out the same ideas for analytical laboratories more broadly<sup class="zxl-cite"><a href="#ref-5" aria-label="Reference 5">5</a></sup>. For peptide medicines, methods are also tied to qualified reference standards<sup class="zxl-cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>.</p>
+<p>A research certificate rarely includes validation data. What you can reasonably expect is the method name, column type, wavelength and chromatogram, so that the result can be understood and, if needed, questioned.</p>
+
+<h2>HPLC in purification</h2>
+<p>The same principle used to measure purity is used to achieve it. After synthesis, crude peptide is loaded onto a larger preparative column, and fractions containing the target peak are collected, combined and freeze-dried. The purity achievable depends on how well the target separates from its closest impurities. This explains why certain sequences are harder to purify than others, and why purity specifications vary between peptides.</p>
+
+<h2>Key terms in this article</h2>
+<ul>
+<li><strong>Stationary phase.</strong> The material packed inside the column, such as silica coated with C18 chains, with which components interact.</li>
+<li><strong>Mobile phase.</strong> The liquid pumped through the column; for peptides, usually water and acetonitrile with a small amount of acid.</li>
+<li><strong>Gradient.</strong> A gradual change in mobile-phase composition during a run, used to elute components of different hydrophobicity.</li>
+<li><strong>Ion pairing.</strong> The association of an acid such as TFA with charged groups on a peptide, which improves peak shape.</li>
+<li><strong>Preparative HPLC.</strong> HPLC on a larger scale used to purify material rather than only to measure it.</li>
+<li><strong>LC-MS.</strong> Liquid chromatography coupled to mass spectrometry, which gives a mass for each separated peak.</li>
+</ul>
+
+<h2>Summary</h2>
+<p>HPLC separates a peptide from its impurities on a hydrophobic column and records them as peaks. The main peak's share of the total area is the purity figure on most certificates. Understanding the chromatogram, the method and the limits of UV detection turns that figure into meaningful information. To see how HPLC appears on a certificate, use the interactive <a href="/learn/how-to-read-a-peptide-coa/">COA reading guide</a>.</p>

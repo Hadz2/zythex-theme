@@ -1,0 +1,167 @@
+<!--meta
+{
+ "n": 27,
+ "slug": "peptide-molecular-weight",
+ "category": "laboratory-education",
+ "visual": "mw",
+ "title": "How Is the Molecular Weight of a Peptide Calculated?",
+ "seo_title": "How Is Peptide Molecular Weight Calculated? Average vs. Monoisotopic",
+ "description": "How to calculate a peptide's molecular formula and weight from its sequence, the difference between average and monoisotopic mass, and how modifications and salts change the numbers.",
+ "excerpt": "From sequence to formula to mass: residue masses, the water lost with each bond, average versus monoisotopic values and the effect of salts.",
+ "alt": "Illustration of amino-acid beads adding up to a molecular weight figure",
+ "answer": "A peptide's molecular weight is calculated by adding the masses of its amino acid residues and one molecule of water for the free ends, because each peptide bond releases a water molecule. Modifications such as acetylation or amidation are then added or subtracted. Average molecular weight uses standard atomic weights; monoisotopic mass uses the mass of the most abundant isotope of each element.",
+ "takeaways": [
+  "Peptide mass = sum of residue masses + one water (for the terminal H and OH).",
+  "Each peptide bond releases one water (about 18.02 Da).",
+  "Average mass uses standard atomic weights; monoisotopic mass uses the most abundant isotopes.",
+  "End modifications change the mass: acetylation adds about 42 Da, amidation subtracts about 1 Da.",
+  "Counter-ions and water change the formula weight of the solid, not the mass of the peptide."
+ ],
+ "faqs": [
+  [
+   "Why do different sources give slightly different molecular weights?",
+   "They may use average or monoisotopic mass, different rounding, or describe a salt form rather than the free peptide. Always check which value is quoted."
+  ],
+  [
+   "Which value should match a mass spectrometry result?",
+   "High-resolution instruments usually report monoisotopic masses; lower-resolution or deconvoluted results are often closer to average mass. The COA should state which is used."
+  ],
+  [
+   "Does the salt form change the molecular weight?",
+   "It changes the formula weight of the solid salt, which includes the counter-ions. The mass of the peptide molecule itself, as seen by mass spectrometry, is unchanged."
+  ],
+  [
+   "Where can I check a peptide's formula?",
+   "Public databases such as PubChem list molecular formulas and computed weights for many peptides."
+  ]
+ ],
+ "refs": [
+  {
+   "t": "Prohaska T, Irrgeher J, Benefield J, et al. Standard atomic weights of the elements 2021 (IUPAC Technical Report). <i>Pure Appl Chem</i>. 2022;94(5):573-600.",
+   "u": "https://doi.org/10.1515/pac-2019-0603",
+   "v": 1
+  },
+  {
+   "t": "Kim S, Chen J, Cheng T, et al. PubChem 2023 update. <i>Nucleic Acids Res</i>. 2023;51(D1):D1373-D1380.",
+   "u": "https://doi.org/10.1093/nar/gkac956",
+   "v": 1
+  },
+  {
+   "t": "Aebersold R, Mann M. Mass spectrometry-based proteomics. <i>Nature</i>. 2003;422(6928):198-207.",
+   "u": "https://doi.org/10.1038/nature01511",
+   "v": 1
+  },
+  {
+   "t": "Fenn JB, Mann M, Meng CK, et al. Electrospray ionization for mass spectrometry of large biomolecules. <i>Science</i>. 1989;246(4926):64-71.",
+   "u": "https://doi.org/10.1126/science.2675315",
+   "v": 1
+  },
+  {
+   "t": "National Center for Biotechnology Information. PubChem Compound Summary for CID 9941957, BPC 157.",
+   "u": "https://pubchem.ncbi.nlm.nih.gov/compound/9941957",
+   "v": 1
+  },
+  {
+   "t": "Sikora K, Jaśkiewicz M, Neubauer D, et al. The Role of Counter-Ions in Peptides-An Overview. <i>Pharmaceuticals (Basel)</i>. 2020;13(12).",
+   "u": "https://doi.org/10.3390/ph13120442",
+   "v": 1
+  }
+ ],
+ "related": [
+  "what-is-mass-spectrometry",
+  "peptide-salt-forms",
+  "how-to-read-a-peptide-coa"
+ ],
+ "tags": [
+  "molecular weight",
+  "mass",
+  "calculation"
+ ]
+}
+-->
+<p>Every certificate of analysis for a peptide compares a measured mass with a theoretical one. Understanding how that theoretical value is calculated lets you check it yourself, recognise when two sources disagree for legitimate reasons and spot errors. This article walks through the calculation from sequence to mass.</p>
+
+<h2>From amino acids to residues</h2>
+<p>When two amino acids join to form a peptide bond, a molecule of water (H<sub>2</sub>O) is released; see <a href="/learn/what-are-peptides/">what peptides are</a>. In a chain of n amino acids, there are n − 1 peptide bonds and therefore n − 1 waters lost.</p>
+<p>A convenient way to handle this is to use <strong>residue masses</strong>: the mass of each amino acid minus one water. A peptide's mass is then:</p>
+<p class="zxl-eq">Peptide mass = sum of residue masses + mass of one H<sub>2</sub>O</p>
+<p>The single added water accounts for the hydrogen on the free N-terminal amine and the hydroxyl on the free C-terminal carboxyl.</p>
+
+<h2>Average and monoisotopic mass</h2>
+<p>Most elements exist as a mixture of isotopes. Carbon, for example, is about 99% carbon-12 and about 1% carbon-13. This gives two ways of calculating mass:</p>
+<table>
+<thead><tr><th></th><th>Average mass</th><th>Monoisotopic mass</th></tr></thead>
+<tbody>
+<tr><td>Based on</td><td>Standard atomic weights (natural isotope mixture)</td><td>Most abundant isotope of each element (¹²C, ¹H, ¹⁴N, ¹⁶O, ³²S)</td></tr>
+<tr><td>Example for carbon</td><td>about 12.011</td><td>12.000 (exactly, by definition)</td></tr>
+<tr><td>Used for</td><td>Weighing, molar calculations, low-resolution MS</td><td>High-resolution MS</td></tr>
+</tbody>
+</table>
+<p>Standard atomic weights are maintained and periodically revised by IUPAC's Commission on Isotopic Abundances and Atomic Weights<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>. Because heavier isotopes add a little mass, the average mass of a peptide is always higher than its monoisotopic mass, and the gap grows with size. For BPC-157 (C<sub>62</sub>H<sub>98</sub>N<sub>16</sub>O<sub>22</sub>), PubChem lists a molecular weight of about 1419.5 g/mol and a monoisotopic mass of about 1418.70 Da<sup class="zxl-cite"><a href="#ref-5" aria-label="Reference 5">5</a></sup>.</p>
+
+<h2>A worked example: GHK</h2>
+<p>Consider the tripeptide Gly-His-Lys. Using approximate average residue masses:</p>
+<table>
+<thead><tr><th>Component</th><th>Average residue mass (Da)</th></tr></thead>
+<tbody>
+<tr><td>Glycine residue (C<sub>2</sub>H<sub>3</sub>NO)</td><td>57.05</td></tr>
+<tr><td>Histidine residue (C<sub>6</sub>H<sub>7</sub>N<sub>3</sub>O)</td><td>137.14</td></tr>
+<tr><td>Lysine residue (C<sub>6</sub>H<sub>12</sub>N<sub>2</sub>O)</td><td>128.17</td></tr>
+<tr><td>Water (H<sub>2</sub>O)</td><td>18.02</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>340.38</strong></td></tr>
+</tbody>
+</table>
+<p>The result matches the molecular weight listed by PubChem for GHK, about 340.38 g/mol, and the formula C<sub>14</sub>H<sub>24</sub>N<sub>6</sub>O<sub>4</sub><sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>. See our profile of <a href="/learn/what-is-ghk-cu/">GHK-Cu</a> for how copper binding changes the formula.</p>
+
+<h2>Modifications</h2>
+<p>Many peptides carry modifications at their ends or side chains, each with a characteristic mass change:</p>
+<table>
+<thead><tr><th>Modification</th><th>Change in formula</th><th>Approximate mass change</th></tr></thead>
+<tbody>
+<tr><td>N-terminal acetylation</td><td>+C<sub>2</sub>H<sub>2</sub>O</td><td>+42.04 Da</td></tr>
+<tr><td>C-terminal amidation</td><td>−O +NH (OH replaced by NH<sub>2</sub>)</td><td>−0.98 Da</td></tr>
+<tr><td>Disulfide bond</td><td>−H<sub>2</sub></td><td>−2.02 Da</td></tr>
+<tr><td>Methionine oxidation</td><td>+O</td><td>+16.00 Da</td></tr>
+<tr><td>Deamidation (Asn → Asp)</td><td>−NH +O</td><td>+0.98 Da</td></tr>
+<tr><td>Phosphorylation</td><td>+HPO<sub>3</sub></td><td>+79.98 Da</td></tr>
+</tbody>
+</table>
+<p>These changes are what make mass spectrometry so useful for spotting modifications and degradation; see <a href="/learn/peptide-degradation/">peptide degradation</a>. The TB-500 profile in this library uses the acetylation value to calculate the mass of Ac-LKKTETQ; see <a href="/learn/what-is-tb-500-thymosin-beta-4/">TB-500 and thymosin beta-4</a>.</p>
+
+<h2>What mass spectrometry actually measures</h2>
+<p>A mass spectrometer measures the mass-to-charge ratio of ions, not the mass of the neutral molecule directly. In electrospray ionisation, a peptide usually carries one or more extra protons, so the observed m/z values must be converted back to the neutral mass<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>. High-resolution instruments resolve the individual isotope peaks, and the first peak of the cluster corresponds to the monoisotopic mass. Proteomics relies on exactly these calculations to identify peptides from their measured masses<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>. See <a href="/learn/what-is-mass-spectrometry/">mass spectrometry</a> for more on charge states.</p>
+
+<h2>Molecular weight versus formula weight of a salt</h2>
+<p>A peptide supplied as a salt contains counter-ions such as acetate or trifluoroacetate. The formula weight of the solid salt includes them, and can be considerably higher than the peptide's own molecular weight, especially for peptides with several basic residues<sup class="zxl-cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>. Mass spectrometry, however, sees the peptide ion, not the salt. This explains why a certificate might list one formula weight for the material and a different theoretical mass for the identity test. Both can be correct. See <a href="/learn/peptide-salt-forms/">peptide salt forms</a>.</p>
+
+<h2>Checking a certificate</h2>
+<ol>
+<li>Write out the sequence and modifications.</li>
+<li>Look up or calculate the formula; public databases such as PubChem are a good starting point<sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>.</li>
+<li>Calculate the average and monoisotopic masses.</li>
+<li>Compare with the theoretical mass on the certificate, noting which type it uses.</li>
+<li>Compare the measured mass with the theoretical value, allowing for the instrument's accuracy.</li>
+</ol>
+<p>See <a href="/learn/how-to-read-a-peptide-coa/">how to read a peptide COA</a> for where these numbers appear.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Adding whole amino acid masses without subtracting the water lost in each peptide bond.</li>
+<li>Comparing a monoisotopic measurement with an average theoretical mass, or the reverse.</li>
+<li>Forgetting end modifications such as acetylation or amidation.</li>
+<li>Using the formula weight of a salt when the mass of the peptide ion is needed.</li>
+<li>Reading an m/z value as a molecular mass without accounting for charge.</li>
+</ul>
+
+<h2>Key terms in this article</h2>
+<ul>
+<li><strong>Dalton (Da).</strong> The unit of molecular mass; one twelfth of the mass of a carbon-12 atom.</li>
+<li><strong>Standard atomic weight.</strong> The average mass of an element's atoms in normal terrestrial materials, published by IUPAC.</li>
+<li><strong>Isotope.</strong> A form of an element with a different number of neutrons and therefore a different mass.</li>
+<li><strong>Isotope cluster.</strong> The group of peaks in a mass spectrum produced by molecules containing different numbers of heavier isotopes.</li>
+<li><strong>Deconvolution.</strong> Converting a series of multiply charged ions in a mass spectrum into a single neutral mass.</li>
+<li><strong>Formula weight.</strong> The mass of the formula unit of a substance, which for a peptide salt includes the counter-ions.</li>
+</ul>
+
+<h2>Summary</h2>
+<p>A peptide's mass is the sum of its residue masses plus one water, adjusted for any modifications. Average and monoisotopic masses differ because of natural isotopes, and salts change the formula weight of the solid without changing the peptide's own mass. With these rules, the theoretical masses on a certificate can be checked in a few minutes.</p>

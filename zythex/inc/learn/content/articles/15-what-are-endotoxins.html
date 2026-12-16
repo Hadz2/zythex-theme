@@ -1,0 +1,149 @@
+<!--meta
+{
+ "n": 15,
+ "slug": "what-are-endotoxins",
+ "category": "quality-testing",
+ "visual": "endotoxin",
+ "title": "What Are Endotoxins and Why Are They Tested?",
+ "seo_title": "What Are Endotoxins? LAL and rFC Testing Explained",
+ "description": "Endotoxins are lipopolysaccharides from Gram-negative bacteria. Learn what they are, why they matter in research, how LAL and recombinant factor C tests work and why purity does not cover them.",
+ "excerpt": "What lipopolysaccharide is, why tiny amounts can affect cell experiments and how endotoxin tests work.",
+ "alt": "Illustration of a bacterial outer membrane with lipopolysaccharide molecules",
+ "answer": "Endotoxins are lipopolysaccharides (LPS), molecules from the outer membrane of Gram-negative bacteria. They are potent activators of the immune system, even in tiny amounts, and they survive many treatments that kill bacteria. They are measured with tests based on horseshoe crab blood (LAL) or recombinant factor C, and reported in endotoxin units (EU).",
+ "takeaways": [
+  "Endotoxins are lipopolysaccharides from the outer membrane of Gram-negative bacteria.",
+  "Lipid A, the membrane-anchored part of LPS, is responsible for most of its biological activity.",
+  "Endotoxins are heat-stable and are not reliably removed by standard sterilisation or filtration.",
+  "They are measured by LAL or recombinant factor C assays and reported in endotoxin units.",
+  "HPLC purity does not detect endotoxin; it must be tested separately."
+ ],
+ "faqs": [
+  [
+   "Are endotoxins the same as bacteria?",
+   "No. Endotoxins are molecules from the bacterial cell wall. They remain active after the bacteria are dead, so a sterile sample can still contain endotoxin."
+  ],
+  [
+   "What is an endotoxin unit (EU)?",
+   "A unit of biological activity defined against a reference endotoxin standard. Results are usually expressed as EU per milligram or per millilitre of sample."
+  ],
+  [
+   "What is the difference between LAL and rFC tests?",
+   "LAL uses a lysate of blood cells from horseshoe crabs, which clots in the presence of endotoxin. rFC uses a recombinant version of factor C, the first protein in that clotting cascade, and does not need horseshoe crab blood."
+  ],
+  [
+   "Why do endotoxins matter for laboratory research?",
+   "Cells of the immune system and many other cell types respond to very small amounts of LPS. Contamination can therefore cause effects that are wrongly attributed to the substance being studied."
+  ]
+ ],
+ "refs": [
+  {
+   "t": "Raetz CR, Whitfield C. Lipopolysaccharide endotoxins. <i>Annu Rev Biochem</i>. 2002;71:635-700.",
+   "u": "https://doi.org/10.1146/annurev.biochem.71.110601.135414",
+   "v": 1
+  },
+  {
+   "t": "Park BS, Song DH, Kim HM, et al. The structural basis of lipopolysaccharide recognition by the TLR4-MD-2 complex. <i>Nature</i>. 2009;458(7242):1191-5.",
+   "u": "https://doi.org/10.1038/nature07830",
+   "v": 1
+  },
+  {
+   "t": "Levin J, Bang FB. Clottable protein in Limulus; its localization and kinetics of its coagulation by endotoxin. <i>Thromb Diath Haemorrh</i>. 1968;19(1):186-97.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/5690028/",
+   "v": 1
+  },
+  {
+   "t": "Ding JL, Ho B. Endotoxin detection--from limulus amebocyte lysate to recombinant factor C. <i>Subcell Biochem</i>. 2010;53:187-208.",
+   "u": "https://doi.org/10.1007/978-90-481-9078-2_9",
+   "v": 1
+  },
+  {
+   "t": "U.S. Food and Drug Administration. Guidance for Industry. Pyrogen and Endotoxins Testing: Questions and Answers.",
+   "u": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-pyrogen-and-endotoxins-testing-questions-and-answers",
+   "v": 1
+  },
+  {
+   "t": "Schwarz H, Schmittner M, Duschl A, et al. Residual endotoxin contaminations in recombinant proteins are sufficient to activate human CD1c+ dendritic cells. <i>PLoS One</i>. 2014;9(12):e113840.",
+   "u": "https://doi.org/10.1371/journal.pone.0113840",
+   "v": 1
+  }
+ ],
+ "related": [
+  "purity-vs-sterility",
+  "how-to-read-a-peptide-coa",
+  "why-third-party-testing-matters"
+ ],
+ "tags": [
+  "endotoxin",
+  "LAL",
+  "contamination"
+ ]
+}
+-->
+<p>Endotoxin is one of the most important contaminants in biological research, and one of the most misunderstood. It cannot be seen, it is not detected by the HPLC methods used to measure peptide purity, and it survives many of the treatments that kill bacteria. This article explains what endotoxins are, why they matter and how they are measured.</p>
+
+<h2>What endotoxins are</h2>
+<p>Gram-negative bacteria, a large group that includes <em>Escherichia coli</em>, have an outer membrane covered with lipopolysaccharide (LPS). LPS is what scientists mean by "endotoxin". The name dates from early studies that found the toxic activity was bound to the bacterial cell rather than secreted.</p>
+<p>An LPS molecule has three parts<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>:</p>
+<ol>
+<li><strong>Lipid A</strong>, a phosphorylated sugar backbone carrying several fatty acid chains, which anchors LPS in the membrane and is responsible for most of its biological activity.</li>
+<li><strong>The core oligosaccharide</strong>, a short chain of sugars attached to lipid A.</li>
+<li><strong>The O-antigen</strong>, a longer, variable chain of repeating sugar units that differs between bacterial strains.</li>
+</ol>
+<p>Because LPS is part of the bacterial structure, it is released when bacteria die or divide. Bacteria do not need to be present or alive for endotoxin to be present.</p>
+
+<h2>Why such small amounts matter</h2>
+<p>Many organisms have evolved highly sensitive systems for detecting LPS, because it signals bacterial infection. In mammals, LPS is recognised by a receptor complex formed by Toll-like receptor 4 (TLR4) and its partner MD-2. Structural work has shown how lipid A fits into a pocket in MD-2 and brings two receptor complexes together to start signalling<sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>.</p>
+<p>For laboratory research, the consequence is that very low levels of endotoxin can activate cells. A study of recombinant protein preparations found that residual endotoxin, at levels present in commercially available proteins, was sufficient to activate human dendritic cells in culture<sup class="zxl-cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>. Effects caused by contamination can then be mistakenly attributed to the substance under study. This is why endotoxin is a quality attribute for materials used in cell-based work, not only for medicines.</p>
+
+<h2>Why endotoxins are hard to remove</h2>
+<ul>
+<li><strong>Heat stability.</strong> LPS withstands temperatures that kill bacteria. Standard autoclaving does not reliably destroy it; glassware is depyrogenated with prolonged dry heat at much higher temperatures.</li>
+<li><strong>Filtration.</strong> LPS molecules and small aggregates are far smaller than bacteria, so sterilising filters that remove bacteria do not reliably remove endotoxin.</li>
+<li><strong>Persistence.</strong> Endotoxin can enter a product from water, reagents, equipment or handling at any stage.</li>
+</ul>
+<p>Preventing contamination, by controlling water quality, materials and processes, is generally more effective than trying to remove endotoxin afterwards.</p>
+
+<h2>How endotoxin is measured</h2>
+<h3>The Limulus amebocyte lysate (LAL) test</h3>
+<p>In the 1960s, Frederik Bang and Jack Levin found that blood cells (amebocytes) from the Atlantic horseshoe crab, <em>Limulus polyphemus</em>, form a clot in the presence of endotoxin<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>. A lysate of these cells became the basis of the LAL test, which detects endotoxin through an enzyme cascade. Common formats include:</p>
+<table>
+<thead><tr><th>Format</th><th>Readout</th></tr></thead>
+<tbody>
+<tr><td>Gel-clot</td><td>Whether a firm gel forms at a given dilution</td></tr>
+<tr><td>Turbidimetric</td><td>Increase in cloudiness over time</td></tr>
+<tr><td>Chromogenic</td><td>Colour released from a synthetic substrate</td></tr>
+</tbody>
+</table>
+<h3>Recombinant factor C (rFC)</h3>
+<p>Factor C is the first enzyme in the horseshoe crab clotting cascade and is directly activated by endotoxin. Recombinant factor C assays use a laboratory-made version of the enzyme with a fluorescent substrate. They avoid the need for horseshoe crab blood and are not triggered by some non-endotoxin substances that can activate the full LAL cascade<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>.</p>
+<h3>Guidance and units</h3>
+<p>The U.S. Food and Drug Administration has published guidance answering common questions on pyrogen and endotoxin testing, including the use of these methods<sup class="zxl-cite"><a href="#ref-5" aria-label="Reference 5">5</a></sup>. Results are expressed in endotoxin units (EU), a measure of activity defined against a reference standard, typically per milligram of material or per millilitre of solution.</p>
+
+<h2>Interference</h2>
+<p>Endotoxin tests are biological assays and can be affected by the sample itself. Some substances inhibit the reaction (giving falsely low results) and others enhance it (giving falsely high results). Laboratories check for this by adding a known amount of endotoxin to the sample, a "spike", and confirming that it is recovered. A well-reported endotoxin result states the method, the units and the detection limit, and confirms that interference was checked.</p>
+
+<h2>Endotoxin on a certificate of analysis</h2>
+<p>Most research peptide certificates focus on identity and purity. Endotoxin appears only if it was tested. When it is reported, look for:</p>
+<ul>
+<li>the method (gel-clot, kinetic chromogenic, turbidimetric or rFC);</li>
+<li>the result with units, for example "&lt; X EU/mg";</li>
+<li>the detection limit or sensitivity;</li>
+<li>evidence that the test was valid for the sample.</li>
+</ul>
+<p>Our <a href="/learn/how-to-read-a-peptide-coa/">COA reading guide</a> shows where these results sit on a certificate.</p>
+
+<h2>Purity, sterility and endotoxin are separate</h2>
+<p>A peptide can be 99% pure by HPLC and still contain endotoxin, because HPLC with UV detection does not measure LPS. A sample can also be sterile, containing no living microorganisms, and still contain endotoxin left behind by bacteria killed earlier. Each property needs its own test. Our article on <a href="/learn/purity-vs-sterility/">purity versus sterility</a> sets these out side by side, and <a href="/learn/why-third-party-testing-matters/">why third-party testing matters</a> discusses how to judge test reports.</p>
+
+<h2>Key terms in this article</h2>
+<ul>
+<li><strong>Gram-negative bacteria.</strong> Bacteria with an outer membrane containing lipopolysaccharide, such as Escherichia coli.</li>
+<li><strong>Lipid A.</strong> The membrane-anchored, fatty-acid-bearing part of lipopolysaccharide responsible for most of its activity.</li>
+<li><strong>Pyrogen.</strong> A substance that can cause fever. Endotoxins are the best-known pyrogens.</li>
+<li><strong>Depyrogenation.</strong> Removal or destruction of pyrogens, for example by prolonged dry heat at high temperature for glassware.</li>
+<li><strong>Spike recovery.</strong> Adding a known amount of endotoxin to a sample to check that the test can detect it, revealing interference.</li>
+<li><strong>TLR4-MD-2.</strong> The receptor complex through which mammalian cells recognise lipopolysaccharide.</li>
+</ul>
+
+<h2>Summary</h2>
+<p>Endotoxins are lipopolysaccharides from Gram-negative bacteria. They are biologically potent at very low levels, resistant to heat and filtration, and invisible to chemical purity tests. They are measured with LAL or recombinant factor C assays and reported in endotoxin units. For any research where cell responses matter, endotoxin is a separate and essential question.</p>

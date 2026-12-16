@@ -1,0 +1,155 @@
+<!--meta
+{
+ "n": 12,
+ "slug": "what-is-mass-spectrometry",
+ "category": "quality-testing",
+ "visual": "ms",
+ "title": "What Is Mass Spectrometry and How Does It Confirm Peptide Identity?",
+ "seo_title": "What Is Mass Spectrometry? Confirming Peptide Identity",
+ "description": "How mass spectrometry measures the mass of a peptide, what ESI and MALDI are, how to read charge states and why mass confirms identity but not purity.",
+ "excerpt": "How a mass spectrometer weighs molecules, why one peptide shows several peaks and what a matching mass does and does not prove.",
+ "alt": "Illustration of a mass spectrum with peaks at several charge states",
+ "answer": "Mass spectrometry (MS) measures the mass-to-charge ratio of ions. For a peptide, the sample is ionised, usually by electrospray (ESI) or MALDI, and the instrument records the masses of the ions formed. If the measured molecular mass matches the mass calculated from the peptide's sequence, this supports its identity. MS confirms what a molecule is, not how pure the sample is.",
+ "takeaways": [
+  "Mass spectrometry measures mass-to-charge ratio (m/z), not mass directly.",
+  "ESI and MALDI made it possible to ionise large biomolecules such as peptides intact.",
+  "In ESI a peptide often appears at several charge states; its neutral mass is calculated from them.",
+  "A matching mass supports identity, but sequences with the same composition share the same mass.",
+  "Identity (MS) and purity (HPLC) are complementary tests."
+ ],
+ "faqs": [
+  [
+   "What is m/z?",
+   "The mass of an ion divided by its charge number. A peptide of mass 1,000 Da carrying two extra protons appears at about m/z 501, not 1,000."
+  ],
+  [
+   "What is the difference between ESI and MALDI?",
+   "ESI forms ions from a liquid spray and often produces multiply charged ions; it couples easily to HPLC. MALDI forms ions from a solid matrix with a laser pulse and usually produces singly charged ions."
+  ],
+  [
+   "How accurate does the mass need to be?",
+   "It depends on the instrument. A COA should report the measured value alongside the theoretical value, so you can see how close they are. Large unexplained differences are a warning sign."
+  ],
+  [
+   "Can mass spectrometry tell apart two peptides with the same amino acids in a different order?",
+   "Not from the intact mass alone. Fragmentation (MS/MS) breaks the peptide into pieces whose masses reveal the sequence."
+  ]
+ ],
+ "refs": [
+  {
+   "t": "Fenn JB, Mann M, Meng CK, et al. Electrospray ionization for mass spectrometry of large biomolecules. <i>Science</i>. 1989;246(4926):64-71.",
+   "u": "https://doi.org/10.1126/science.2675315",
+   "v": 1
+  },
+  {
+   "t": "Karas M, Hillenkamp F. Laser desorption ionization of proteins with molecular masses exceeding 10,000 daltons. <i>Anal Chem</i>. 1988;60(20):2299-301.",
+   "u": "https://doi.org/10.1021/ac00171a028",
+   "v": 1
+  },
+  {
+   "t": "Aebersold R, Mann M. Mass spectrometry-based proteomics. <i>Nature</i>. 2003;422(6928):198-207.",
+   "u": "https://doi.org/10.1038/nature01511",
+   "v": 1
+  },
+  {
+   "t": "Prohaska T, Irrgeher J, Benefield J, et al. Standard atomic weights of the elements 2021 (IUPAC Technical Report). <i>Pure Appl Chem</i>. 2022;94(5):573-600.",
+   "u": "https://doi.org/10.1515/pac-2019-0603",
+   "v": 1
+  },
+  {
+   "t": "D'Hondt M, Bracke N, Taevernier L, et al. Related impurities in peptide medicines. <i>J Pharm Biomed Anal</i>. 2014;101:2-30.",
+   "u": "https://doi.org/10.1016/j.jpba.2014.06.012",
+   "v": 1
+  },
+  {
+   "t": "Kim S, Chen J, Cheng T, et al. PubChem 2023 update. <i>Nucleic Acids Res</i>. 2023;51(D1):D1373-D1380.",
+   "u": "https://doi.org/10.1093/nar/gkac956",
+   "v": 1
+  },
+  {
+   "t": "McCarthy D, Han Y, Carrick K, et al. Reference Standards to Support Quality of Synthetic Peptide Therapeutics. <i>Pharm Res</i>. 2023;40(6):1317-1328.",
+   "u": "https://doi.org/10.1007/s11095-023-03493-1",
+   "v": 1
+  }
+ ],
+ "related": [
+  "what-is-hplc",
+  "peptide-molecular-weight",
+  "how-to-read-a-peptide-coa"
+ ],
+ "tags": [
+  "mass spectrometry",
+  "identity",
+  "analytical methods"
+ ]
+}
+-->
+<p>If HPLC answers "how pure is it?", mass spectrometry answers "what is it?". On a certificate of analysis for a peptide, the identity result almost always comes from a mass spectrometer. This article explains how the technique works, why a single peptide can produce several peaks and what a matching mass does and does not prove.</p>
+
+<h2>The basic idea</h2>
+<p>A mass spectrometer does three things:</p>
+<ol>
+<li><strong>Ionises</strong> the sample, giving molecules an electric charge.</li>
+<li><strong>Separates</strong> the ions according to their mass-to-charge ratio, written m/z, using electric and magnetic fields or time of flight.</li>
+<li><strong>Detects</strong> the ions and records how many arrive at each m/z value.</li>
+</ol>
+<p>The output is a mass spectrum: a plot of signal intensity against m/z. Because the instrument measures mass divided by charge, the charge on each ion has to be known or worked out before the mass of the molecule can be calculated.</p>
+
+<h2>Getting peptides into the gas phase</h2>
+<p>For much of the twentieth century, large and fragile biomolecules were difficult to analyse by MS because they broke apart when forced into the gas phase as ions. Two "soft" ionisation methods changed that in the late 1980s:</p>
+<ul>
+<li><strong>Electrospray ionisation (ESI)</strong>, described by John Fenn and colleagues, sprays a solution through a charged needle. As the droplets evaporate, intact molecular ions are released, often carrying several extra protons<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>.</li>
+<li><strong>Matrix-assisted laser desorption/ionisation (MALDI)</strong>, described by Karas and Hillenkamp, mixes the sample with a light-absorbing matrix and fires a laser pulse at it, producing mainly singly charged ions of large molecules<sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>.</li>
+</ul>
+<p>Both techniques opened mass spectrometry to proteins and peptides and underpin modern proteomics, in which thousands of proteins are identified from their peptide fragments<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>.</p>
+
+<h2>Charge states: why one peptide gives several peaks</h2>
+<div data-zxl="ms"></div>
+<p>In ESI, a peptide molecule of mass M can pick up one, two, three or more protons (H<sup>+</sup>), each adding about 1.007 Da and one unit of charge. Each charge state appears at a different m/z:</p>
+<p class="zxl-eq">m/z = (M + z × 1.007) ÷ z</p>
+<p>For a hypothetical peptide with a neutral mass of 1,500.0 Da:</p>
+<table>
+<thead><tr><th>Ion</th><th>Charge (z)</th><th>Approximate m/z</th></tr></thead>
+<tbody>
+<tr><td>[M+H]<sup>+</sup></td><td>1</td><td>1,501.0</td></tr>
+<tr><td>[M+2H]<sup>2+</sup></td><td>2</td><td>751.0</td></tr>
+<tr><td>[M+3H]<sup>3+</sup></td><td>3</td><td>501.0</td></tr>
+</tbody>
+</table>
+<p>Instrument software usually converts this series of peaks into a single neutral mass, a step called deconvolution. When reading a spectrum on a certificate, do not expect a peak at the molecular mass itself; expect a family of peaks consistent with it. Ions may also appear with sodium or potassium attached instead of protons, shifting the m/z slightly.</p>
+
+<h2>Theoretical mass: what the measurement is compared with</h2>
+<p>The theoretical mass of a peptide is calculated from its molecular formula using standard atomic weights or exact isotope masses. The International Union of Pure and Applied Chemistry publishes the standard atomic weights used for these calculations<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>, and databases such as PubChem list formulas and computed weights for many compounds<sup class="zxl-cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>.</p>
+<p>Two different values are in common use:</p>
+<ul>
+<li><strong>Monoisotopic mass</strong>: calculated using the most abundant isotope of each element (for example carbon-12). High-resolution instruments resolve individual isotope peaks and report this value.</li>
+<li><strong>Average mass</strong>: calculated using average atomic weights that reflect natural isotope mixtures. Lower-resolution measurements often report this value.</li>
+</ul>
+<p>For a peptide of around 1,400 Da, the difference between them is about a dalton; for larger peptides it grows. A certificate should make clear which value it uses. Our article on <a href="/learn/peptide-molecular-weight/">peptide molecular weight</a> explains these calculations in more depth.</p>
+
+<h2>What a matching mass proves, and what it does not</h2>
+<h3>It supports identity</h3>
+<p>A measured mass that agrees with the theoretical mass, within the expected accuracy of the instrument, is strong evidence that the main component has the expected composition. It rules out many common errors, such as a wrong peptide being supplied, a missing residue or an unremoved protecting group.</p>
+<h3>It does not prove sequence</h3>
+<p>Peptides with the same amino acids in a different order have identical masses. So do some pairs of amino acids: leucine and isoleucine, for example, have the same formula. Confirming sequence requires tandem mass spectrometry (MS/MS), in which the ion is broken into fragments whose masses reveal the order of residues<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>.</p>
+<h3>It does not measure purity</h3>
+<p>Intensity in a mass spectrum depends on how readily each component ionises, so peak heights are not a reliable measure of relative amounts. A sample can give a strong signal for the correct mass and still contain substantial impurities. That is why purity is measured separately, usually by <a href="/learn/what-is-hplc/">HPLC</a>. When HPLC is coupled to MS (LC-MS), each chromatographic peak can be given a mass, which is very useful for identifying impurities such as deletion sequences<sup class="zxl-cite"><a href="#ref-5" aria-label="Reference 5">5</a></sup>.</p>
+
+<h2>Reading the identity result on a COA</h2>
+<ol>
+<li>Find the theoretical mass and check it against the stated sequence or formula.</li>
+<li>Find the measured mass, or the observed m/z values and their charge states.</li>
+<li>Compare the two. They should agree within the stated accuracy.</li>
+<li>Check whether a spectrum is included, and whether its peaks are consistent with the reported charge states.</li>
+<li>Note the ionisation method (ESI or MALDI) and whether the value is monoisotopic or average.</li>
+</ol>
+<p>In regulated peptide manufacturing, identity is confirmed against qualified reference standards as part of a wider control strategy<sup class="zxl-cite"><a href="#ref-7" aria-label="Reference 7">7</a></sup>. For research materials, a clearly reported MS result is the main evidence that the vial contains the intended molecule. See how this appears on a certificate in our <a href="/learn/how-to-read-a-peptide-coa/">COA reading guide</a>.</p>
+
+<h2>Common questions about spectra</h2>
+<h3>Why are there small peaks just above the main peak?</h3>
+<p>These are usually isotope peaks. Natural carbon contains about 1% carbon-13, so a fraction of molecules are one or two daltons heavier. On a high-resolution instrument they appear as a cluster. For a doubly charged ion, the spacing between isotope peaks is half a unit of m/z, which can itself be used to work out the charge.</p>
+<h3>Why might the spectrum show a peak at a mass 22 Da higher?</h3>
+<p>That pattern often indicates a sodium adduct: an ion carrying a sodium ion instead of a proton. Adducts are common and do not by themselves indicate an impurity.</p>
+
+<h2>Summary</h2>
+<p>Mass spectrometry weighs molecules by measuring the m/z of their ions. For peptides, ESI and MALDI produce intact ions, and the resulting molecular mass is compared with the mass calculated from the sequence. A match is strong evidence of identity. It does not prove the exact sequence or the purity of the sample, which is why a good certificate reports mass spectrometry and HPLC together.</p>

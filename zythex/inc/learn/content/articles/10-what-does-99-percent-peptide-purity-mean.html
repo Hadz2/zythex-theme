@@ -1,0 +1,151 @@
+<!--meta
+{
+ "n": 10,
+ "slug": "what-does-99-percent-peptide-purity-mean",
+ "category": "quality-testing",
+ "visual": "purity",
+ "featured": 2,
+ "title": "What Does 99% Peptide Purity Actually Mean?",
+ "seo_title": "What Does 99% Peptide Purity Mean? HPLC Purity Explained",
+ "description": "A 99% purity figure on a peptide COA is an HPLC peak-area percentage. Learn how it is calculated, what it leaves out and why it differs from net peptide content.",
+ "excerpt": "A worked example of how HPLC purity is calculated, what the number includes and what it leaves out.",
+ "alt": "Illustration of a chromatogram with a dominant main peak and the figure 99 percent",
+ "answer": "A peptide purity of 99% usually means that, in an HPLC analysis with UV detection, the main peak accounts for 99% of the total area of all detected peaks. It describes the target peptide relative to detected impurities under that method. It does not mean that 99% of the powder's weight is peptide.",
+ "takeaways": [
+  "Peptide purity is normally an HPLC area percentage at a stated UV wavelength.",
+  "It compares the main peak with other detected, UV-absorbing components.",
+  "Counter-ions, water and non-absorbing substances are not included.",
+  "The result depends on the method; impurities that co-elute with the main peak are invisible.",
+  "Purity and net peptide content answer different questions."
+ ],
+ "faqs": [
+  [
+   "Is 99% purity always better than 98%?",
+   "Usually, if both were measured with the same well-designed method. Purity figures from different methods are not directly comparable, because one method may separate impurities that another does not."
+  ],
+  [
+   "Does 99% purity mean 1% is harmful?",
+   "Not necessarily. The remaining peaks are usually related peptide impurities such as deletion or truncated sequences. Their nature, not just their amount, determines their significance."
+  ],
+  [
+   "Why does a 10 mg vial not contain 9.9 mg of peptide?",
+   "Because purity does not account for counter-ions and water in the powder. The amount of actual peptide depends on net peptide content, which is measured separately."
+  ],
+  [
+   "Can purity be over 100%?",
+   "No. An area percentage cannot exceed 100%. Net content or assay values can show small variations around 100% due to measurement uncertainty, but purity by area cannot."
+  ]
+ ],
+ "refs": [
+  {
+   "t": "Mant CT, Chen Y, Yan Z, et al. HPLC analysis and purification of peptides. <i>Methods Mol Biol</i>. 2007;386:3-55.",
+   "u": "https://doi.org/10.1007/978-1-59745-430-8_1",
+   "v": 1
+  },
+  {
+   "t": "Aguilar MI. Reversed-phase high-performance liquid chromatography. <i>Methods Mol Biol</i>. 2004;251:9-22.",
+   "u": "https://doi.org/10.1385/1-59259-742-4:9",
+   "v": 1
+  },
+  {
+   "t": "D'Hondt M, Bracke N, Taevernier L, et al. Related impurities in peptide medicines. <i>J Pharm Biomed Anal</i>. 2014;101:2-30.",
+   "u": "https://doi.org/10.1016/j.jpba.2014.06.012",
+   "v": 1
+  },
+  {
+   "t": "International Council for Harmonisation. ICH Q2(R2) Guideline: Validation of Analytical Procedures.",
+   "u": "https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf",
+   "v": 1
+  },
+  {
+   "t": "McCarthy D, Han Y, Carrick K, et al. Reference Standards to Support Quality of Synthetic Peptide Therapeutics. <i>Pharm Res</i>. 2023;40(6):1317-1328.",
+   "u": "https://doi.org/10.1007/s11095-023-03493-1",
+   "v": 1
+  },
+  {
+   "t": "Sikora K, Jaśkiewicz M, Neubauer D, et al. The Role of Counter-Ions in Peptides-An Overview. <i>Pharmaceuticals (Basel)</i>. 2020;13(12).",
+   "u": "https://doi.org/10.3390/ph13120442",
+   "v": 1
+  }
+ ],
+ "related": [
+  "what-is-hplc",
+  "peptide-purity-vs-net-content",
+  "how-to-read-a-peptide-coa"
+ ],
+ "tags": [
+  "purity",
+  "HPLC",
+  "COA"
+ ]
+}
+-->
+<p>"99% pure" is probably the most quoted number in research peptide documentation. It sounds simple, as if 99 parts in every 100 were the peptide. In fact it is a specific measurement with a specific meaning, and understanding it changes how you read every certificate of analysis. This article explains how the figure is produced, works through an example and sets out what it leaves out.</p>
+
+<h2>Where the number comes from</h2>
+<p>Peptide purity is almost always measured by reversed-phase high-performance liquid chromatography (RP-HPLC) with UV detection. The sample is dissolved and injected onto a column packed with a hydrophobic material. A gradient of water and an organic solvent, usually acetonitrile with a small amount of acid, washes the components through. Each component leaves the column at a characteristic time, called its retention time, depending on how strongly it interacts with the column<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup><sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>.</p>
+<p>As components leave the column they pass a UV detector, usually set at a wavelength between about 210 and 220 nm, where the peptide bond absorbs light. The detector output over time is the chromatogram: a baseline with peaks. The target peptide gives the largest peak; related impurities give smaller ones. For a full introduction to the technique, see <a href="/learn/what-is-hplc/">what HPLC is</a>.</p>
+
+<h2>The calculation</h2>
+<p>Software integrates each peak, measuring the area under it. Purity by area percent is then:</p>
+<p class="zxl-eq">Purity (%) = area of main peak ÷ total area of all integrated peaks × 100</p>
+<p>The figure below shows a hypothetical example worked through step by step.</p>
+<div data-zxl="purity-math"></div>
+<p>This is the "area normalisation" approach. It assumes that the main peak and the impurity peaks respond similarly at the detection wavelength. For related peptide impurities, which share the same backbone, that assumption is usually reasonable, but not exact. Regulated methods may instead measure the main component against a reference standard of known content<sup class="zxl-cite"><a href="#ref-5" aria-label="Reference 5">5</a></sup>.</p>
+
+<h2>What is in the remaining 1%?</h2>
+<p>For synthetic peptides, the minor peaks are mostly related impurities formed during synthesis, purification or storage. A comprehensive review of related impurities in peptide medicines describes the main classes<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>:</p>
+<ul>
+<li><strong>Deletion sequences</strong>: chains missing one amino acid because a coupling step failed.</li>
+<li><strong>Truncated sequences</strong>: chains that stopped growing early.</li>
+<li><strong>Incompletely deprotected products</strong>: chains still carrying a protecting group.</li>
+<li><strong>Diastereomers</strong>: chains in which a residue has changed from the L- to the D-form.</li>
+<li><strong>Degradation products</strong>: oxidised, deamidated or otherwise changed forms; see <a href="/learn/peptide-degradation/">peptide degradation</a>.</li>
+</ul>
+<p>Some of these differ from the target peptide by only one residue or one small chemical group, so separating them is a real test of the method.</p>
+
+<h2>What the purity figure leaves out</h2>
+<h3>Things the detector cannot see</h3>
+<p>UV detection only sees substances that absorb at the chosen wavelength. Water, many salts and some small molecules give little or no signal. Counter-ions such as acetate are present in significant amounts in many peptide powders but do not appear as peptide-like peaks<sup class="zxl-cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>.</p>
+<h3>Impurities hidden under the main peak</h3>
+<p>If an impurity leaves the column at the same time as the target peptide, it is counted as part of the main peak. The purity figure will then be too high. Method validation guidance describes this property as specificity: the ability to measure the analyte unequivocally in the presence of expected impurities<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>. A method with poor specificity can report an impressive purity for an impure sample.</p>
+<h3>The weight of the powder</h3>
+<p>Purity is a ratio of peak areas, not of weights. A powder that is 99% pure by HPLC may consist of the peptide plus a substantial proportion of counter-ions and water. The amount of actual peptide in the powder is expressed as net peptide content, explained in <a href="/learn/peptide-purity-vs-net-content/">purity versus net peptide content</a>.</p>
+<h3>Biological contaminants</h3>
+<p>Endotoxins and microorganisms are not measured by HPLC. A chemically pure sample can still contain endotoxin; see <a href="/learn/what-are-endotoxins/">what endotoxins are</a>.</p>
+
+<h2>Why purity figures depend on the method</h2>
+<table>
+<thead><tr><th>Method factor</th><th>Effect on reported purity</th></tr></thead>
+<tbody>
+<tr><td>Gradient length</td><td>A steep, short gradient may merge peaks; a shallow gradient separates more impurities</td></tr>
+<tr><td>Column chemistry</td><td>Different stationary phases separate different impurities</td></tr>
+<tr><td>Wavelength</td><td>Changes the relative response of the main peak and impurities</td></tr>
+<tr><td>Integration settings</td><td>Thresholds can include or ignore small peaks</td></tr>
+<tr><td>Sample load</td><td>Overloading can distort peaks and hide neighbours</td></tr>
+</tbody>
+</table>
+<p>Reviews of peptide HPLC emphasise how strongly separation depends on these choices<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>. As a result, a purity figure from one laboratory's method cannot be compared directly with a figure from another method. When a certificate gives a purity figure, the method details and chromatogram are what make it interpretable.</p>
+
+<h2>Reading a purity claim critically</h2>
+<ol>
+<li>Is the method named (RP-HPLC) and the wavelength stated?</li>
+<li>Is the chromatogram shown, with a peak table?</li>
+<li>Is the main peak sharp and well separated, without shoulders?</li>
+<li>Does the reported figure match the peak table?</li>
+<li>Is the figure lot-specific, and does it vary sensibly between lots?</li>
+</ol>
+<p>Our <a href="/learn/how-to-read-a-peptide-coa/">visual guide to reading a peptide COA</a> shows where these details appear on a certificate.</p>
+
+<h2>Key terms in this article</h2>
+<ul>
+<li><strong>Chromatogram.</strong> The trace produced by chromatography, showing detector response over time, with a peak for each separated component.</li>
+<li><strong>Integration.</strong> The software step that measures the area under each peak.</li>
+<li><strong>Co-elution.</strong> Two or more components leaving the column at the same time, so that they appear as one peak.</li>
+<li><strong>Specificity.</strong> The ability of a method to measure the target in the presence of impurities and other components.</li>
+<li><strong>Area normalisation.</strong> Calculating each peak's share of the total peak area, assuming similar detector response.</li>
+<li><strong>Reference standard.</strong> A well-characterised material of known identity and content used to calibrate or compare measurements.</li>
+</ul>
+
+<h2>Summary</h2>
+<p>A purity of 99% means the main peak makes up 99% of the detected peak area in one HPLC method. It is a valuable measure of how free a peptide is from related impurities. It is not a measure of how much peptide is in the vial, it does not see salts, water or endotoxin, and its reliability depends entirely on the method that produced it.</p>

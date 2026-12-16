@@ -2,6 +2,17 @@ Zythex Labs theme 1.39.0
 Install: Appearance > Themes > Add New > Upload Theme > choose the zip > Install > Activate.
 Requires WooCommerce. For laboratory research use only. No dosing, no human-use claims.
 
+2.04.0
+- Research Library at /learn/: hub with search, filters and sort, 5 categories, article pages (contents, reading
+  progress, FAQs, references, share, related articles) and a glossary at /learn/glossary/. Code in inc/learn/.
+- 30 articles and 58 glossary terms ship with the theme. Import them under Content Library > Import library
+  (or wp zxl import --user=<admin>). Articles arrive as Pending review and terms as Drafts; nothing is published.
+- An imported article can only be published after its Verification status is set to "Approved for publication".
+- SEO: titles, descriptions, canonical to ZXL_PROD (default https://zythexlabs.com), Open Graph, JSON-LD,
+  noindex on any other host and on search results, library pages in wp-sitemap.xml.
+- Content Library admin menu: SEO settings (Search Console code and key), Analytics (off until switched on).
+- Footer: Research Library column. Mobile menu: Learn. Product pages: Research Resources (published articles only).
+
 2.03.0
 - Launch Case: nine reward cards drawn on the server (assets/case-rewards.json, weights out of 100000, random_int).
   One opening per email; the result is saved before the case opens and retries return the same result.

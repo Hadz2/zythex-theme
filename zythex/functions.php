@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX_VER', '2.03.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
+define('ZX_VER', '2.04.' . max((int) @filemtime(__FILE__), (int) @filemtime(__DIR__ . '/assets/js/zythex.js'), (int) @filemtime(__DIR__ . '/style.css'), (int) @filemtime(__DIR__ . '/assets/css/account.css'), (int) @filemtime(__DIR__ . '/assets/js/account.js')));
 // Suffix of product photo files (bpc-157-10mg-r1.webp). Bump it (-r2, -r3...) whenever the product images are regenerated, so caches fetch new files.
 define('ZX_PIMG', '-r1');
 define('ZX_IMG', get_template_directory_uri() . '/assets/img/');
@@ -34,6 +34,7 @@ require_once get_template_directory() . '/inc/shipping.php';
 require_once get_template_directory() . '/inc/tracking.php';
 require_once get_template_directory() . '/inc/security.php';
 require_once get_template_directory() . '/inc/green-images.php';
+require_once get_template_directory() . '/inc/learn/learn.php'; // Research Library (/learn/)
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');

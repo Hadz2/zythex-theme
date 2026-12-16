@@ -11,7 +11,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.5.0');
+define('ZX3_VER', '3.6.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
@@ -29,6 +29,11 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_script('zx3-particles', get_stylesheet_directory_uri() . '/particles.js', array(), ZX3_VER, array('in_footer' => true, 'strategy' => 'defer'));
     }
 }, 30); // after the parent's own wp_enqueue_scripts hook (priority 20)
+
+/* "Learn" (Research Library) in the built header, mobile menu and footer, until the v3 source has it (learn-nav.js) */
+add_action('wp_enqueue_scripts', function () {
+    if (zx3_file() || zx3_shell_page()) wp_enqueue_script('zx3-learn-nav', get_stylesheet_directory_uri() . '/learn-nav.js', array(), ZX3_VER, array('in_footer' => true, 'strategy' => 'defer'));
+}, 31);
 
 /* ------------------------------------------------------------------ routing */
 
@@ -83,7 +88,10 @@ function zx3_shell_page() {
     static $on = null;
     if ($on !== null) return $on;
     $on = false;
-    if (is_admin() || wp_doing_ajax() || is_feed() || !is_page() || zx3_file()) return $on;
+    if (is_admin() || wp_doing_ajax() || is_feed() || zx3_file()) return $on;
+    // the Research Library (/learn/) is drawn by the parent theme and shown in the v3 frame like the company pages
+    if (function_exists('zxl_is_library') && zxl_is_library()) return $on = is_file(ZX3_DIR . '/page-shell/index.html');
+    if (!is_page()) return $on;
     if (function_exists('is_account_page') && (is_account_page() || is_cart() || is_checkout())) return $on;
     if (!is_file(ZX3_DIR . '/page-shell/index.html')) return $on;
     return $on = in_array(get_post_field('post_name', get_queried_object_id()), zx3_shell_slugs(), true);

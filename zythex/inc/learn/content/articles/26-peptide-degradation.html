@@ -1,0 +1,141 @@
+<!--meta
+{
+ "n": 26,
+ "slug": "peptide-degradation",
+ "category": "laboratory-education",
+ "visual": "degradation",
+ "title": "What Causes Peptide Degradation?",
+ "seo_title": "What Causes Peptide Degradation? Oxidation, Deamidation and More",
+ "description": "The main chemical pathways by which peptides degrade: oxidation, deamidation, isomerisation, hydrolysis, diketopiperazine formation and aggregation, and how each shows up in analysis.",
+ "excerpt": "Oxidation, deamidation, hydrolysis and the other reactions that change peptides over time, and how each one appears in HPLC and mass spectrometry.",
+ "alt": "Illustration of a peptide chain with highlighted sites of oxidation, deamidation and cleavage",
+ "answer": "Peptides degrade through a small number of well-understood chemical reactions: oxidation (especially of methionine and cysteine), deamidation of asparagine and glutamine, isomerisation and cleavage at aspartate, hydrolysis of peptide bonds, cyclisation reactions such as diketopiperazine formation, and physical aggregation. Each produces characteristic impurities that can be detected by HPLC and mass spectrometry.",
+ "takeaways": [
+  "Most peptide degradation follows a handful of well-described chemical pathways.",
+  "Methionine oxidation adds 16 Da; deamidation adds about 1 Da.",
+  "Deamidation and aspartate isomerisation proceed through a cyclic succinimide intermediate.",
+  "Diketopiperazine formation can remove the first two residues of a chain.",
+  "Knowing the likely pathways for a sequence tells you which impurities to look for."
+ ],
+ "faqs": [
+  [
+   "How can degradation be detected?",
+   "By HPLC, where degradation products appear as new or growing peaks, and by mass spectrometry, where they show characteristic mass changes such as +16 Da for oxidation."
+  ],
+  [
+   "Why is deamidation hard to detect by mass?",
+   "It changes the mass by only about 1 Da, which can be hard to distinguish from isotope peaks at low resolution. Chromatography often separates deamidated forms more clearly."
+  ],
+  [
+   "Is degradation always a problem?",
+   "It depends on the amount and the use. Small amounts of degradation products are present in almost all peptides; what matters is whether the material stays within its specification."
+  ],
+  [
+   "Can degraded peptides be identified on a COA?",
+   "A certificate reports purity at the time of testing. Degradation that happens afterwards, during storage or handling, is not captured by it."
+  ]
+ ],
+ "refs": [
+  {
+   "t": "Geiger T, Clarke S. Deamidation, isomerization, and racemization at asparaginyl and aspartyl residues in peptides. Succinimide-linked reactions that contribute to protein degradation. <i>J Biol Chem</i>. 1987;262(2):785-94.",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/3805008/",
+   "v": 1
+  },
+  {
+   "t": "Li S, Schöneich C, Borchardt RT. Chemical instability of protein pharmaceuticals: Mechanisms of oxidation and strategies for stabilization. <i>Biotechnol Bioeng</i>. 1995;48(5):490-500.",
+   "u": "https://doi.org/10.1002/bit.260480511",
+   "v": 1
+  },
+  {
+   "t": "Goolcharran C, Borchardt RT. Kinetics of diketopiperazine formation using model peptides. <i>J Pharm Sci</i>. 1998;87(3):283-8.",
+   "u": "https://doi.org/10.1021/js970325m",
+   "v": 1
+  },
+  {
+   "t": "Manning MC, Chou DK, Murphy BM, et al. Stability of protein pharmaceuticals: an update. <i>Pharm Res</i>. 2010;27(4):544-75.",
+   "u": "https://doi.org/10.1007/s11095-009-0045-6",
+   "v": 1
+  },
+  {
+   "t": "D'Hondt M, Bracke N, Taevernier L, et al. Related impurities in peptide medicines. <i>J Pharm Biomed Anal</i>. 2014;101:2-30.",
+   "u": "https://doi.org/10.1016/j.jpba.2014.06.012",
+   "v": 1
+  },
+  {
+   "t": "Manning MC, Patel K, Borchardt RT. Stability of protein pharmaceuticals. <i>Pharm Res</i>. 1989;6(11):903-18.",
+   "u": "https://doi.org/10.1023/a:1015929109894",
+   "v": 1
+  }
+ ],
+ "related": [
+  "peptide-stability",
+  "what-is-hplc",
+  "what-is-mass-spectrometry"
+ ],
+ "tags": [
+  "degradation",
+  "stability",
+  "impurities"
+ ]
+}
+-->
+<p>Peptide degradation sounds unpredictable, but it is not. Most of the chemical changes that peptides undergo in storage follow a small number of well-characterised pathways, each linked to particular amino acids or sequence motifs. Knowing them helps you predict which impurities a sequence is likely to form and recognise them in analytical data. For the conditions that drive these reactions, see <a href="/learn/peptide-stability/">peptide stability</a>.</p>
+
+<h2>Overview</h2>
+<table>
+<thead><tr><th>Pathway</th><th>Residues or motifs</th><th>Mass change</th></tr></thead>
+<tbody>
+<tr><td>Oxidation</td><td>Met, Cys, Trp, His, Tyr</td><td>+16 Da per oxygen (Met sulfoxide)</td></tr>
+<tr><td>Deamidation</td><td>Asn (especially Asn-Gly), Gln</td><td>about +1 Da</td></tr>
+<tr><td>Isomerisation</td><td>Asp (especially Asp-Gly)</td><td>0 Da</td></tr>
+<tr><td>Backbone cleavage / hydrolysis</td><td>Asp-Pro, Asp-Gly and others</td><td>Fragments</td></tr>
+<tr><td>Diketopiperazine formation</td><td>N-terminal dipeptide, especially with Pro or Gly at position 2</td><td>Loss of first two residues</td></tr>
+<tr><td>Pyroglutamate formation</td><td>N-terminal Gln (or Glu)</td><td>−17 Da (from Gln)</td></tr>
+<tr><td>Racemisation</td><td>Any residue; often via succinimide at Asp/Asn</td><td>0 Da</td></tr>
+<tr><td>Disulfide formation / exchange</td><td>Cys</td><td>−2 Da per new disulfide</td></tr>
+<tr><td>Aggregation</td><td>Hydrophobic or amphipathic sequences</td><td>Multiples of the parent mass</td></tr>
+</tbody>
+</table>
+<p>The mass changes in the table are characteristic of each reaction and are used to identify degradation products by mass spectrometry. Reviews of protein and peptide stability describe these pathways in detail<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup><sup class="zxl-cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>.</p>
+
+<h2>Oxidation</h2>
+<p>Oxidation is one of the most common degradation pathways. Methionine is particularly susceptible: its sulfur atom readily gains an oxygen to form methionine sulfoxide, adding 16 Da. Cysteine thiols can oxidise to form disulfides or more highly oxidised species. Tryptophan, histidine and tyrosine can also be oxidised, especially under light or in the presence of metal ions<sup class="zxl-cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>.</p>
+<p>Oxidation is promoted by dissolved oxygen, peroxides (which can be present as impurities in some excipients and solvents), trace metals and light. In reversed-phase HPLC, methionine sulfoxide forms are more polar and usually elute slightly earlier than the parent peptide.</p>
+
+<h2>Deamidation, isomerisation and the succinimide route</h2>
+<p>Asparagine and glutamine have amide groups in their side chains. Under many conditions, particularly at neutral to alkaline pH, these can be converted to the corresponding acids (aspartate and glutamate), releasing ammonia. This is deamidation. For asparagine, the reaction usually proceeds through a cyclic intermediate called a succinimide, formed when the backbone nitrogen of the next residue attacks the side chain<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>.</p>
+<p>The succinimide intermediate is significant for three reasons<sup class="zxl-cite"><a href="#ref-1" aria-label="Reference 1">1</a></sup>:</p>
+<ol>
+<li>When it opens, it can form either normal aspartate or isoaspartate, in which the backbone runs through the side chain. Isoaspartate is often the major product.</li>
+<li>Aspartate itself can form the same succinimide, so aspartate residues can isomerise to isoaspartate without any change in mass.</li>
+<li>The succinimide can racemise, converting L-residues to D-residues.</li>
+</ol>
+<p>The residue following asparagine or aspartate strongly affects the rate: small, flexible residues such as glycine make the reaction much faster. Asn-Gly and Asp-Gly sequences are well-known hot spots. Deamidation changes mass by only about 1 Da, which can be hard to resolve from isotope peaks, so chromatography is often the better tool for detecting it.</p>
+
+<h2>Hydrolysis and backbone cleavage</h2>
+<p>Peptide bonds can be hydrolysed by water, splitting the chain. Uncatalysed hydrolysis of most peptide bonds is slow, but certain bonds are more labile. Bonds next to aspartate, especially Asp-Pro, are known to cleave more readily under acidic conditions. In biological samples, proteases and peptidases cleave peptide bonds very efficiently, which is why peptides in biological matrices are short-lived<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>.</p>
+
+<h2>Cyclisation at the N-terminus</h2>
+<h3>Diketopiperazine formation</h3>
+<p>The free amino group at the N-terminus can attack the bond between the second and third residues, forming a six-membered ring called a diketopiperazine and cutting the first two residues from the chain. A kinetic study using a model Phe-Pro peptide showed that the reaction depends strongly on pH and proceeds through the uncharged form of the N-terminal amine<sup class="zxl-cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>. Sequences with proline at the second position are well known to be prone to this reaction.</p>
+<h3>Pyroglutamate formation</h3>
+<p>An N-terminal glutamine can cyclise, losing ammonia to form pyroglutamate. N-terminal glutamate can undergo a similar reaction more slowly. The change blocks the N-terminus and alters the peptide's charge.</p>
+
+<h2>Physical changes: aggregation and adsorption</h2>
+<p>Not all degradation involves chemical bonds. Peptides can aggregate, forming dimers, oligomers or larger particles, especially in solution, at high concentration or after freeze–thaw cycles. Peptides can also adsorb to container surfaces, reducing the amount in solution without any chemical change<sup class="zxl-cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>. Aggregates can sometimes be seen in mass spectra as ions corresponding to multiples of the parent mass, but specialised techniques are usually needed to characterise them.</p>
+
+<h2>Synthesis-related versus degradation-related impurities</h2>
+<p>A peptide's impurity profile has two origins. Synthesis-related impurities, such as deletion sequences, truncated chains and incompletely deprotected products, are present from the start. Degradation-related impurities, such as the oxidised and deamidated forms described above, can form during purification, freeze-drying, storage and handling. A review of related impurities in peptide medicines catalogues both kinds and the analytical methods used to detect them<sup class="zxl-cite"><a href="#ref-5" aria-label="Reference 5">5</a></sup>.</p>
+
+<h2>Detecting degradation</h2>
+<ul>
+<li><strong>HPLC.</strong> Degradation products usually appear as new or growing peaks near the main peak. Comparing chromatograms over time reveals change. See <a href="/learn/what-is-hplc/">HPLC</a>.</li>
+<li><strong>Mass spectrometry.</strong> Characteristic mass changes identify the type of degradation. See <a href="/learn/what-is-mass-spectrometry/">mass spectrometry</a>.</li>
+<li><strong>LC-MS.</strong> Combining the two assigns a mass to each chromatographic peak, which is the most informative approach.</li>
+</ul>
+
+<h2>Predicting a sequence's weak points</h2>
+<p>Reading a sequence with these pathways in mind gives a quick risk profile. For example, a peptide containing methionine should be checked for a +16 Da species; one containing Asn-Gly for deamidated and isoaspartate forms; and one beginning with a proline at position 2 for diketopiperazine-related truncation. The compound profiles in this library, such as <a href="/learn/what-is-semax/">Semax</a> with its N-terminal methionine, point out these features where relevant.</p>
+
+<h2>Summary</h2>
+<p>Peptide degradation follows a limited number of well-described chemical and physical pathways. Each is linked to specific residues and produces characteristic impurities and mass changes. Knowing them allows a sequence's likely weak points to be predicted and checked, and explains why storage conditions and analytical methods matter.</p>

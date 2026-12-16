@@ -1,0 +1,476 @@
+[
+ {
+  "term": "Amino acid",
+  "slug": "amino-acid",
+  "def": "An organic molecule with an amino group, a carboxyl group and a side chain attached to a central carbon. Twenty standard amino acids are the building blocks of peptides and proteins.",
+  "related": [
+   "what-are-peptides"
+  ]
+ },
+ {
+  "term": "Peptide",
+  "slug": "peptide",
+  "def": "A chain of amino acids joined by peptide bonds, usually from two to about fifty residues long.",
+  "related": [
+   "what-are-peptides",
+   "peptides-vs-proteins"
+  ]
+ },
+ {
+  "term": "Peptide bond",
+  "slug": "peptide-bond",
+  "def": "The amide bond formed between the carboxyl group of one amino acid and the amino group of the next, with the release of a water molecule.",
+  "related": [
+   "what-are-peptides"
+  ]
+ },
+ {
+  "term": "Protein",
+  "slug": "protein",
+  "def": "A long chain, or several chains, of amino acids that usually folds into a defined three-dimensional structure.",
+  "related": [
+   "peptides-vs-proteins"
+  ]
+ },
+ {
+  "term": "Residue",
+  "slug": "residue",
+  "def": "An amino acid as it exists within a peptide chain, after the loss of water in forming peptide bonds.",
+  "related": [
+   "peptide-molecular-weight"
+  ]
+ },
+ {
+  "term": "Sequence",
+  "slug": "sequence",
+  "def": "The order of amino acids in a peptide, written from the N-terminus to the C-terminus.",
+  "related": [
+   "what-are-peptides"
+  ]
+ },
+ {
+  "term": "N-terminus",
+  "slug": "n-terminus",
+  "def": "The end of a peptide chain with a free amino group; by convention the start of the written sequence.",
+  "related": [
+   "what-are-peptides"
+  ]
+ },
+ {
+  "term": "C-terminus",
+  "slug": "c-terminus",
+  "def": "The end of a peptide chain with a free carboxyl group (or a modified form such as an amide).",
+  "related": [
+   "what-are-peptides"
+  ]
+ },
+ {
+  "term": "Analogue",
+  "slug": "analogue",
+  "def": "A peptide designed by modifying a natural sequence, for example by substituting, adding or removing residues.",
+  "related": [
+   "natural-vs-synthetic-peptides",
+   "what-is-semax"
+  ]
+ },
+ {
+  "term": "Solid-phase peptide synthesis (SPPS)",
+  "slug": "solid-phase-peptide-synthesis-spps",
+  "def": "A method of making peptides by adding amino acids one at a time to a chain anchored on an insoluble resin.",
+  "related": [
+   "natural-vs-synthetic-peptides"
+  ]
+ },
+ {
+  "term": "Deletion sequence",
+  "slug": "deletion-sequence",
+  "def": "A synthetic impurity that lacks one amino acid because a coupling step during synthesis did not go to completion.",
+  "related": [
+   "what-does-99-percent-peptide-purity-mean"
+  ]
+ },
+ {
+  "term": "Research Use Only (RUO)",
+  "slug": "research-use-only-ruo",
+  "def": "A statement of intended use: the product is for laboratory research and is not approved for diagnostic, therapeutic, human or veterinary use.",
+  "related": [
+   "what-does-research-use-only-mean",
+   "what-are-research-peptides"
+  ]
+ },
+ {
+  "term": "Research peptide",
+  "slug": "research-peptide",
+  "def": "A peptide supplied as a laboratory material for scientific study and labelled for research use only.",
+  "related": [
+   "what-are-research-peptides"
+  ]
+ },
+ {
+  "term": "Lyophilization",
+  "slug": "lyophilization",
+  "def": "Freeze-drying: removing water from a frozen material by sublimation under vacuum, leaving a dry solid.",
+  "related": [
+   "what-are-lyophilized-peptides"
+  ]
+ },
+ {
+  "term": "Residual moisture",
+  "slug": "residual-moisture",
+  "def": "The water remaining in a freeze-dried material after drying, usually measured by Karl Fischer titration.",
+  "related": [
+   "what-are-lyophilized-peptides",
+   "peptide-stability"
+  ]
+ },
+ {
+  "term": "Hygroscopic",
+  "slug": "hygroscopic",
+  "def": "Readily absorbing moisture from the air.",
+  "related": [
+   "what-are-lyophilized-peptides"
+  ]
+ },
+ {
+  "term": "Certificate of analysis (COA)",
+  "slug": "certificate-of-analysis-coa",
+  "def": "A document reporting the results of tests performed on a specific lot of material, with methods, dates and the issuing laboratory.",
+  "related": [
+   "what-is-a-certificate-of-analysis",
+   "how-to-read-a-peptide-coa"
+  ]
+ },
+ {
+  "term": "Lot number",
+  "slug": "lot-number",
+  "def": "An identifier for a quantity of material produced in one run. It links a container to its test reports.",
+  "related": [
+   "how-to-read-a-peptide-coa",
+   "how-to-verify-a-coa"
+  ]
+ },
+ {
+  "term": "Specification",
+  "slug": "specification",
+  "def": "The list of tests, methods and acceptance criteria that a material is expected to meet.",
+  "related": [
+   "what-is-a-certificate-of-analysis"
+  ]
+ },
+ {
+  "term": "HPLC",
+  "slug": "hplc",
+  "def": "High-performance liquid chromatography: a technique that separates the components of a mixture by pumping it through a packed column at high pressure.",
+  "related": [
+   "what-is-hplc"
+  ]
+ },
+ {
+  "term": "Reversed-phase chromatography",
+  "slug": "reversed-phase-chromatography",
+  "def": "Chromatography using a hydrophobic stationary phase and a polar mobile phase, separating molecules mainly by hydrophobicity.",
+  "related": [
+   "what-is-hplc"
+  ]
+ },
+ {
+  "term": "Chromatogram",
+  "slug": "chromatogram",
+  "def": "A plot of detector response against time, showing a peak for each separated component.",
+  "related": [
+   "what-is-hplc",
+   "what-does-99-percent-peptide-purity-mean"
+  ]
+ },
+ {
+  "term": "Retention time",
+  "slug": "retention-time",
+  "def": "The time at which a component's peak reaches its maximum after injection; characteristic of a compound under fixed conditions.",
+  "related": [
+   "what-is-hplc"
+  ]
+ },
+ {
+  "term": "Purity (HPLC area %)",
+  "slug": "purity-hplc-area",
+  "def": "The area of the main peak as a percentage of all integrated peaks in an HPLC chromatogram.",
+  "related": [
+   "what-does-99-percent-peptide-purity-mean"
+  ]
+ },
+ {
+  "term": "Net peptide content",
+  "slug": "net-peptide-content",
+  "def": "The proportion of a powder's total weight that is peptide, as opposed to counter-ions, water and other components.",
+  "related": [
+   "peptide-purity-vs-net-content"
+  ]
+ },
+ {
+  "term": "Counter-ion",
+  "slug": "counter-ion",
+  "def": "A negatively charged ion, such as acetate, trifluoroacetate or chloride, that balances the positive charges of a peptide in its salt form.",
+  "related": [
+   "peptide-salt-forms",
+   "peptide-purity-vs-net-content"
+  ]
+ },
+ {
+  "term": "Trifluoroacetate (TFA)",
+  "slug": "trifluoroacetate-tfa",
+  "def": "The anion of trifluoroacetic acid, a common counter-ion in synthetic peptides because the acid is used in cleavage and HPLC purification.",
+  "related": [
+   "peptide-salt-forms"
+  ]
+ },
+ {
+  "term": "Mass spectrometry (MS)",
+  "slug": "mass-spectrometry-ms",
+  "def": "A technique that measures the mass-to-charge ratio of ions, used to determine molecular mass and confirm identity.",
+  "related": [
+   "what-is-mass-spectrometry"
+  ]
+ },
+ {
+  "term": "m/z",
+  "slug": "m-z",
+  "def": "Mass-to-charge ratio: the quantity a mass spectrometer measures, the mass of an ion divided by its charge number.",
+  "related": [
+   "what-is-mass-spectrometry"
+  ]
+ },
+ {
+  "term": "Electrospray ionization (ESI)",
+  "slug": "electrospray-ionization-esi",
+  "def": "A soft ionization method that sprays a solution through a charged needle, often producing multiply charged ions of peptides.",
+  "related": [
+   "what-is-mass-spectrometry"
+  ]
+ },
+ {
+  "term": "MALDI",
+  "slug": "maldi",
+  "def": "Matrix-assisted laser desorption/ionization: a soft ionization method using a laser and a light-absorbing matrix, usually producing singly charged ions.",
+  "related": [
+   "what-is-mass-spectrometry"
+  ]
+ },
+ {
+  "term": "Monoisotopic mass",
+  "slug": "monoisotopic-mass",
+  "def": "A molecule's mass calculated using the most abundant isotope of each element.",
+  "related": [
+   "peptide-molecular-weight"
+  ]
+ },
+ {
+  "term": "Average molecular weight",
+  "slug": "average-molecular-weight",
+  "def": "A molecule's mass calculated using standard atomic weights, which reflect natural isotope mixtures.",
+  "related": [
+   "peptide-molecular-weight"
+  ]
+ },
+ {
+  "term": "Endotoxin",
+  "slug": "endotoxin",
+  "def": "Lipopolysaccharide from the outer membrane of Gram-negative bacteria; biologically potent at very low levels and heat-stable.",
+  "related": [
+   "what-are-endotoxins"
+  ]
+ },
+ {
+  "term": "LAL test",
+  "slug": "lal-test",
+  "def": "Limulus amebocyte lysate test: an endotoxin assay based on a clotting cascade from horseshoe crab blood cells.",
+  "related": [
+   "what-are-endotoxins"
+  ]
+ },
+ {
+  "term": "Recombinant factor C (rFC)",
+  "slug": "recombinant-factor-c-rfc",
+  "def": "An endotoxin assay using a laboratory-made version of factor C, the first enzyme of the horseshoe crab clotting cascade.",
+  "related": [
+   "what-are-endotoxins"
+  ]
+ },
+ {
+  "term": "Endotoxin unit (EU)",
+  "slug": "endotoxin-unit-eu",
+  "def": "A unit of endotoxin activity defined against a reference standard, usually reported per milligram or millilitre.",
+  "related": [
+   "what-are-endotoxins"
+  ]
+ },
+ {
+  "term": "Sterility",
+  "slug": "sterility",
+  "def": "The absence of viable microorganisms.",
+  "related": [
+   "purity-vs-sterility"
+  ]
+ },
+ {
+  "term": "Aseptic processing",
+  "slug": "aseptic-processing",
+  "def": "Producing a sterile product by sterilising components separately and combining them in a controlled environment that prevents contamination.",
+  "related": [
+   "purity-vs-sterility"
+  ]
+ },
+ {
+  "term": "Third-party testing",
+  "slug": "third-party-testing",
+  "def": "Testing performed by a laboratory independent of both the producer and the buyer.",
+  "related": [
+   "why-third-party-testing-matters"
+  ]
+ },
+ {
+  "term": "ISO/IEC 17025",
+  "slug": "iso-iec-17025",
+  "def": "The international standard specifying general requirements for the competence of testing and calibration laboratories.",
+  "related": [
+   "what-makes-a-lab-test-report-reliable",
+   "why-third-party-testing-matters"
+  ]
+ },
+ {
+  "term": "Method validation",
+  "slug": "method-validation",
+  "def": "Documented evidence that an analytical procedure is fit for its intended purpose, covering characteristics such as specificity, accuracy and precision.",
+  "related": [
+   "what-makes-a-lab-test-report-reliable"
+  ]
+ },
+ {
+  "term": "Metrological traceability",
+  "slug": "metrological-traceability",
+  "def": "The property of a measurement result that can be related to a reference through a documented, unbroken chain of calibrations.",
+  "related": [
+   "what-makes-a-lab-test-report-reliable"
+  ]
+ },
+ {
+  "term": "Reference standard",
+  "slug": "reference-standard",
+  "def": "A well-characterised material of established identity and content used as a basis for comparison in testing.",
+  "related": [
+   "what-makes-a-lab-test-report-reliable"
+  ]
+ },
+ {
+  "term": "Specificity",
+  "slug": "specificity",
+  "def": "The ability of an analytical method to measure the target unequivocally in the presence of impurities and other components.",
+  "related": [
+   "what-does-99-percent-peptide-purity-mean"
+  ]
+ },
+ {
+  "term": "Oxidation",
+  "slug": "oxidation",
+  "def": "A chemical change in which a residue such as methionine or cysteine gains oxygen or loses electrons; methionine oxidation adds 16 Da.",
+  "related": [
+   "peptide-degradation"
+  ]
+ },
+ {
+  "term": "Deamidation",
+  "slug": "deamidation",
+  "def": "Conversion of an asparagine or glutamine side-chain amide to a carboxylic acid, usually via a succinimide intermediate for asparagine.",
+  "related": [
+   "peptide-degradation"
+  ]
+ },
+ {
+  "term": "Diketopiperazine",
+  "slug": "diketopiperazine",
+  "def": "A six-membered ring formed when the first two residues of a peptide cyclize and are cleaved from the chain.",
+  "related": [
+   "peptide-degradation"
+  ]
+ },
+ {
+  "term": "Racemization",
+  "slug": "racemization",
+  "def": "Conversion of an amino acid from its L-form to its D-form, or a mixture of the two.",
+  "related": [
+   "peptide-degradation"
+  ]
+ },
+ {
+  "term": "Aggregation",
+  "slug": "aggregation",
+  "def": "The association of peptide or protein molecules into dimers, oligomers or larger particles.",
+  "related": [
+   "peptide-stability"
+  ]
+ },
+ {
+  "term": "Disulfide bond",
+  "slug": "disulfide-bond",
+  "def": "A covalent bond between the sulfur atoms of two cysteine side chains.",
+  "related": [
+   "what-is-glutathione"
+  ]
+ },
+ {
+  "term": "Stability study",
+  "slug": "stability-study",
+  "def": "A study in which samples are stored under defined conditions and tested at set intervals to determine how long they remain within specification.",
+  "related": [
+   "peptide-stability"
+  ]
+ },
+ {
+  "term": "Karl Fischer titration",
+  "slug": "karl-fischer-titration",
+  "def": "A standard analytical method for measuring water content.",
+  "related": [
+   "peptide-purity-vs-net-content"
+  ]
+ },
+ {
+  "term": "Amino acid analysis",
+  "slug": "amino-acid-analysis",
+  "def": "Hydrolysis of a peptide into its amino acids followed by their quantification, used to determine peptide content and composition.",
+  "related": [
+   "peptide-purity-vs-net-content"
+  ]
+ },
+ {
+  "term": "Preclinical research",
+  "slug": "preclinical-research",
+  "def": "Research carried out in cells, tissues or animals before or instead of studies in people.",
+  "related": [
+   "what-is-bpc-157",
+   "what-are-research-peptides"
+  ]
+ },
+ {
+  "term": "In vitro",
+  "slug": "in-vitro",
+  "def": "Performed outside a living organism, for example in cell culture or a test tube.",
+  "related": [
+   "what-are-research-peptides"
+  ]
+ },
+ {
+  "term": "In vivo",
+  "slug": "in-vivo",
+  "def": "Performed in a living organism, such as an animal model.",
+  "related": [
+   "what-are-research-peptides"
+  ]
+ },
+ {
+  "term": "Coenzyme",
+  "slug": "coenzyme",
+  "def": "A small non-protein molecule required by an enzyme for its activity, such as NAD+.",
+  "related": [
+   "what-is-nad"
+  ]
+ }
+]
