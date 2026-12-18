@@ -11,6 +11,11 @@ include $GLOBALS['zx3_shell_tpl'];
 $zx3_doc = (string) ob_get_clean();
 $GLOBALS['zx3_shell'] = false;
 if (preg_match('#<main[^>]*>(.*)</main>#is', $zx3_doc, $m)) $zx3_doc = $m[1];
+// the parent's page heroes and panels hard-code its older vial photos: show the current vial artwork instead
+$zx3_doc = preg_replace_callback('#(<img\b[^>]*?\bsrc=")([^"]*/themes/zythex/assets/img/[^"]+)"#i', function ($m) {
+    $v = zx3_vial_src(html_entity_decode($m[2]));
+    return $m[1] . ($v ? esc_url($v) : $m[2]) . '"';
+}, $zx3_doc);
 // WooCommerce and partner pages: the parent's form styles apply inside this wrapper only (zx3-app.css). WordPress's
 // body classes (woocommerce-checkout, logged-in...) go on the wrapper; <body> must stay as built, or React's hydration
 // would not match and would redraw the page (dropping the checkout's and account forms' script handlers).
