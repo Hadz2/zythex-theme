@@ -15,12 +15,13 @@ jobs:
           printf 'Host site\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking accept-new\n' "${{ secrets.SSH_HOST }}" "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}" > ~/.ssh/config
       - name: Look around (no changes)
         run: |
-          ssh site 'cd "${{ secrets.WP_PATH }}"; T=wp-content/themes/zythex
-            echo "== theme"; grep -m1 "^Version" $T/style.css; ls -ld $T $T/assets $T/assets/img
-            echo "== r1 files"; ls -la $T/assets/img | grep -E "glp3-rt-10mg|zx-logo" | head
-            echo "== disk"; quota -s 2>/dev/null | tail -3; du -sh ~ 2>/dev/null
-            echo "== html img src (homepage)"; curl -s -A "Mozilla/5.0" https://zythexlabs.com/ | grep -o "<img[^>]*class=\"[^\"]*\"[^>]*>" | grep -i "vial\|attachment\|assets/img" | head -5
-            echo "== product image srcs"; curl -s -A "Mozilla/5.0" https://zythexlabs.com/ | grep -o "src=\"[^\"]*\.webp[^\"]*\"" | sort -u | head -12
-            echo "== fetch one product image"; U=$(curl -s -A "Mozilla/5.0" https://zythexlabs.com/ | grep -o "https://[^\"]*-r1\.webp[^\"]*" | head -1); echo "$U"; curl -sI -A "Mozilla/5.0" "$U" | head -12
-            echo "== fetch direct"; curl -sI -A "Mozilla/5.0" "https://zythexlabs.com/$T/assets/img/glp3-rt-10mg-r1.webp" | head -12
-            echo "== thumbnails in media library"; wp db query "SELECT guid FROM $(wp db prefix)posts WHERE post_type=\"attachment\" ORDER BY ID DESC LIMIT 15" 2>&1 | head -18'
+          ssh site 'cd "${{ secrets.WP_PATH }}"; echo "== wp root"; pwd; ls -la; echo "== home"; ls -la ~ | head -40; ls -d ~/public_html/*/ 2>/dev/null | head -30
+            echo "== htaccess"; cat .htaccess 2>/dev/null | head -120
+            echo "== themes"; wp theme list 2>&1
+            echo "== plugins"; wp plugin list --fields=name,status,version 2>&1
+            echo "== pages/posts"; wp post list --post_type=page,post --post_status=any --fields=ID,post_type,post_name,post_status,post_title --format=csv 2>&1
+            echo "== options"; for o in show_on_front page_on_front page_for_posts wp_page_for_privacy_policy woocommerce_cart_page_id woocommerce_checkout_page_id woocommerce_myaccount_page_id woocommerce_shop_page_id woocommerce_terms_page_id permalink_structure users_can_register; do echo "$o=$(wp option get $o 2>&1)"; done
+            echo "== gateways"; wp eval "foreach (WC()->payment_gateways()->payment_gateways() as \$g) echo \$g->id, \" \", \$g->enabled, \" \", \$g->get_title(), PHP_EOL;" 2>&1
+            echo "== litespeed"; for k in cdn cdn-quic img_optm-webp optm-css_min optm-js_min cache-browser cache-browser_ttl; do echo "$k=$(wp litespeed-option get $k 2>&1 | head -1)"; done
+            echo "== wc endpoints"; wp option list --search="woocommerce_myaccount_*_endpoint" --fields=option_name,option_value 2>&1 | head -20
+            echo "== email links"; wp option get woocommerce_email_footer_text 2>&1 | head -3'
