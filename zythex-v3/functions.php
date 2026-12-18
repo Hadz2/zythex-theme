@@ -16,7 +16,7 @@ define('ZX3_VER', '3.9.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 /* Cart, checkout, My Account and partner pages in the v3 frame: 'on' for everyone, 'preview' only for a browser
    with the zx3app cookie (or ?zx3app=1), so a release can be checked on the live store before customers see it. */
-define('ZX3_APP', 'preview');
+define('ZX3_APP', 'on');
 function zx3_app_on() { return ZX3_APP === 'on' || !empty($_COOKIE['zx3app']) || isset($_GET['zx3app']); }
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
@@ -135,7 +135,8 @@ add_action('wp_enqueue_scripts', function () {
  *  Library, which the parent theme points at its own older photo set (assets/img/{name}-r1.webp). Show the site's
  *  current vial artwork instead (site/i/<hash>/c5f/vials). Unmatched images are left as they are. */
 function zx3_vial_src($url) {
-    if (!is_string($url) || strpos($url, '/themes/zythex/assets/img/') === false) return false;
+    // the parent's photo set, or the vial artwork itself with a size WordPress appended (…/vials/bpc-157-10mg-300x300.webp)
+    if (!is_string($url) || (strpos($url, '/themes/zythex/assets/img/') === false && strpos($url, '/c5f/vials/') === false)) return false;
     static $dir = null, $uri = '', $memo = array();
     if (isset($memo[$url])) return $memo[$url];
     if ($dir === null) {
@@ -146,6 +147,7 @@ function zx3_vial_src($url) {
     if (!$dir) return $memo[$url] = false;
     $base = basename(strtok($url, '?'), '.webp');
     $base = preg_replace('/-r\d+(-cut)?$/', '', $base);   // bpc-157-10mg-r1(-cut) -> bpc-157-10mg
+    $base = preg_replace('/-(\d+x\d+|scaled|sm)$/', '', $base);   // sizes WordPress or the build appended
     // the parent's older file names for products that were renamed
     $base = strtr($base, array('glp3-rt-' => 'zl-r3-', 'glp-2-tr-' => 'zl-t2-', 'glp-1-sm-' => 'zl-s1-', 'tesamorelin-' => 'zl-tsm-',
         'cjc-1295-w-dac-' => 'cjc-dac-', 'cjc-1295-no-dac-ipamorelin-' => 'cjc-ipa-', 'igf-1lr3-' => 'igf-1-lr3-'));
@@ -164,6 +166,18 @@ add_filter('wp_calculate_image_srcset', function ($sources) {
 }, 30);
 
 /* ------------------------------------------------------------------ retired and duplicate URLs */
+
+/* The host's temporary address (….hostarmada.net) serves this same store: send every visitor and crawler to the
+   real domain, so there is one public copy. Admin, AJAX, REST and cron requests are left alone. */
+add_action('init', function () {
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('REST_REQUEST') && REST_REQUEST) || (defined('WP_CLI') && WP_CLI)) return;
+    $host = isset($_SERVER['HTTP_HOST']) ? strtolower((string) $_SERVER['HTTP_HOST']) : '';
+    $home = strtolower((string) parse_url(home_url('/'), PHP_URL_HOST));
+    if ($host === '' || $home === '' || $host === $home || $host === 'www.' . $home || substr($host, -15) !== '.hostarmada.net') return;
+    $uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '/';
+    wp_redirect('https://' . $home . $uri, 301); // the target host differs, so wp_safe_redirect would refuse it
+    exit;
+}, 1);
 
 /** Old, duplicate and guessable URLs → their page on the current site (301). Runs before WordPress's own
  *  /login → wp-login.php guess, so customers never land on the bare WordPress screens. */
