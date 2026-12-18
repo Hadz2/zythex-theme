@@ -39,7 +39,7 @@ jobs:
           ssh site 'set -e; mkdir -p ~/zythex-backups; chmod 700 ~/zythex-backups; T=$(date +%Y%m%d-%H%M%S); cd "${{ secrets.WP_PATH }}";
             echo "== disk before"; du -sh . ~/zythex-backups 2>/dev/null; quota -s 2>/dev/null | tail -2 || true
             wp db export ~/zythex-backups/db-$T.sql --quiet && gzip ~/zythex-backups/db-$T.sql && chmod 600 ~/zythex-backups/db-$T.sql.gz;
-            tar -czf ~/zythex-backups/files-$T.tgz --exclude=./velorin --exclude=./wp-content/cache --exclude=./wp-content/litespeed --exclude=./error_log --exclude="./wp-content/*/error_log" . ;
+            tar -czf ~/zythex-backups/files-$T.tgz --exclude=./velorin --exclude=./wp-content/cache --exclude=./wp-content/litespeed --exclude=./error_log --exclude="./wp-content/*/error_log" --warning=no-file-changed . || [ $? -eq 1 ];
             chmod 600 ~/zythex-backups/files-$T.tgz;
             echo "== verify"; tar -tzf ~/zythex-backups/files-$T.tgz | grep -c . ; tar -tzf ~/zythex-backups/files-$T.tgz | grep -E "^./(wp-config.php|wp-content/themes/zythex/style.css|wp-content/themes/zythex-v3/functions.php)$";
             gunzip -t ~/zythex-backups/db-$T.sql.gz && echo "db ok";
