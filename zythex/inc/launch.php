@@ -10,7 +10,7 @@
 if (!defined('ABSPATH')) exit;
 
 function zx_launch_window() {
-    return apply_filters('zx_launch_window', array('start' => '2026-12-11 00:00:00', 'end' => '2026-12-25 23:59:59'));
+    return apply_filters('zx_launch_window', array('start' => '2026-12-11 00:00:00', 'end' => '2027-01-18 23:59:59'));
 }
 function zx_launch_end_ts() {
     $w = zx_launch_window();
@@ -57,8 +57,8 @@ function zx_launch_left() {
 
 /** The launch hero: the approved artwork with our real vials, the whole image links to the shop. */
 function zx_launch_hero() { ?>
-<section class="lx2" aria-label="Site Opening Sale: Buy One, Get One Free, plus free GHK-Cu and BAC Water for 2 weeks">
+<section class="lx2" aria-label="Site Opening Sale: Buy One, Get One Free, plus free GHK-Cu and BAC Water, through Jan 18">
  <a class="lx2-a" href="<?php echo esc_url(zx_url('shop')); ?>"><img src="<?php echo esc_url(ZX_IMG . 'launch-hero-2.webp?v=' . ZX_VER); ?>" alt="Site Opening Sale. BOGO: Buy One, Get One Free, plus free GHK-Cu and BAC Water for 2 weeks. Shop the Launch." width="1199" height="1194" fetchpriority="high"></a>
- <p class="lx-fine">Second vial free on every pair (cheaper vial free). Free BAC Water on orders $100+, free GHK-Cu 50mg on $200+. Codes can’t be combined. Ends Dec 25. For research use only.</p>
+ <p class="lx-fine">Second vial free on every pair (cheaper vial free). Free BAC Water on orders $100+, free GHK-Cu 50mg on $200+. Codes can’t be combined. Ends Jan 18. For research use only.</p>
 </section>
 <?php }
