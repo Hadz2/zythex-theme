@@ -65,7 +65,7 @@ $aff = function_exists('zx_aff_by_user') ? zx_aff_by_user($u->ID) : null;
   <?php else : ?>
    <div class="zxm-ch"><h3><?php echo zx_aico('users', 24); ?>Earn 20% as a Partner</h3></div>
    <p>Share your own code. Your audience gets 10% off and you earn 20% on every eligible order, paid monthly.</p>
-   <a class="btn" href="<?php echo esc_url(zx_url('partner')); ?>#AAFFFF-apply">Become a Partner <?php echo zx_aico('arrow', 18); ?></a>
+   <a class="btn" href="<?php echo esc_url(zx_url('partner')); ?>#aff-apply">Become a Partner <?php echo zx_aico('arrow', 18); ?></a>
   <?php endif; ?>
  </section>
 </div>

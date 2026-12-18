@@ -101,7 +101,7 @@ function zx_aff_payout_methods() { return array('Zelle', 'PayPal', 'Cash App', '
    Works signed in or signed out. Signed out, the form also creates the customer account. */
 function zx_aff_handle_apply() {
     $back = zx_url('partner');
-    $go = function ($q) use ($back) { wp_safe_redirect(add_query_arg($q, $back) . '#AAFFFF-apply'); exit; };
+    $go = function ($q) use ($back) { wp_safe_redirect(add_query_arg($q, $back) . '#aff-apply'); exit; };
     if (!wp_verify_nonce(isset($_POST['_wpnonce']) ? $_POST['_wpnonce'] : '', 'zx_aff_apply')) $go(array('e' => 'x'));
     if (!empty($_POST['zx_hp'])) $go(array('e' => 'x'));
     if (!zx_rate_ok('aff', 8)) $go(array('e' => 'r'));
@@ -111,8 +111,8 @@ function zx_aff_handle_apply() {
     if ($name === '' || $handle === '' || empty($_POST['pa'])) $go(array('e' => 'f'));
     $want = isset($_POST['pc']) ? trim(wp_unslash($_POST['pc'])) : '';
     if ($want !== '') { $chk = zx_aff_code_check($want); if (!$chk[0]) $go(array('e' => 'c', 'cm' => rawurlencode(wp_strip_all_tags(html_entity_decode($chk[1]))), 'pc' => rawurlencode(zx_aff_norm_code($want)), 'ph' => rawurlencode($handle), 'pp' => rawurlencode($plat))); }
-    if (!is_user_logged_in()) { wp_safe_redirect(add_query_arg(array('tab' => 'register', 'redirect_to' => rawurlencode($back . '#AAFFFF-apply')), zx_url('account'))); exit; }
-    if (function_exists('zx_needs_verify') && zx_needs_verify()) { wp_safe_redirect(add_query_arg('redirect_to', rawurlencode($back . '#AAFFFF-apply'), zx_url('account'))); exit; }
+    if (!is_user_logged_in()) { wp_safe_redirect(add_query_arg(array('tab' => 'register', 'redirect_to' => rawurlencode($back . '#aff-apply')), zx_url('account'))); exit; }
+    if (function_exists('zx_needs_verify') && zx_needs_verify()) { wp_safe_redirect(add_query_arg('redirect_to', rawurlencode($back . '#aff-apply'), zx_url('account'))); exit; }
     $u = wp_get_current_user();
     if (zx_aff_by_user($u->ID)) { wp_safe_redirect(zx_url('partner-dash')); exit; }
     if ($want !== '') update_user_meta($u->ID, '_zx_aff_wanted', strtoupper($want)); else delete_user_meta($u->ID, '_zx_aff_wanted');
@@ -131,10 +131,10 @@ function zx_aff_handle_apply() {
         'intro' => zx_em_e($name) . ' applied to the partner program and is waiting for your review.', 'reason' => 'Admin notification from your Zythex Labs website.',
         'sections' => array(array('type' => 'rows', 'items' => array(array('Name', zx_em_e($name)), array('Email', zx_em_e($u->user_email)), array('Platform', zx_em_e($plat)), array('Handle or link', zx_em_e($handle)))),
             array('type' => 'button', 'label' => 'Review Application', 'url' => admin_url('admin.php?page=zx-partners')))));
-    wp_safe_redirect(add_query_arg('ok', '1', $back) . '#AAFFFF-apply'); exit;
+    wp_safe_redirect(add_query_arg('ok', '1', $back) . '#aff-apply'); exit;
 }
 add_action('admin_post_zx_aff_apply', 'zx_aff_handle_apply');
-add_action('admin_post_nopriv_zx_aff_apply', function () { wp_safe_redirect(add_query_arg(array('tab' => 'register', 'redirect_to' => rawurlencode(zx_url('partner') . '#AAFFFF-apply')), zx_url('account'))); exit; });
+add_action('admin_post_nopriv_zx_aff_apply', function () { wp_safe_redirect(add_query_arg(array('tab' => 'register', 'redirect_to' => rawurlencode(zx_url('partner') . '#aff-apply')), zx_url('account'))); exit; });
 
 /** Approve a partner: create their personal discount code (a WooCommerce coupon) and email them. Returns the code. */
 function zx_aff_approve($a) {
@@ -347,7 +347,7 @@ function zx_aff_apply_page() {
    <div><b><?php echo $cus; ?>%</b><span>Referral discount</span></div>
    <div><b>Monthly</b><span>Payouts</span></div>
   </div>
-  <div class="pcta"><a class="btn big" href="#AAFFFF-apply">Become a Partner <span aria-hidden="true">&rarr;</span></a><?php if ($me && $me->status === 'approved') : ?><a class="btn ghost big" href="<?php echo esc_url(zx_url('partner-dash')); ?>">Open my dashboard</a><?php endif; ?></div>
+  <div class="pcta"><a class="btn big" href="#aff-apply">Become a Partner <span aria-hidden="true">&rarr;</span></a><?php if ($me && $me->status === 'approved') : ?><a class="btn ghost big" href="<?php echo esc_url(zx_url('partner-dash')); ?>">Open my dashboard</a><?php endif; ?></div>
  </div>
 
  <section class="ppc" aria-labelledby="pc-h">
@@ -360,7 +360,7 @@ function zx_aff_apply_page() {
    <div class="prow"><span class="pl2">Commission Rate</span><output><?php echo $rate; ?>% Flat</output></div>
    <div class="prow"><span class="pl2">Your Commission</span><output><?php echo '$' . number_format(1500 * $rate / 100); ?></output></div>
    <p class="pfine">Example only. Not a guarantee of earnings. Commissions are based on the eligible order total after discounts, refunds, shipping and tax, are confirmed <?php echo (int) zx_aff_cfg('confirm_days'); ?> days after the order, and are paid monthly once your confirmed balance reaches $<?php echo (int) zx_aff_cfg('min_payout'); ?>.</p>
-   <a class="btn big" href="#AAFFFF-apply">Become a Partner <span aria-hidden="true">&rarr;</span></a>
+   <a class="btn big" href="#aff-apply">Become a Partner <span aria-hidden="true">&rarr;</span></a>
   </div>
  </section>
 
@@ -416,7 +416,7 @@ function zx_aff_apply_page() {
   <?php elseif ($me && $me->status === 'pending') : ?><p>Your application is under review. We will email you when it is approved.</p>
   <?php elseif ($me) : ?><p>Your partner account is <?php echo esc_html($me->status); ?>. <a href="<?php echo esc_url(zx_url('contact')); ?>" style="color:#2357B5">Contact us</a> with questions.</p>
   <?php elseif (!is_user_logged_in()) :
-    $to = rawurlencode(zx_url('partner') . '#AAFFFF-apply'); ?>
+    $to = rawurlencode(zx_url('partner') . '#aff-apply'); ?>
   <div class="pgate">
    <span class="pgate-ic"><?php echo zx_aico('user', 26); ?></span>
    <h3>Step 1: your Zythex Labs account</h3>
@@ -457,7 +457,7 @@ function zx_aff_dashboard() {
     if (!is_user_logged_in()) {
         $state('lock', 'Sign in to see your dashboard', 'Use the account you joined the partner program with.', 'Sign In', add_query_arg('redirect_to', rawurlencode(zx_url('partner-dash')), zx_url('account')));
     } elseif (!$a) {
-        $state('chart', 'You&rsquo;re not a partner yet', 'Join in about a minute. Your audience gets ' . (int) zx_aff_cfg('customer_pct') . '% off and you earn ' . (int) zx_aff_tiers()[0]['r'] . '% on every eligible order.', 'Become a Partner', zx_url('partner') . '#AAFFFF-apply');
+        $state('chart', 'You&rsquo;re not a partner yet', 'Join in about a minute. Your audience gets ' . (int) zx_aff_cfg('customer_pct') . '% off and you earn ' . (int) zx_aff_tiers()[0]['r'] . '% on every eligible order.', 'Become a Partner', zx_url('partner') . '#aff-apply');
     } elseif ($a->status !== 'approved') {
         $state('clock', $a->status === 'pending' ? 'Application under review' : 'Partner account ' . $a->status, $a->status === 'pending' ? 'We&rsquo;ll email you as soon as it&rsquo;s approved.' : 'Contact us if you have questions.', $a->status === 'pending' ? '' : 'Contact Us', zx_url('contact'));
     } else {

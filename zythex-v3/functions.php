@@ -5,14 +5,19 @@
  * The new design is built ahead of time (Next.js static export, in site/). For the pages listed in zx3_routes()
  * this theme prints that page inside WordPress's own <head> and footer hooks, so plugins, SEO, LiteSpeed,
  * WooCommerce sessions and the parent theme's server-side features (partner ?ref= tracking, BOGO, gifts) still run.
- * Every other URL (cart, checkout, my account, partner pages, policies, contact...) is left to the parent theme.
+ * Every other customer page (cart, checkout, My Account, partner pages, policies, contact, page not found) is the
+ * parent's template inside the same frame (zx3-shell.php), so there is one design across the site.
  *
  * Built and uploaded from GitHub; do not edit files in site/ by hand.
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.8.0');
+define('ZX3_VER', '3.9.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
+/* Cart, checkout, My Account and partner pages in the v3 frame: 'on' for everyone, 'preview' only for a browser
+   with the zx3app cookie (or ?zx3app=1), so a release can be checked on the live store before customers see it. */
+define('ZX3_APP', 'preview');
+function zx3_app_on() { return ZX3_APP === 'on' || !empty($_COOKIE['zx3app']) || isset($_GET['zx3app']); }
 
 /* ------------------------------------------------------------------ the parent's stylesheet */
 
@@ -70,24 +75,41 @@ function zx3_file() {
     return $file;
 }
 
-/* ------------------------------------------------------------------ company, help and policy pages in the v3 frame */
+/* ------------------------------------------------------------------ every other customer page in the v3 frame */
 
 /** WordPress pages whose own template is shown inside the v3 frame (nav, cart, footer, case). Their content,
  *  forms and SEO stay WordPress's; zx3-shell.php puts the template's <main> into the built page-shell page.
- *  Cart, checkout, My Account and the partner pages stay on the parent theme. */
+ *  Kept for the filter's sake: since 3.9.0 every WordPress page uses the frame. */
 function zx3_shell_slugs() {
     return (array) apply_filters('zx3_shell_slugs', array('about', 'quality-standards', 'research-notes', 'contact', 'faq',
         'shipping-handling', 'returns-refunds', 'order-status', 'track', 'terms-of-service', 'privacy-policy', 'research-use-policy'));
 }
-function zx3_shell_page() {
-    static $on = null;
-    if ($on !== null) return $on;
-    $on = false;
-    if (is_admin() || wp_doing_ajax() || is_feed() || !is_page() || zx3_file()) return $on;
-    if (function_exists('is_account_page') && (is_account_page() || is_cart() || is_checkout())) return $on;
-    if (!is_file(ZX3_DIR . '/page-shell/index.html')) return $on;
-    return $on = in_array(get_post_field('post_name', get_queried_object_id()), zx3_shell_slugs(), true);
+/**
+ * How the parent theme's template is framed for this request:
+ *  'doc' company, help and policy pages, and "page not found": the frame's own page styles (.zx3-doc)
+ *  'app' cart, checkout (incl. order received / pay), My Account (every endpoint, login, sign-up, password reset)
+ *        and the partner pages: the frame plus the parent's form styles scoped to .zx3-app (zx3-app.css)
+ *  ''    not framed (the built pages in site/, admin, feeds, AJAX)
+ */
+function zx3_shell_kind() {
+    static $k = null;
+    if ($k !== null) return $k;
+    $k = '';
+    if (is_admin() || wp_doing_ajax() || is_feed() || is_embed() || zx3_file()) return $k;
+    if (!is_file(ZX3_DIR . '/page-shell/index.html')) return $k;
+    if (function_exists('is_account_page') && (is_account_page() || is_cart() || is_checkout())) return $k = zx3_app_on() ? 'app' : '';
+    if (is_page()) {
+        $id = get_queried_object_id();
+        $tpl = (string) get_page_template_slug($id);
+        if (in_array($tpl, array('page-partner.php', 'page-partner-dashboard.php'), true)) return $k = zx3_app_on() ? 'app' : '';
+        return $k = 'doc';
+    }
+    // a product WooCommerce has but the build doesn't yet (added after the last release): the parent's product page, framed
+    if (is_singular('product')) return $k = zx3_app_on() ? 'app' : '';
+    if (is_404()) return $k = 'doc';
+    return $k;
 }
+function zx3_shell_page() { return zx3_shell_kind() !== ''; }
 add_filter('template_include', function ($tpl) {
     if (zx3_file() || !zx3_shell_page()) return $tpl;
     $GLOBALS['zx3_shell_tpl'] = $tpl;
@@ -95,11 +117,62 @@ add_filter('template_include', function ($tpl) {
     if (!defined('LITESPEED_NO_LAZY')) define('LITESPEED_NO_LAZY', true);
     return get_stylesheet_directory() . '/zx3-shell.php';
 }, 100);
-/* the frame brings its own look: drop the parent's and WooCommerce's CSS; keep the parent's script for the forms and FAQ search */
+/* the frame brings its own look: drop the parent's and WordPress's CSS. Framed WooCommerce and partner pages get
+   the parent's form styles scoped to their wrapper instead. Scripts stay (forms, checkout, payment, password meter). */
 add_action('wp_enqueue_scripts', function () {
-    if (!zx3_shell_page()) return;
-    foreach (array('zx-style', 'zx-switzer', 'zx-account', 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'wc-blocks-style', 'wp-block-library', 'global-styles', 'classic-theme-styles') as $h) wp_dequeue_style($h);
+    $k = zx3_shell_kind();
+    if (!$k) return;
+    foreach (array('zx-style', 'zx-switzer', 'zx-account', 'woocommerce-general', 'wc-blocks-style', 'wp-block-library', 'global-styles', 'classic-theme-styles') as $h) wp_dequeue_style($h);
+    if ($k === 'doc') { wp_dequeue_style('woocommerce-layout'); wp_dequeue_style('woocommerce-smallscreen'); }
+    if ($k === 'app' && is_file(get_stylesheet_directory() . '/zx3-app.css')) {
+        wp_enqueue_style('zx3-app', get_stylesheet_directory_uri() . '/zx3-app.css', array(), ZX3_VER . '.' . filemtime(get_stylesheet_directory() . '/zx3-app.css'));
+    }
 }, 100);
+
+/* ------------------------------------------------------------------ retired and duplicate URLs */
+
+/** Old, duplicate and guessable URLs → their page on the current site (301). Runs before WordPress's own
+ *  /login → wp-login.php guess, so customers never land on the bare WordPress screens. */
+add_action('template_redirect', function () {
+    if (is_admin() || wp_doing_ajax() || is_feed()) return;
+    $go = '';
+    $path = zx3_path();
+    $alias = array(
+        'login' => 'my-account', 'signin' => 'my-account', 'sign-in' => 'my-account', 'account' => 'my-account',
+        'register' => 'my-account/?tab=register', 'signup' => 'my-account/?tab=register', 'sign-up' => 'my-account/?tab=register',
+        'track' => 'order-status', 'tracking' => 'order-status', 'track-order' => 'order-status',
+        'products' => 'shop', 'store' => 'shop', 'home' => '', 'blog' => '', 'sample-page' => '', 'hello-world' => '',
+        'partner-dashboard-2' => 'partner-dashboard', 'partners' => 'partner-program', 'affiliate' => 'partner-program', 'affiliates' => 'partner-program',
+        'privacy' => 'privacy-policy', 'terms' => 'terms-of-service', 'refunds' => 'returns-refunds', 'shipping' => 'shipping-handling',
+    );
+    if (isset($alias[$path])) $go = home_url('/' . $alias[$path] . ($alias[$path] === '' || strpos($alias[$path], '?') !== false ? '' : '/'));
+    elseif (preg_match('#^shop/page/\d+$#', $path)) $go = home_url('/shop/');
+    elseif (is_tax(array('product_cat', 'product_tag'))) $go = home_url('/shop/');
+    elseif (is_singular('post') || is_category() || is_tag() || is_author() || is_date() || is_attachment()) $go = home_url('/');
+    if ($go) { wp_safe_redirect($go, 301); exit; }
+}, 0);
+/* WordPress's own sign-up and password screens → the site's (wp-login.php itself stays for the team's admin sign-in) */
+add_action('login_init', function () {
+    $a = isset($_REQUEST['action']) ? (string) $_REQUEST['action'] : '';
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET' || !function_exists('wc_get_page_permalink')) return;
+    if ($a === 'register' || isset($_GET['registration'])) { wp_safe_redirect(add_query_arg('tab', 'register', wc_get_page_permalink('myaccount')), 301); exit; }
+    if ($a === 'lostpassword' || $a === 'retrievepassword') { wp_safe_redirect(wc_lostpassword_url(), 301); exit; }
+});
+
+/* The site's own Privacy Policy (parent inc/pages.json) was never published: WordPress's draft privacy page held the
+   slug. Publish it once, so the links in the footer, sign-up form and checkout work. */
+add_action('init', function () {
+    if (get_option('zx3_privacy_published')) return;
+    update_option('zx3_privacy_published', 1, false);
+    $p = get_page_by_path('privacy-policy', OBJECT, 'page');
+    if ($p && $p->post_status === 'publish') return;
+    $pages = json_decode((string) @file_get_contents(get_template_directory() . '/inc/pages.json'), true);
+    if (empty($pages['privacy-policy']['content'])) return;
+    $c = preg_replace_callback('/\{\{url:([a-z]+)\}\}/', function ($m) { return esc_url(zx_url($m[1])); }, $pages['privacy-policy']['content']);
+    $post = array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => $pages['privacy-policy']['title'], 'post_name' => 'privacy-policy', 'post_content' => $c);
+    $id = $p ? wp_update_post(array('ID' => $p->ID) + $post) : wp_insert_post($post);
+    if ($id && !is_wp_error($id)) update_option('wp_page_for_privacy_policy', (int) $id);
+}, 20);
 
 /* Our extra pages (mix-match, verify) are not WordPress pages: keep WordPress from guessing a redirect for them. */
 add_filter('redirect_canonical', function ($to) { return zx3_file() ? false : $to; }, 99);
