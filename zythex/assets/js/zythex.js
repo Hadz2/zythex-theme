@@ -110,7 +110,7 @@ pp.addEventListener("click",function(e){var z=e.target.closest("[data-z]"),t=e.t
  else if(a&&!a.disabled){var o=O[cur.i],fd=new FormData(),m=$("zxm");fd.append("action","zx_add");fd.append("pid",pp.dataset.pid);fd.append("vid",o.id);fd.append("attrs",JSON.stringify(o.attrs||{}));fd.append("qty",cur.q);
   a.disabled=true;a.dataset.busy="1";m.textContent="";
   fetch(ZX.ajax,{method:"POST",body:fd,credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.ok){a.textContent="Added";if(window.zxCart)zxCart.open(j.cart);var sb2=$("zst-b");if(sb2)sb2.textContent="Added";[].forEach.call(document.querySelectorAll(".zx-count"),function(n){n.textContent=j.count});m.innerHTML='Added to your cart. <a href="'+ZX.cart+'" style="color:#0F7B5A">View cart</a>'}
+   if(j&&j.ok){a.textContent="Added";if(window.zxCart)zxCart.open(j.cart);var sb2=$("zst-b");if(sb2)sb2.textContent="Added";[].forEach.call(document.querySelectorAll(".zx-count"),function(n){n.textContent=j.count});m.innerHTML='Added to your cart. <a href="'+ZX.cart+'" style="color:#2357B5">View cart</a>'}
    else m.textContent="Could not add that item. Please try again.";
    setTimeout(function(){delete a.dataset.busy;var sb3=$("zst-b");if(sb3)sb3.textContent="Add to Cart";draw()},1100)}).catch(function(){delete a.dataset.busy;m.textContent="Could not add that item. Please try again.";draw()})}});
 draw();

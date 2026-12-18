@@ -27,11 +27,11 @@ function zx_wheel_svg() {
         $a0 = deg2rad($i * $step - $step / 2 - 90); $a1 = deg2rad($i * $step + $step / 2 - 90);
         $x0 = round($R * cos($a0), 2); $y0 = round($R * sin($a0), 2); $x1 = round($R * cos($a1), 2); $y1 = round($R * sin($a1), 2);
         $g = $i % 2;
-        $o .= '<path d="M0 0L' . $x0 . ' ' . $y0 . 'A' . $R . ' ' . $R . ' 0 0 1 ' . $x1 . ' ' . $y1 . 'Z" fill="' . ($g ? '#0F7B5A' : '#F2F5F3') . '"/>';
+        $o .= '<path d="M0 0L' . $x0 . ' ' . $y0 . 'A' . $R . ' ' . $R . ' 0 0 1 ' . $x1 . ' ' . $y1 . 'Z" fill="' . ($g ? '#2357B5' : '#F2F5F3') . '"/>';
         $tc = $g ? '#FFFFFF' : '#111312';
         $o .= '<g transform="rotate(' . ($i * $step) . ')"><text x="0" y="-104" text-anchor="middle" fill="' . $tc . '" font-family="Inter,sans-serif" font-weight="800" font-size="' . (strlen($p['l'][0]) > 5 ? 14 : 19) . '">' . esc_html($p['l'][0]) . '</text><text x="0" y="-84" text-anchor="middle" fill="' . $tc . '" font-family="Inter,sans-serif" font-weight="800" font-size="' . (strlen($p['l'][1]) > 6 ? 12.5 : 17) . '">' . esc_html($p['l'][1]) . '</text></g>';
     }
-    return '<svg class="zw-svg" viewBox="-170 -170 340 340" aria-hidden="true"><circle r="168" fill="#0B5F46"/><g class="zw-rot">' . $o . '</g><circle r="166" fill="none" stroke="#0F7B5A" stroke-width="5"/></svg>';
+    return '<svg class="zw-svg" viewBox="-170 -170 340 340" aria-hidden="true"><circle r="168" fill="#17428F"/><g class="zw-rot">' . $o . '</g><circle r="166" fill="none" stroke="#2357B5" stroke-width="5"/></svg>';
 }
 function zx_wheel_odds() {
     $ps = zx_prizes(); $tot = 0; foreach ($ps as $p) $tot += $p['w'];

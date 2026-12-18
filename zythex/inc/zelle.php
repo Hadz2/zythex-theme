@@ -136,7 +136,7 @@ add_action('woocommerce_email_before_order_table', function ($order, $sent_to_ad
 /** Admin: a reminder on Zelle orders that are waiting. */
 add_action('woocommerce_admin_order_data_after_billing_address', function ($order) {
     if (!zx_zelle_pending($order)) return;
-    echo '<p style="padding:10px 12px;background:#E7F3EE;border-left:4px solid #0B5F46;margin-top:12px"><strong>Zelle payment:</strong> check your bank for '
+    echo '<p style="padding:10px 12px;background:#E7F0FC;border-left:4px solid #17428F;margin-top:12px"><strong>Zelle payment:</strong> check your bank for '
         . esc_html(wp_strip_all_tags(wc_price($order->get_total()))) . ' with memo "Order ' . esc_html($order->get_order_number())
         . '". When it has arrived, change the status to <strong>Processing</strong>.</p>';
 });

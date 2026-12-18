@@ -16,7 +16,7 @@ function doorTexture(side, icon) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
   const x = c.getContext('2d'); x.textBaseline = 'middle';
   const fs = 190, y = 262;
-  const g = x.createLinearGradient(0, 170, 0, 360); g.addColorStop(0, '#ffffff'); g.addColorStop(.6, '#eef6f2'); g.addColorStop(1, '#cfe3d9');
+  const g = x.createLinearGradient(0, 170, 0, 360); g.addColorStop(0, '#ffffff'); g.addColorStop(.6, '#eff5fd'); g.addColorStop(1, '#d2def4');
   const put = (dx, dy, fill) => {
     x.fillStyle = fill;
     if (side < 0) {
@@ -25,11 +25,11 @@ function doorTexture(side, icon) {
       x.fillText('Zythex', right - w + dx, y + dy);
     } else {
       x.font = `500 ${fs}px Switzer, "Helvetica Neue", Arial, sans-serif`;
-      x.fillStyle = fill === g ? '#5BE3A4' : fill; // "Labs" in brand green, like the wordmark
+      x.fillStyle = fill === g ? '#AAC6FD' : fill; // "Labs" in brand green, like the wordmark
       x.fillText('Labs', 46 + dx, y + dy);
     }
   };
-  put(0, 5, 'rgba(0,24,14,.45)'); put(0, 0, g);
+  put(0, 5, 'rgba(10,18,34,.45)'); put(0, 0, g);
   const tx = new CanvasTexture(c); tx.colorSpace = SRGBColorSpace; tx.anisotropy = 4; return tx;
 }
 
@@ -43,7 +43,7 @@ function glowTexture(inner, outer) {
 function crystalTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
   x.translate(32, 32); x.rotate(Math.PI / 4);
-  const g = x.createLinearGradient(-14, -14, 14, 14); g.addColorStop(0, 'rgba(190,255,225,1)'); g.addColorStop(.5, 'rgba(40,180,120,.95)'); g.addColorStop(1, 'rgba(10,90,60,.0)');
+  const g = x.createLinearGradient(-14, -14, 14, 14); g.addColorStop(0, 'rgba(230,238,254,1)'); g.addColorStop(.5, 'rgba(103,150,248,.95)'); g.addColorStop(1, 'rgba(42,72,137,.0)');
   x.fillStyle = g; x.fillRect(-11, -11, 22, 22);
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
 }
@@ -103,7 +103,7 @@ export function start(el, opt = {}) {
     doors.push({ pivot, side });
   });
   // soft contact shadow
-  const sh = new Mesh(new PlaneGeometry(W * 1.6, 2.2), new MeshBasicMaterial({ map: glowTexture('rgba(6,40,28,.42)', 'rgba(6,40,28,0)'), transparent: true, depthWrite: false }));
+  const sh = new Mesh(new PlaneGeometry(W * 1.6, 2.2), new MeshBasicMaterial({ map: glowTexture('rgba(24,33,50,.42)', 'rgba(24,33,50,0)'), transparent: true, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.set(0, -H / 2 - 0.001, 0.4); caseG.add(sh);
 
   // --- vials (the supplied artwork, unchanged, on camera-facing cards)
@@ -118,7 +118,7 @@ export function start(el, opt = {}) {
     g.position.copy(rest); caseG.add(g);
     const lift = new Vector3(x, 1.26, D / 2 - 0.12);
     // small shadow that follows each vial
-    const vs = new Mesh(new PlaneGeometry(VW * 1.4, 0.5), new MeshBasicMaterial({ map: glowTexture('rgba(4,30,20,.35)', 'rgba(4,30,20,0)'), transparent: true, depthWrite: false, opacity: 0 }));
+    const vs = new Mesh(new PlaneGeometry(VW * 1.4, 0.5), new MeshBasicMaterial({ map: glowTexture('rgba(16,24,41,.35)', 'rgba(16,24,41,0)'), transparent: true, depthWrite: false, opacity: 0 }));
     vs.rotation.x = -Math.PI / 2; vs.position.set(lift.x, -H / 2 + 0.002, lift.z); caseG.add(vs);
     vials.push({ g, m, rest, lift, ph: i * 1.3, vs });
   });

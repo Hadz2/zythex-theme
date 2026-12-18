@@ -381,7 +381,7 @@ function zx_aff_apply_page() {
     <div class="ph-s">
      <div class="ph-h"><span class="ph-lg">Zythex<small>Labs</small></span><u><s></s><s></s><s></s></u></div>
      <b class="ph-t">Partner Dashboard</b>
-     <div class="ph-c"><div><span>Total Commissions</span><strong>$1,000.00</strong></div><svg viewBox="0 0 60 32" width="46" height="26" fill="none" stroke="#0F7B5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 28l16-14 10 8L56 4"/><path d="M42 4h14v14"/></svg></div>
+     <div class="ph-c"><div><span>Total Commissions</span><strong>$1,000.00</strong></div><svg viewBox="0 0 60 32" width="46" height="26" fill="none" stroke="#2357B5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 28l16-14 10 8L56 4"/><path d="M42 4h14v14"/></svg></div>
      <div class="ph-g"><div><span>Referrals</span><strong>25</strong></div><div><span>Link Clicks</span><strong>412</strong></div></div>
      <div class="ph-r"><span>Your Code</span><code>EXAMPLE20</code></div>
      <div class="ph-o"><span>#1042</span><span>$36.00</span><em>Confirmed</em></div>
@@ -414,7 +414,7 @@ function zx_aff_apply_page() {
   if (!empty($_GET['ok'])) : ?><p class="live">Thanks. Your application is in. We will review it and email you.</p>
   <?php elseif ($me && $me->status === 'approved') : ?><p style="margin-bottom:14px">You&rsquo;re already a partner.</p><a class="btn big" href="<?php echo esc_url(zx_url('partner-dash')); ?>">Open my dashboard <span aria-hidden="true">&rarr;</span></a>
   <?php elseif ($me && $me->status === 'pending') : ?><p>Your application is under review. We will email you when it is approved.</p>
-  <?php elseif ($me) : ?><p>Your partner account is <?php echo esc_html($me->status); ?>. <a href="<?php echo esc_url(zx_url('contact')); ?>" style="color:#0F7B5A">Contact us</a> with questions.</p>
+  <?php elseif ($me) : ?><p>Your partner account is <?php echo esc_html($me->status); ?>. <a href="<?php echo esc_url(zx_url('contact')); ?>" style="color:#2357B5">Contact us</a> with questions.</p>
   <?php elseif (!is_user_logged_in()) :
     $to = rawurlencode(zx_url('partner') . '#AAFFFF-apply'); ?>
   <div class="pgate">
@@ -489,7 +489,7 @@ function zx_aff_dashboard() {
         foreach (array('7' => '7 days', '30' => '30 days', 'all' => 'All time') as $k => $l) $per .= '<a href="' . esc_url(add_query_arg('range', $k, $u)) . '"' . ($k === $range ? ' aria-current="true"' : '') . '>' . $l . '</a>';
         $label = $range === 'all' ? 'all time' : 'last ' . $range . ' days';
 
-        if (!empty($_GET['welcome'])) echo '<div class="zxd-c" style="border-color:#0F7B5A;background:linear-gradient(160deg,rgba(15,123,90,0.072),rgba(255,255,255,0.405))"><h2 style="margin:0 0 4px!important">You&rsquo;re in, ' . esc_html($first) . '.</h2><p style="margin:0;color:#1A1C1B">Your code and link are live. Share them and every eligible order shows up here.</p></div>';
+        if (!empty($_GET['welcome'])) echo '<div class="zxd-c" style="border-color:#2357B5;background:linear-gradient(160deg,rgba(62,100,182,0.072),rgba(255,255,255,0.405))"><h2 style="margin:0 0 4px!important">You&rsquo;re in, ' . esc_html($first) . '.</h2><p style="margin:0;color:#1A1C1B">Your code and link are live. Share them and every eligible order shows up here.</p></div>';
 
         echo '<div class="zxd-top"><div><span class="zxd-eb"><i></i>Partner Dashboard</span><h1>Hi ' . esc_html($first) . '</h1><p>You earn <b style="color:#111312">' . $rate . '%</b> on every eligible order. Your audience saves ' . (int) zx_aff_cfg('customer_pct') . '%.</p></div><nav class="zxd-per" aria-label="Time range">' . $per . '</nav></div>';
 
@@ -497,7 +497,7 @@ function zx_aff_dashboard() {
         $ce = !empty($_GET['ce']) ? sanitize_text_field(wp_unslash($_GET['ce'])) : ''; $cs = !empty($_GET['cs']);
         $lastc = (int) get_user_meta($a->user_id, '_zx_aff_code_changed', true); $cdays = (int) zx_aff_code_rules()['change_days'];
         $canc = !$lastc || $lastc <= time() - $cdays * DAY_IN_SECONDS;
-        echo '<div class="zxd-k" id="mycode"><small>Your discount code</small><div class="zxd-cp"><code id="zcc" class="zxd-big">' . esc_html($code) . '</code><button type="button" class="zxd-cb" data-zcopy="zcc">' . zx_aico('copy', 17) . '<span>Copy</span></button></div><p>Customers enter it at checkout for ' . (int) zx_aff_cfg('customer_pct') . '% off.' . ($cs ? ' <b style="color:#0F7B5A">Code updated.</b>' : '') . '</p>';
+        echo '<div class="zxd-k" id="mycode"><small>Your discount code</small><div class="zxd-cp"><code id="zcc" class="zxd-big">' . esc_html($code) . '</code><button type="button" class="zxd-cb" data-zcopy="zcc">' . zx_aico('copy', 17) . '<span>Copy</span></button></div><p>Customers enter it at checkout for ' . (int) zx_aff_cfg('customer_pct') . '% off.' . ($cs ? ' <b style="color:#2357B5">Code updated.</b>' : '') . '</p>';
         echo '<details class="zxd-chg"' . ($ce ? ' open' : '') . '><summary>' . zx_aico('gear', 15) . 'Customize code</summary>';
         if ($canc) {
             echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="zx_aff_code">' . wp_nonce_field('zx_aff_code', '_wpnonce', true, false)
