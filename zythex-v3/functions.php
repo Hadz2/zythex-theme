@@ -129,6 +129,40 @@ add_action('wp_enqueue_scripts', function () {
     }
 }, 100);
 
+/* ------------------------------------------------------------------ product photos outside the built pages */
+
+/** Product photos WooCommerce shows itself (cart, checkout, order pages, account, emails) come from the Media
+ *  Library, which the parent theme points at its own older photo set (assets/img/{name}-r1.webp). Show the site's
+ *  current vial artwork instead (site/i/<hash>/c5f/vials). Unmatched images are left as they are. */
+function zx3_vial_src($url) {
+    if (!is_string($url) || strpos($url, '/themes/zythex/assets/img/') === false) return false;
+    static $dir = null, $uri = '', $memo = array();
+    if (isset($memo[$url])) return $memo[$url];
+    if ($dir === null) {
+        $d = glob(ZX3_DIR . '/i/*/c5f/vials', GLOB_ONLYDIR);
+        $dir = $d ? $d[0] : '';
+        if ($dir) $uri = get_stylesheet_directory_uri() . '/site/' . substr($dir, strlen(ZX3_DIR) + 1) . '/';
+    }
+    if (!$dir) return $memo[$url] = false;
+    $base = basename(strtok($url, '?'), '.webp');
+    $base = preg_replace('/-r\d+(-cut)?$/', '', $base);   // bpc-157-10mg-r1(-cut) -> bpc-157-10mg
+    // the parent's older file names for products that were renamed
+    $base = strtr($base, array('glp3-rt-' => 'zl-r3-', 'glp-2-tr-' => 'zl-t2-', 'glp-1-sm-' => 'zl-s1-', 'tesamorelin-' => 'zl-tsm-',
+        'cjc-1295-w-dac-' => 'cjc-dac-', 'cjc-1295-no-dac-ipamorelin-' => 'cjc-ipa-', 'igf-1lr3-' => 'igf-1-lr3-'));
+    return $memo[$url] = is_file($dir . '/' . $base . '-sm.webp') ? $uri . $base . '-sm.webp' : false;
+}
+add_filter('wp_get_attachment_url', function ($url) { $v = zx3_vial_src($url); return $v ? $v : $url; }, 30);
+add_filter('wp_get_attachment_image_src', function ($img) {
+    // keep the size that was asked for (an email asks for 32 x 32): fit the 320 x 570 vial inside that box
+    if (is_array($img) && ($v = zx3_vial_src($img[0]))) { $h = max(1, (int) max($img[1], $img[2])); $img[0] = $v; $img[1] = (int) round($h * 320 / 570); $img[2] = $h; }
+    return $img;
+}, 30);
+add_filter('wp_calculate_image_srcset', function ($sources) {
+    if (!is_array($sources)) return $sources;
+    foreach ($sources as $w => $src) if ($v = zx3_vial_src($src['url'])) $sources[$w]['url'] = $v;
+    return $sources;
+}, 30);
+
 /* ------------------------------------------------------------------ retired and duplicate URLs */
 
 /** Old, duplicate and guessable URLs → their page on the current site (301). Runs before WordPress's own
