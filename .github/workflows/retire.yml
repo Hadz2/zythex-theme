@@ -1,0 +1,26 @@
+name: Retire legacy content (one-off)
+# Run by hand after a full backup (Full backup workflow). Unpublishes WordPress's sample content and the duplicate
+# partner dashboard page (set to draft: reversible), deletes the inactive old green theme (zythex-emerald, in the
+# backup), and purges caches. The theme redirects these old URLs (zythex-v3/functions.php).
+on: workflow_dispatch
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH
+        env:
+          KEY_PASS: ${{ secrets.SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KEY_PASS" ]; then ssh-keygen -p -P "$KEY_PASS" -N "" -f ~/.ssh/id_deploy > /dev/null; fi
+          ssh-keyscan -T 15 -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || echo "keyscan failed"
+          printf 'Host site\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking accept-new\n' "${{ secrets.SSH_HOST }}" "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_USER }}" > ~/.ssh/config
+      - name: Retire
+        run: |
+          ssh site 'cd "${{ secrets.WP_PATH }}"; ls -1t ~/zythex-backups/files-*.tgz | head -1 | grep -q . || { echo "no full backup"; exit 1; }
+            echo "== before"; wp post list --post_type=page,post --post__in=1,2,83 --post_status=any --fields=ID,post_name,post_status
+            for id in 1 2 83; do wp post update $id --post_status=draft; done
+            if wp theme is-installed zythex-emerald && ! wp theme is-active zythex-emerald; then wp theme delete zythex-emerald; fi
+            echo "== after"; wp post list --post_type=page,post --post__in=1,2,83 --post_status=any --fields=ID,post_name,post_status; wp theme list --fields=name,status
+            wp litespeed-purge all 2>/dev/null || wp cache flush'

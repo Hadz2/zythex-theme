@@ -199,6 +199,15 @@ add_action('template_redirect', function () {
     elseif (is_singular('post') || is_category() || is_tag() || is_author() || is_date() || is_attachment()) $go = home_url('/');
     if ($go) { wp_safe_redirect($go, 301); exit; }
 }, 0);
+/* Sitemap (All in One SEO): leave out archives that only redirect to /shop/ or the home page now. */
+add_filter('aioseo_sitemap_indexes', function ($indexes) {
+    if (!is_array($indexes)) return $indexes;
+    return array_values(array_filter($indexes, function ($i) {
+        $loc = is_array($i) && isset($i['loc']) ? (string) $i['loc'] : '';
+        return !preg_match('#/(category|post_tag|product_cat|product_tag)-sitemap#', $loc);
+    }));
+});
+
 /* WordPress's own sign-up and password screens → the site's (wp-login.php itself stays for the team's admin sign-in) */
 add_action('login_init', function () {
     $a = isset($_REQUEST['action']) ? (string) $_REQUEST['action'] : '';
