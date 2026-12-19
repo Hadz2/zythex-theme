@@ -81,16 +81,15 @@ add_action('template_redirect', function () {
     if (empty($_POST['zx_cl_action']) || is_user_logged_in() || !function_exists('is_account_page') || !is_account_page()) return;
     $rt = !empty($_REQUEST['redirect_to']) ? wp_validate_redirect(esc_url_raw(wp_unslash($_REQUEST['redirect_to'])), '') : '';
     $keep = $rt ? array('redirect_to' => rawurlencode($rt)) : array();
-    if (!wp_verify_nonce(isset($_POST['_wpnonce']) ? $_POST['_wpnonce'] : '', 'zx_cl')) { wc_add_notice('Your session expired. Please try again.', 'error'); wp_safe_redirect(zx_cl_url($keep)); exit; }
+    if (!wp_verify_nonce(isset($_POST['_wpnonce']) ? $_POST['_wpnonce'] : '', 'zx_cl')) { wp_safe_redirect(zx_cl_url($keep + array('m' => 'session'))); exit; }
     $act = sanitize_key($_POST['zx_cl_action']);
 
     if ($act === 'send') {
         $email = sanitize_email(wp_unslash(isset($_POST['zx_cl_email']) ? $_POST['zx_cl_email'] : ''));
-        if (!is_email($email)) { wc_add_notice('Please enter a valid email address.', 'error'); wp_safe_redirect(zx_cl_url($keep)); exit; }
+        if (!is_email($email)) { wp_safe_redirect(zx_cl_url($keep + array('m' => 'email'))); exit; }
         if (!empty($_POST['zx_hp'])) { wp_safe_redirect(zx_cl_url($keep)); exit; }
         if (function_exists('zx_sec_hit') && zx_sec_hit('clip|' . zx_sec_ip(), HOUR_IN_SECONDS) > zx_cl_cfg('per_ip_hour')) {
-            wc_add_notice('Too many code requests from this connection. Please try again in an hour, or sign in with your password.', 'error');
-            wp_safe_redirect(zx_cl_url($keep)); exit;
+            wp_safe_redirect(zx_cl_url($keep + array('m' => 'rate'))); exit;
         }
         zx_cl_send($email);
         wp_safe_redirect(zx_cl_url(array_merge($keep, array('t' => zx_cl_token_new($email))))); exit;
@@ -99,15 +98,14 @@ add_action('template_redirect', function () {
     if ($act === 'verify' || $act === 'resend') {
         $t = isset($_POST['t']) ? sanitize_text_field(wp_unslash($_POST['t'])) : '';
         $email = zx_cl_token_email($t);
-        if (!$email) { wc_add_notice('That sign-in link expired. Ask for a new code.', 'error'); wp_safe_redirect(zx_cl_url($keep)); exit; }
+        if (!$email) { wp_safe_redirect(zx_cl_url($keep + array('m' => 'expired'))); exit; }
         $back = zx_cl_url(array_merge($keep, array('t' => $t)));
         if ($act === 'resend') {
-            if (function_exists('zx_sec_hit') && zx_sec_hit('clip|' . zx_sec_ip(), HOUR_IN_SECONDS) > zx_cl_cfg('per_ip_hour')) wc_add_notice('Too many code requests from this connection. Please try again in an hour.', 'error');
-            else { zx_cl_send($email); wc_add_notice('If an account uses that email, a new code is on its way. Codes can be sent once a minute.', 'success'); }
-            wp_safe_redirect($back); exit;
+            if (function_exists('zx_sec_hit') && zx_sec_hit('clip|' . zx_sec_ip(), HOUR_IN_SECONDS) > zx_cl_cfg('per_ip_hour')) $m = 'rate';
+            else { zx_cl_send($email); $m = 'sent'; }
+            wp_safe_redirect(add_query_arg('m', $m, $back)); exit;
         }
-        $generic = 'That code isn&rsquo;t right or has expired. Check it, or ask for a new one.';
-        if (!zx_cl_ip_ok()) { wc_add_notice('Too many wrong codes from this connection. Please try again in an hour.', 'error'); wp_safe_redirect($back); exit; }
+        if (!zx_cl_ip_ok()) { wp_safe_redirect(add_query_arg('m', 'locked', $back)); exit; }
         $code = preg_replace('/\D/', '', isset($_POST['zx_cl_code']) ? wp_unslash($_POST['zx_cl_code']) : '');
         $u = zx_cl_user_for($email);
         $ok = false;
@@ -121,7 +119,7 @@ add_action('template_redirect', function () {
         }
         if (!$ok) {
             if (function_exists('zx_sec_hit')) zx_sec_hit('clbad|' . zx_sec_ip(), HOUR_IN_SECONDS);
-            wc_add_notice($generic, 'error'); wp_safe_redirect($back); exit;
+            wp_safe_redirect(add_query_arg('m', 'bad', $back)); exit;
         }
         foreach (array('_zx_lcode', '_zx_lexp', '_zx_ltries') as $k) delete_user_meta($u->ID, $k);
         delete_transient('zx_cl_t_' . preg_replace('/[^A-Za-z0-9]/', '', $t));
@@ -145,7 +143,17 @@ function zx_cl_screen() {
     $email = $t ? zx_cl_token_email($t) : '';
     $rt = !empty($_GET['redirect_to']) ? wp_validate_redirect(esc_url_raw(wp_unslash($_GET['redirect_to'])), '') : '';
     $signin = add_query_arg(array_filter(array('tab' => 'signin', 'redirect_to' => $rt ? rawurlencode($rt) : '')), wc_get_page_permalink('myaccount'));
-    ob_start(); wc_print_notices(); $notes = trim(ob_get_clean()); ?>
+    // signed-out visitors with an empty cart have no WooCommerce session, so messages travel as a fixed key in the URL
+    $msgs = array('bad' => array('That code isn&rsquo;t right or has expired. Check it, or ask for a new one.', 'error'),
+        'locked' => array('Too many wrong codes from this connection. Please try again in an hour.', 'error'),
+        'rate' => array('Too many code requests from this connection. Please try again in an hour, or sign in with your password.', 'error'),
+        'expired' => array('That sign-in link expired. Ask for a new code.', 'error'),
+        'email' => array('Please enter a valid email address.', 'error'),
+        'session' => array('Your session expired. Please try again.', 'error'),
+        'sent' => array('If an account uses that email, a new code is on its way. Codes can be sent once a minute.', 'message'));
+    $m = isset($_GET['m']) ? sanitize_key($_GET['m']) : '';
+    ob_start(); wc_print_notices(); $notes = trim(ob_get_clean());
+    if (isset($msgs[$m])) $notes .= '<ul class="woocommerce-' . $msgs[$m][1] . '" role="' . ($msgs[$m][1] === 'error' ? 'alert' : 'status') . '"><li>' . $msgs[$m][0] . '</li></ul>'; ?>
 <div class="zxau zxv zxcl" data-tab="code">
  <div class="zxa-card">
   <div class="zxa-brand"><span class="zxa-logo">Zythex<small>Labs</small></span><span class="zxa-badge"><?php echo zx_aico('flask', 16); ?>Research Use Only</span></div>
