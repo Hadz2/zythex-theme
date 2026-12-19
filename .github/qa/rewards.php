@@ -12,6 +12,7 @@ if ($act === 'verify') {
 if ($act === 'code') { echo 'QACODE=' . get_transient('zx_cl_qa_' . $uid) . "\n"; return; }
 if ($act === 'guest' || $act === 'unguest') {
     foreach (wc_get_orders(array('customer_id' => 0, 'billing_email' => $u->user_email, 'limit' => -1)) as $o) { $o->delete(true); echo 'removed guest order ' . $o->get_id() . "\n"; }
+    foreach (wc_get_orders(array('customer_id' => $uid, 'limit' => -1)) as $o) if ($o->get_created_via() === 'zxqa') { $o->delete(true); echo 'removed claimed test order ' . $o->get_id() . "\n"; }
     if ($act === 'guest') {
         add_filter('woocommerce_email_enabled_new_order', '__return_false'); add_filter('woocommerce_email_enabled_customer_on_hold_order', '__return_false');
         $o = wc_create_order(array('customer_id' => 0, 'created_via' => 'zxqa'));

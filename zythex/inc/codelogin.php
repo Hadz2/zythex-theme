@@ -122,6 +122,7 @@ add_action('template_redirect', function () {
             wp_safe_redirect(add_query_arg('m', 'bad', $back)); exit;
         }
         foreach (array('_zx_lcode', '_zx_lexp', '_zx_ltries') as $k) delete_user_meta($u->ID, $k);
+        delete_transient('zx_cl_qa_' . $u->ID);
         delete_transient('zx_cl_t_' . preg_replace('/[^A-Za-z0-9]/', '', $t));
         // the code proves they own this email
         if (get_user_meta($u->ID, '_zx_verify_pending', true)) {
