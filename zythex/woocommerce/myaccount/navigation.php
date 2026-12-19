@@ -16,4 +16,5 @@ do_action('woocommerce_before_account_navigation'); ?>
 		<?php endforeach; ?>
 	</ul>
 </nav>
+<script>(function(){var n=document.querySelector('.zxtabs'),a=n&&n.querySelector('[aria-current=page]');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2;})();</script>
 <?php do_action('woocommerce_after_account_navigation');

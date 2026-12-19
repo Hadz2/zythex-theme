@@ -53,19 +53,22 @@ add_filter('woocommerce_registration_error_email_exists', function () {
     return 'An account already uses that email. <a href="' . esc_url(add_query_arg('tab', 'signin', wc_get_page_permalink('myaccount'))) . '">Sign in instead</a> or reset your password.';
 });
 
-/* ---------- My Account menu ---------- */
+/* ---------- My Account menu ----------
+   Overview, My Orders, Zythex Rewards, My Wallet, Addresses, Account Settings, then anything else, Sign Out last.
+   Rewards and Wallet show only to people who can see the program (rewards.php). */
 add_filter('woocommerce_account_menu_items', function ($items) {
     unset($items['downloads']);
+    $names = array('dashboard' => 'Overview', 'orders' => 'My Orders', 'rewards' => 'Zythex Rewards', 'wallet' => 'My Wallet', 'edit-address' => 'Addresses', 'edit-account' => 'Account Settings');
+    $rw = function_exists('zx_rw_visible') && zx_rw_visible();
     $out = array();
-    foreach ($items as $k => $v) {
-        if ($k === 'dashboard') $v = 'Overview';
-        if ($k === 'edit-address') $v = 'Addresses';
-        if ($k === 'edit-account') $v = 'Settings';
-        if ($k === 'customer-logout') $v = 'Sign Out';
-        $out[$k] = $v;
+    foreach ($names as $k => $v) {
+        if ($k === 'rewards' || $k === 'wallet') { if ($rw) $out[$k] = $v; continue; }
+        if (isset($items[$k])) $out[$k] = $v;
     }
+    foreach ($items as $k => $v) if (!isset($out[$k]) && !isset($names[$k]) && $k !== 'customer-logout') $out[$k] = $v;
+    if (isset($items['customer-logout'])) $out['customer-logout'] = 'Sign Out';
     return $out;
-});
+}, 20);
 add_filter('woocommerce_get_endpoint_url', function ($url, $endpoint) {
     return $endpoint === 'zx-partner' ? zx_url('partner-dash') : $url;
 }, 10, 2);

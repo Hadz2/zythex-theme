@@ -12,6 +12,7 @@ $first = $u->first_name ? $u->first_name : $u->display_name;
 $orders = wc_get_orders(array('customer' => $u->ID, 'limit' => 3, 'orderby' => 'date', 'order' => 'DESC'));
 $n_orders = (int) wc_get_orders(array('customer' => $u->ID, 'limit' => 1, 'paginate' => true, 'return' => 'ids'))->total;
 $aff = function_exists('zx_aff_by_user') ? zx_aff_by_user($u->ID) : null;
+$rw = function_exists('zx_rw_visible') && zx_rw_visible($u->ID);
 ?>
 <div class="zxm">
  <div class="zxm-hi">
@@ -19,12 +20,14 @@ $aff = function_exists('zx_aff_by_user') ? zx_aff_by_user($u->ID) : null;
   <div><h2>Welcome Back, <?php echo esc_html($first); ?></h2><p>Your Personal Research Account.</p></div>
  </div>
 
+ <?php if ($rw) zx_rw_card(zx_rw_balance($u->ID), wc_get_account_endpoint_url('rewards')); ?>
+
  <div class="zxm-tiles">
   <?php foreach (array(
-    array(wc_get_account_endpoint_url('orders'), 'box', 'Orders', $n_orders ? $n_orders . ' ' . ($n_orders === 1 ? 'Order' : 'Orders') . ' Placed' : 'None Yet'),
+    array(wc_get_account_endpoint_url('orders'), 'box', 'My Orders', $n_orders ? $n_orders . ' ' . ($n_orders === 1 ? 'Order' : 'Orders') . ' Placed' : 'None Yet'),
+    $rw ? array(wc_get_account_endpoint_url('wallet'), 'cash', 'My Wallet', 'Points History') : array(zx_url('lab'), 'doc', 'Lab Results', 'Browse Batch COAs'),
     array(wc_get_account_endpoint_url('edit-address'), 'pin', 'Addresses', 'Shipping &amp; Billing'),
-    array(wc_get_account_endpoint_url('edit-account'), 'user', 'Account Details', 'Manage Profile'),
-    array(zx_url('lab'), 'doc', 'Lab Results', 'Browse Batch COAs'),
+    array(wc_get_account_endpoint_url('edit-account'), 'user', 'Account Settings', 'Name, Email &amp; Password'),
   ) as $t) : ?>
   <a class="zxm-t" href="<?php echo esc_url($t[0]); ?>"><span class="zxm-i"><?php echo zx_aico($t[1], 22); ?></span><span class="zxm-tt"><b><?php echo esc_html($t[2]); ?></b><small><?php echo $t[3]; ?></small></span><span class="zxm-cv"><?php echo zx_aico('chev', 18); ?></span></a>
   <?php endforeach; ?>

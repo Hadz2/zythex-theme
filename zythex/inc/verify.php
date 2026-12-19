@@ -92,6 +92,7 @@ add_action('template_redirect', function () {
     }
     foreach (array('_zx_verify_pending', '_zx_vcode', '_zx_vexp', '_zx_vsent', '_zx_vtries') as $k) delete_user_meta($uid, $k);
     update_user_meta($uid, '_zx_email_verified', current_time('mysql'));
+    do_action('zx_email_verified', $uid);
     if (function_exists('WC') && WC()->mailer()) { $m = WC()->mailer()->get_emails(); if (isset($m['WC_Email_Customer_New_Account'])) $m['WC_Email_Customer_New_Account']->trigger($uid); }
     wc_add_notice('Email verified. Welcome to Zythex Labs.', 'success');
     wp_safe_redirect(zx_acct_redirect_target()); exit;
