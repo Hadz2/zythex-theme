@@ -3481,6 +3481,7 @@ Text Domain: zythex
 .zx3-app .zrw-cb b{color:#FFFFFF!important}
 .zx3-app .zrw-ways,.zx3-app .zrw-rules ul,.zx3-app .zrw-led{padding:0!important;margin:0!important}
 .zx3-app .zrw-ways li,.zx3-app .zrw-rules li,.zx3-app .zrw-led li{margin:0!important}
+.zx3-app .zrw-wt small{display:block;line-height:1.45!important;margin-top:2px}.zx3-app .zrw-wt b{line-height:1.3!important}@media(max-width:480px){.zx3-app .zrw-ways li{gap:10px;padding:12px}.zx3-app .zrw-wp{padding:5px 9px;font-size:13px}}
 
 /* v3 components */
 .zx3-app h1,.zx3-app h2{font-weight:800;letter-spacing:-.04em}.zx3-app h3{font-weight:700;letter-spacing:-.02em}
