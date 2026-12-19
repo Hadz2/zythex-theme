@@ -3477,6 +3477,10 @@ Text Domain: zythex
 .zx3-app .zrw-pg{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#343B48}
 .zx3-app .zrw-pg a{color:#2357B5}
 @media(prefers-reduced-motion:reduce){.zx3-app .zrw-card,.zx3-app .zrw-card::after,.zx3-app .zrw-f a{transition:none}}
+.zx3-app .zrw{grid-template-columns:minmax(0,1fr)}.zx3-app .zrw>*,.zx3-app .zrw .zxm-card{min-width:0}
+.zx3-app .zrw-cb b{color:#FFFFFF!important}
+.zx3-app .zrw-ways,.zx3-app .zrw-rules ul,.zx3-app .zrw-led{padding:0!important;margin:0!important}
+.zx3-app .zrw-ways li,.zx3-app .zrw-rules li,.zx3-app .zrw-led li{margin:0!important}
 
 /* v3 components */
 .zx3-app h1,.zx3-app h2{font-weight:800;letter-spacing:-.04em}.zx3-app h3{font-weight:700;letter-spacing:-.02em}
