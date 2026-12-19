@@ -16,6 +16,10 @@ $show = function () use ($wpdb, $uid) {
     echo 'balance ' . json_encode(zx_rw_balance($uid)) . "\n";
 };
 echo "table " . zx_rw_t() . " db v" . get_option('zx_rw_db') . " settings " . json_encode(zx_rw()) . "\n";
+$ids = get_users(array('role' => 'customer', 'fields' => 'ID', 'number' => 500));
+$seen = 0; $real = 0;
+foreach ($ids as $id) { if (zx_rw_is_tester($id)) continue; $real++; if (zx_rw_visible($id)) $seen++; }
+echo "real customers who can see Rewards now: $seen of $real\n";
 $show();
 if ($act === 'rewards') {
     do_action('zx_email_verified', $uid);
