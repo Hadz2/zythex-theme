@@ -3482,6 +3482,14 @@ Text Domain: zythex
 .zx3-app .zrw-ways,.zx3-app .zrw-rules ul,.zx3-app .zrw-led{padding:0!important;margin:0!important}
 .zx3-app .zrw-ways li,.zx3-app .zrw-rules li,.zx3-app .zrw-led li{margin:0!important}
 .zx3-app .zrw-wt small{display:block;line-height:1.45!important;margin-top:2px}.zx3-app .zrw-wt b{line-height:1.3!important}@media(max-width:480px){.zx3-app .zrw-ways li{gap:10px;padding:12px}.zx3-app .zrw-wp{padding:5px 9px;font-size:13px}}
+/* sign in with a code */
+.zx3-app .zxa-or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:#343B48;font-size:13px}
+.zx3-app .zxa-or::before,.zx3-app .zxa-or::after{content:"";flex:1;height:1px;background:#DFE6EF}
+.zx3-app .zxa-code{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;border-radius:14px;border:1px solid #DFE6EF;background:#FFFFFF;color:#0A0A0A!important;font:600 15.5px Switzer,sans-serif;font-family:inherit;text-decoration:none!important;transition:border-color .2s,background .2s}
+.zx3-app .zxa-code svg{color:#2357B5}
+.zx3-app .zxa-code:hover{border-color:#78ABED;background:#F6F9FE}
+.zx3-app .zxa-code:focus-visible{outline:3px solid #78ABED;outline-offset:2px}
+.zx3-app .zxcl .zxa-card{max-width:520px;margin:0 auto}
 
 /* v3 components */
 .zx3-app h1,.zx3-app h2{font-weight:800;letter-spacing:-.04em}.zx3-app h3{font-weight:700;letter-spacing:-.02em}
