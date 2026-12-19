@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       email: { description: "zxqa-<digits>@example.com", required: true }
-      action: { description: "verify | rewards | delete", required: true, default: verify }
+      action: { description: "verify | rewards | code | guest | unguest | delete", required: true, default: verify }
       pass: { description: "verify: also set this password (test account only)", required: false, default: "" }
 jobs:
   qa:
@@ -31,7 +31,7 @@ jobs:
         run: |
           echo "$EMAIL" | grep -Eq '^zxqa-[0-9]+@example\.com$' || { echo "not a QA test address"; exit 1; }
           echo "$PASS" | grep -Eq '^[A-Za-z0-9-]*$' || { echo "password: letters, digits, dashes"; exit 1; }
-          case "$ACTION" in verify|rewards|delete) ;; *) echo "bad action"; exit 1;; esac
+          case "$ACTION" in verify|rewards|code|guest|unguest|delete) ;; *) echo "bad action"; exit 1;; esac
           ssh site "cd \"${{ secrets.WP_PATH }}\"; U=\$(wp user get '$EMAIL' --field=ID) || exit 1; echo user \$U; wp user get \$U --fields=ID,user_email,roles;
             if [ '$ACTION' = verify ] && [ -n '$PASS' ]; then wp user update \$U --user_pass='$PASS' --skip-email; fi
             if [ '$ACTION' = delete ]; then wp eval '\$u='\$U'; foreach (wc_get_orders(array(\"customer_id\"=>\$u,\"limit\"=>-1)) as \$o) { \$o->update_status(\"cancelled\", \"QA test order removed\"); echo \"order \".\$o->get_id().\" cancelled and removed\".PHP_EOL; \$o->delete(true); } echo count(wc_get_orders(array(\"customer_id\"=>\$u,\"limit\"=>-1))).\" orders left\".PHP_EOL;' | tee /tmp/zxqa.txt; grep -q '^0 orders left' /tmp/zxqa.txt && wp eval 'global \$wpdb; if (function_exists(\"zx_rw_t\")) echo \$wpdb->delete(zx_rw_t(), array(\"user_id\"=>'\$U')).\" ledger rows removed\".PHP_EOL;' && wp user delete \$U --yes; fi"

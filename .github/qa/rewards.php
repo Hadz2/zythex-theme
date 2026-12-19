@@ -9,6 +9,17 @@ if ($act === 'verify') {
     do_action('zx_email_verified', $uid); // what the real code form fires
     echo "verified\n";
 }
+if ($act === 'code') { echo 'QACODE=' . get_transient('zx_cl_qa_' . $uid) . "\n"; return; }
+if ($act === 'guest' || $act === 'unguest') {
+    foreach (wc_get_orders(array('customer_id' => 0, 'billing_email' => $u->user_email, 'limit' => -1)) as $o) { $o->delete(true); echo 'removed guest order ' . $o->get_id() . "\n"; }
+    if ($act === 'guest') {
+        add_filter('woocommerce_email_enabled_new_order', '__return_false'); add_filter('woocommerce_email_enabled_customer_on_hold_order', '__return_false');
+        $o = wc_create_order(array('customer_id' => 0, 'created_via' => 'zxqa'));
+        $o->set_billing_email($u->user_email); $o->set_billing_first_name('QA'); $o->set_status('on-hold', 'QA test guest order (no items, never shipped).'); $o->save();
+        echo 'guest order ' . $o->get_id() . ' customer ' . $o->get_customer_id() . "\n";
+    }
+    return;
+}
 if (!function_exists('zx_rw_balance')) { echo "rewards not installed\n"; return; }
 global $wpdb;
 $show = function () use ($wpdb, $uid) {
@@ -27,3 +38,6 @@ if ($act === 'rewards') {
     echo "-- bonus hooks fired again --\n";
     $show();
 }
+$g = wc_get_orders(array('customer_id' => 0, 'limit' => -1, 'return' => 'ids', 'type' => 'shop_order'));
+foreach (wc_get_orders(array('customer_id' => $uid, 'limit' => -1)) as $o) echo 'order ' . $o->get_id() . ' ' . $o->get_status() . ' via ' . $o->get_created_via() . "\n";
+echo 'guest orders on the site: ' . count($g) . "\n";

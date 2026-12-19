@@ -7,6 +7,8 @@
  */
 defined('ABSPATH') || exit;
 
+if (isset($_GET['tab']) && $_GET['tab'] === 'code' && function_exists('zx_cl_screen')) { zx_cl_screen(); do_action('woocommerce_after_customer_login_form'); return; }
+
 $posted_reg = !empty($_POST['register']);
 $tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : '';
 $show_reg = $posted_reg || $tab === 'register' || ($tab === '' && !empty($_GET['join']));
@@ -51,6 +53,8 @@ $fn = !empty($_POST['zx_first']) ? sanitize_text_field(wp_unslash($_POST['zx_fir
     <button type="submit" class="btn zxa-go" name="login" value="Sign in"><span>Sign In</span><?php echo zx_aico('arrow', 20); ?></button>
     <?php do_action('woocommerce_login_form_end'); ?>
    </form>
+   <?php if (function_exists('zx_cl_screen')) : ?><div class="zxa-or"><span>or</span></div>
+   <a class="zxa-code" href="<?php echo esc_url(add_query_arg(array_filter(array('tab' => 'code', 'redirect_to' => $redirect ? rawurlencode($redirect) : '')), wc_get_page_permalink('myaccount'))); ?>"><?php echo zx_aico('mail', 19); ?><span>Email me a sign-in code</span></a><?php endif; ?>
    <p class="zxa-alt">New to Zythex Labs? <button type="button" class="zxa-sw" data-t="register">Create an account</button></p>
   </section>
 
