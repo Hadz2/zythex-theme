@@ -3490,6 +3490,7 @@ Text Domain: zythex
 .zx3-app .zxa-code:hover{border-color:#78ABED;background:#F6F9FE}
 .zx3-app .zxa-code:focus-visible{outline:3px solid #78ABED;outline-offset:2px}
 .zx3-app .zxcl .zxa-card{max-width:520px;margin:0 auto}
+.zx3-app .zxv-ic{color:#FFFFFF!important;background:linear-gradient(145deg,#174BB8,#2563EB)!important}
 
 /* v3 components */
 .zx3-app h1,.zx3-app h2{font-weight:800;letter-spacing:-.04em}.zx3-app h3{font-weight:700;letter-spacing:-.02em}
