@@ -8,7 +8,9 @@
 if (!defined('ABSPATH')) exit;
 
 function zx_blocked_states() {
-    $v = get_option('zx_blocked_states', array());
+    // default until an admin saves the screen: US military mail (Armed Forces Americas, Europe, Pacific). Delivery and the
+    // carrier's insurance can't be guaranteed there. Add any state your payment processor requires.
+    $v = get_option('zx_blocked_states', array('AA', 'AE', 'AP'));
     return is_array($v) ? array_values(array_intersect($v, array_keys(zx_us_states()))) : array();
 }
 function zx_us_states() {
@@ -54,7 +56,7 @@ add_filter('the_content', function ($c) {
     $b = zx_blocked_states(); $all = zx_us_states();
     $names = array_map(function ($k) use ($all) { return $all[$k] ?? $k; }, $b);
     $body = $b
-        ? 'We do not ship to the following states: <b>' . esc_html(implode(', ', $names)) . '</b>. Orders addressed to these states cannot be placed at checkout.'
+        ? 'We do not ship to the following states or addresses: <b>' . esc_html(implode(', ', $names)) . '</b>, including APO, FPO and DPO military addresses. Orders addressed to these cannot be placed at checkout. We may add states where local law restricts the sale of any product we list; this page is updated when that happens.'
         : 'We ship to addresses in the United States only. If a state restricts the sale of any product we list, that state is listed here and removed from checkout.';
     return $c . '<h2 id="state-restrictions">Shipping Restrictions by State</h2><p>' . $body . '</p>';
 }, 30);
