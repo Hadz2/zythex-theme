@@ -1,8 +1,8 @@
 :HL["/wp-content/themes/zythex-v3/site/_next/static/chunks/1nhne-piqww4h.css","style"]
-:HL["/wp-content/themes/zythex-v3/site/_next/static/chunks/35ylhs3bw5irc.css","style"]
+:HL["/wp-content/themes/zythex-v3/site/_next/static/chunks/0vde_lsio-1qj.css","style"]
 :HL["/wp-content/themes/zythex-v3/site/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"id","t":"d","k":"zl-r3","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"product","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"3hqa8PaRJtSsHuJhRttJ2","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"a_hO7Uk6shpq__hZJugOI","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
