@@ -8,9 +8,7 @@
 if (!defined('ABSPATH')) exit;
 
 function zx_blocked_states() {
-    // default until an admin saves the screen: US military mail (Armed Forces Americas, Europe, Pacific). Delivery and the
-    // carrier's insurance can't be guaranteed there. Add any state your payment processor requires.
-    $v = get_option('zx_blocked_states', array('AA', 'AE', 'AP'));
+    $v = get_option('zx_blocked_states', array());
     return is_array($v) ? array_values(array_intersect($v, array_keys(zx_us_states()))) : array();
 }
 function zx_us_states() {
@@ -50,15 +48,26 @@ add_action('woocommerce_store_api_checkout_update_order_from_request', function 
     }
 });
 
+// checkout accepts United States addresses only (billing and shipping), whatever the WooCommerce settings say
+add_filter('woocommerce_countries_allowed_countries', 'zx_us_only');
+add_filter('woocommerce_countries_shipping_countries', 'zx_us_only');
+function zx_us_only($c) { return isset($c['US']) ? array('US' => $c['US']) : array('US' => 'United States (US)'); }
+add_action('woocommerce_after_checkout_validation', function ($data, $errors) {
+    $ship = !empty($data['ship_to_different_address']) ? 'shipping' : 'billing';
+    if (($data[$ship . '_country'] ?? 'US') !== 'US') $errors->add('zx_country', __('We ship to addresses in the United States only.', 'zythex'));
+}, 10, 2);
+
 // the Shipping & Handling page states the restriction
 add_filter('the_content', function ($c) {
     if (!is_page('shipping-handling')) return $c;
     $b = zx_blocked_states(); $all = zx_us_states();
     $names = array_map(function ($k) use ($all) { return $all[$k] ?? $k; }, $b);
     $body = $b
-        ? 'We do not ship to the following states or addresses: <b>' . esc_html(implode(', ', $names)) . '</b>, including APO, FPO and DPO military addresses. Orders addressed to these cannot be placed at checkout. We may add states where local law restricts the sale of any product we list; this page is updated when that happens.'
+        ? 'We do not ship to the following states: <b>' . esc_html(implode(', ', $names)) . '</b>. Orders addressed to these states cannot be placed at checkout.'
         : 'We ship to addresses in the United States only. If a state restricts the sale of any product we list, that state is listed here and removed from checkout.';
-    return $c . '<h2 id="state-restrictions">Shipping Restrictions by State</h2><p>' . $body . '</p>';
+    $countries = 'Australia, Brazil, Canada, Denmark, Germany, Hong Kong, India, Japan, Mexico, New Zealand, Norway, Pakistan, the Philippines, Singapore, South Korea, Switzerland, the United Arab Emirates, the United Kingdom and Uruguay';
+    return $c . '<h2 id="state-restrictions">Shipping Restrictions by State</h2><p>' . $body . '</p>'
+        . '<h2 id="country-restrictions">International Shipping</h2><p>We do not ship internationally. Orders can only be placed for delivery to an address in the United States. This includes countries that restrict or prohibit the import of research peptides, such as ' . esc_html($countries) . '. Do not order for re-export to any country where these products are restricted.</p>';
 }, 30);
 
 // admin: WooCommerce > Shipping States
