@@ -39,7 +39,7 @@ function zx_gift_tiers() {
     $ghk = zx_gift_find(array('ghk-cu', 'ghk-cu-50mg', 'zythex-ghk-cu'), 'GHK', '50');
     $ship = function_exists('zx_free_ship_min') ? (float) apply_filters('zx_ship_bar_min', zx_free_ship_min()) : 0;
     $t = array(
-        'h2o'  => array('min' => 100, 'label' => 'Free BAC Water', 'product' => $h2o),
+        'h2o'  => array('min' => 100, 'label' => 'Free Zythex H2O', 'product' => $h2o),
         'ship' => array('min' => $ship, 'label' => 'Free Shipping', 'product' => null),
         'ghk'  => array('min' => 200, 'label' => 'Free GHK-Cu 50mg', 'product' => $ghk),
     );

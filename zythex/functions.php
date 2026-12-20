@@ -26,6 +26,7 @@ require_once get_template_directory() . '/inc/account.php';
 require_once get_template_directory() . '/inc/verify.php';
 require_once get_template_directory() . '/inc/rewards.php';
 require_once get_template_directory() . '/inc/codelogin.php';
+require_once get_template_directory() . '/inc/states.php';
 require_once get_template_directory() . '/inc/holiday.php';
 require_once get_template_directory() . '/inc/gifts.php';
 require_once get_template_directory() . '/inc/hero.php';

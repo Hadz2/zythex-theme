@@ -3,7 +3,7 @@
  * Site Opening Sale.
  * - Runs between the dates in zx_launch_window (Central time). Outside them, nothing here does anything.
  * - BOGO: paid vials are paired from most to least expensive; the cheaper vial of each pair is free.
- * - Free BAC Water and GHK-Cu come from the spend tiers in inc/gifts.php.
+ * - Free Zythex H2O and GHK-Cu come from the spend tiers in inc/gifts.php.
  * - Codes (partner codes and wheel prizes) can't be combined with BOGO once the cart has 2+ vials.
  * - Multi-vial savings pause while the sale runs so discounts don't stack.
  */
@@ -57,8 +57,8 @@ function zx_launch_left() {
 
 /** The launch hero: the approved artwork with our real vials, the whole image links to the shop. */
 function zx_launch_hero() { ?>
-<section class="lx2" aria-label="Site Opening Sale: Buy One, Get One Free, plus free GHK-Cu and BAC Water, through Jan 18">
- <a class="lx2-a" href="<?php echo esc_url(zx_url('shop')); ?>"><img src="<?php echo esc_url(ZX_IMG . 'launch-hero-2.webp?v=' . ZX_VER); ?>" alt="Site Opening Sale. BOGO: Buy One, Get One Free, plus free GHK-Cu and BAC Water for 2 weeks. Shop the Launch." width="1199" height="1194" fetchpriority="high"></a>
- <p class="lx-fine">Second vial free on every pair (cheaper vial free). Free BAC Water on orders $100+, free GHK-Cu 50mg on $200+. Codes can’t be combined. Ends Jan 18. For research use only.</p>
+<section class="lx2" aria-label="Site Opening Sale: Buy One, Get One Free, plus free GHK-Cu and Zythex H2O, through Jan 18">
+ <a class="lx2-a" href="<?php echo esc_url(zx_url('shop')); ?>"><img src="<?php echo esc_url(ZX_IMG . 'launch-hero-2.webp?v=' . ZX_VER); ?>" alt="Site Opening Sale. BOGO: Buy One, Get One Free, plus free GHK-Cu and Zythex H2O for 2 weeks. Shop the Launch." width="1199" height="1194" fetchpriority="high"></a>
+ <p class="lx-fine">Second vial free on every pair (cheaper vial free). Free Zythex H2O on orders $100+, free GHK-Cu 50mg on $200+. Codes can’t be combined. Ends Jan 18. For research use only.</p>
 </section>
 <?php }
