@@ -440,8 +440,8 @@ add_filter('body_class', function ($c) {
 /* v1.71 favicon from the Zythex Z icon (only when no Site Icon is set in WordPress) */
 add_action('wp_head', function () {
     if (function_exists('has_site_icon') && has_site_icon()) return;
-    echo '<link rel="icon" type="image/png" href="' . esc_url(ZX_IMG . 'zx-favicon.png') . '">' . "\n";
-    echo '<link rel="apple-touch-icon" href="' . esc_url(ZX_IMG . 'zx-icon.png') . '">' . "\n";
+    echo '<link rel="icon" type="image/png" href="' . esc_url(ZX_IMG . 'zx3-favicon.png') . '">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url(ZX_IMG . 'zx3-icon.png') . '">' . "\n";
 }, 2);
 
 /* Preconnect to Fontshare so Switzer loads quickly */

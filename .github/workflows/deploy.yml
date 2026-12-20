@@ -57,3 +57,16 @@ jobs:
       - name: Purge LiteSpeed cache
         run: |
           ssh site 'cd "${{ secrets.WP_PATH }}" && (wp litespeed-purge all 2>/dev/null || wp cache flush 2>/dev/null || echo "Purge manually: /wp-admin/admin.php?page=litespeed-toolbox")'
+
+      - name: Warm the page cache
+        # the purge empties LiteSpeed's cache: load every public page once (phone and desktop) so no visitor waits for a cold page
+        continue-on-error: true
+        run: |
+          urls=$(curl -sL https://zythexlabs.com/sitemap.xml | grep -oE 'https://zythexlabs\.com/[^]<]*sitemap\.xml' | while read -r s; do curl -sL "$s" | grep -oE '<loc>(<!\[CDATA\[)?https://zythexlabs\.com/[^]<]*' | sed -E 's/<loc>(<!\[CDATA\[)?//'; done | grep -v '\.xml$' | sort -u | head -200)
+          n=0
+          for u in https://zythexlabs.com/ $urls; do
+            for ua in "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"; do
+              curl -s -o /dev/null --max-time 30 -A "$ua" "$u" && n=$((n+1))
+            done
+          done
+          echo "warmed $n page loads"

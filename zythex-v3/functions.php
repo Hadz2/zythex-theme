@@ -12,7 +12,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ZX3_VER', '3.10.0');
+define('ZX3_VER', '3.11.0');
 define('ZX3_DIR', get_stylesheet_directory() . '/site');
 /* Cart, checkout, My Account and partner pages in the v3 frame: 'on' for everyone, 'preview' only for a browser
    with the zx3app cookie (or ?zx3app=1), so a release can be checked on the live store before customers see it. */
